@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report a Bug/Problem - Savnac</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#d4af37;--light:#f8e5ae;--muted:#b8a779;--bg:#100d07;--panel:#21190d}
+body{min-height:100vh;padding:78px 16px 40px;font-family:Inter,Arial,sans-serif;color:var(--light);background:radial-gradient(ellipse at 15% 15%,#49330d 0%,transparent 45%),radial-gradient(ellipse at 85% 85%,#30200a 0%,transparent 45%),var(--bg)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(rgba(212,175,55,.16) 1px,transparent 1px);background-size:35px 35px}
+.topbar{position:fixed;top:0;left:0;right:0;height:60px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:rgba(25,19,9,.9);border-bottom:1px solid rgba(212,175,55,.25);backdrop-filter:blur(16px);z-index:5}
+.brand{font-weight:900;letter-spacing:3px;color:#e8c466}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(212,175,55,.55);border-radius:11px;padding:11px 16px;background:linear-gradient(135deg,#38290e,#211707);color:#f8df91;font-weight:800;font-size:13px;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:linear-gradient(135deg,#e2bb58,#a77b20);color:#1b1305;border-color:#ffe6a0}
+.wrap{width:100%;max-width:520px;margin:55px auto 0}
+.panel{position:relative;padding:32px;border-radius:24px;background:linear-gradient(145deg,rgba(48,37,17,.9),rgba(22,17,9,.95));border:1px solid rgba(212,175,55,.3);box-shadow:0 20px 70px rgba(0,0,0,.4),0 0 30px rgba(212,175,55,.07)}
+.eyebrow{text-align:center;color:#e6bd4f;font-size:11px;font-weight:900;letter-spacing:5px;margin-bottom:12px}
+h1{text-align:center;font-size:30px;font-weight:900;letter-spacing:-1px;background:linear-gradient(110deg,#fff2c2,#e6bd4f,#a8791e,#ffe9a1);background-clip:text;-webkit-background-clip:text;color:transparent}
+.subtitle{text-align:center;color:var(--muted);font-size:14px;line-height:1.7;margin:12px 0 25px}
+label{display:block;margin:18px 0 8px;font-size:13px;font-weight:800;color:#e8cf8a}
+textarea{width:100%;min-height:135px;resize:vertical;padding:14px 15px;border:1px solid rgba(212,175,55,.3);border-radius:11px;background:#120e08;color:#fff0c2;font:inherit;font-size:14px;line-height:1.6;outline:none}
+textarea:focus{border-color:#e6bd4f;box-shadow:0 0 0 3px rgba(212,175,55,.12)}
+textarea::placeholder{color:#887951}
+.full{width:100%;margin-top:18px}
+.status{text-align:center;min-height:22px;margin-top:14px;color:#e6bd4f;font-size:13px}
+.admin-toggle{display:block;margin:24px auto 0;background:none;border:0;color:#b8a779;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+.admin-panel{display:none;margin-top:25px;padding-top:23px;border-top:1px solid rgba(212,175,55,.2)}
+.admin-panel h2{text-align:center;font-size:20px;margin-bottom:10px;color:#f2d477}
+.request-list{display:grid;gap:10px;margin-top:18px}
+.request-item{padding:14px;border-radius:12px;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);overflow-wrap:anywhere}
+.request-item strong{display:block;color:#ffe6a0;font-size:14px}
+.request-item p{margin-top:8px;color:#e7d7ae;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.request-item small{display:block;margin-top:8px;color:#a99972;font-size:11px}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:18px 0}
+.admin-actions{display:flex;gap:10px;margin-top:14px}
+.admin-actions button{flex:1}
+.note{margin-top:22px;text-align:center;color:#887951;font-size:11px;line-height:1.6}
+@media(max-width:480px){.panel{padding:25px 19px}.wrap{margin-top:35px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="btn" href="menu.html">⌂ Menu</a>
+  <div class="brand">SAVNAC</div>
+  <button class="btn" id="adminTopBtn" type="button">Admin</button>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <div class="eyebrow">SAVNAC ARCADE</div>
+    <h1>Report a Bug/Problem</h1>
+    <p class="subtitle">Found something that isn't working right? Describe the problem below so we can look into it.</p>
+
+    <form id="reportForm">
+      <label for="problem">What is the bug or problem?</label>
+      <textarea id="problem" name="problem" maxlength="2000" placeholder="Describe the problem..." required></textarea>
+      <button class="btn full" type="submit">🐛 Submit Bug Report</button>
+      <p class="status" id="reportStatus" role="status"></p>
+    </form>
+
+    <button class="admin-toggle" id="adminToggle" type="button">Admin login</button>
+
+    <div class="admin-panel" id="adminPanel">
+      <h2>Admin Dashboard</h2>
+      <p class="subtitle">Sign in to view submitted bug reports.</p>
+      <form id="loginForm">
+        <label for="adminPassword">Admin password</label>
+        <input id="adminPassword" type="password" placeholder="Enter admin password" autocomplete="current-password" required>
+        <button class="btn full" type="submit">Log In</button>
+        <p class="status" id="loginStatus" role="status"></p>
+      </form>
+
+      <div id="dashboard" hidden>
+        <p class="status" id="reportCount"></p>
+        <div class="request-list" id="reportList"></div>
+        <div class="admin-actions">
+          <button class="btn" id="refreshBtn" type="button">Refresh</button>
+          <button class="btn" id="logoutBtn" type="button">Log Out</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="note">Savnac • Bug Reports</p>
+  </section>
+</main>
+
+<script>
+/*
+  IMPORTANT:
+  This standalone version stores reports in this browser only.
+  It does not send reports to a server or share them across visitors/devices.
+  Change this password before using the page. A password stored in client-side
+  HTML is not secure for a public production admin system.
+*/
+const ADMIN_PASSWORD = "SavnacAdmin123!";
+const STORAGE_KEY = "savnac_bug_reports_v1";
+
+const reportForm = document.getElementById("reportForm");
+const problemInput = document.getElementById("problem");
+const reportStatus = document.getElementById("reportStatus");
+const adminPanel = document.getElementById("adminPanel");
+const dashboard = document.getElementById("dashboard");
+const loginStatus = document.getElementById("loginStatus");
+const reportList = document.getElementById("reportList");
+const reportCount = document.getElementById("reportCount");
+
+function getReports() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveReports(reports) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
+}
+
+reportForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+  const problem = problemInput.value.trim();
+
+  if (!problem) {
+    reportStatus.textContent = "Please describe the problem.";
+    return;
+  }
+
+  const reports = getReports();
+  reports.push({
+    problem: problem,
+    submittedAt: new Date().toLocaleString()
+  });
+  saveReports(reports);
+
+  problemInput.value = "";
+  reportStatus.textContent = "Your bug report has been submitted!";
+});
+
+function showAdminPanel() {
+  adminPanel.style.display = "block";
+  adminPanel.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+document.getElementById("adminToggle").addEventListener("click", showAdminPanel);
+document.getElementById("adminTopBtn").addEventListener("click", showAdminPanel);
+
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const enteredPassword = document.getElementById("adminPassword").value;
+
+  if (enteredPassword !== ADMIN_PASSWORD) {
+    loginStatus.textContent = "Incorrect password.";
+    return;
+  }
+
+  loginStatus.textContent = "";
+  document.getElementById("loginForm").hidden = true;
+  dashboard.hidden = false;
+  renderReports();
+});
+
+function renderReports() {
+  const reports = getReports();
+  reportCount.textContent = reports.length + (reports.length === 1 ? " bug report" : " bug reports");
+  reportList.replaceChildren();
+
+  if (!reports.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "No bug reports have been submitted in this browser yet.";
+    reportList.appendChild(empty);
+    return;
+  }
+
+  reports.slice().reverse().forEach(function(report) {
+    const item = document.createElement("div");
+    item.className = "request-item";
+
+    const title = document.createElement("strong");
+    title.textContent = "Bug Report";
+
+    const description = document.createElement("p");
+    description.textContent = report.problem;
+
+    const date = document.createElement("small");
+    date.textContent = report.submittedAt;
+
+    item.append(title, description, date);
+    reportList.appendChild(item);
+  });
+}
+
+document.getElementById("refreshBtn").addEventListener("click", renderReports);
+
+document.getElementById("logoutBtn").addEventListener("click", function() {
+  dashboard.hidden = true;
+  document.getElementById("loginForm").hidden = false;
+  document.getElementById("adminPassword").value = "";
+  loginStatus.textContent = "You are logged out.";
+});
+</script>
+</body>
+</html>
