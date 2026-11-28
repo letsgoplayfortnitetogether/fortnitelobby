@@ -17,12 +17,12 @@
 }
 
 :root {
-  --bg: #080b14;
-  --panel: rgba(19, 25, 43, 0.78);
-  --blue: #5585ff;
-  --purple: #9665ff;
-  --text: #f5f7ff;
-  --muted: #9ba8c3;
+  --bg: #080805;
+  --panel: rgba(27, 23, 13, 0.82);
+  --blue: #d6a83d;
+  --purple: #f0c75e;
+  --text: #fffaf0;
+  --muted: #b8aa8b;
 }
 
 html {
@@ -34,9 +34,9 @@ body {
   font-family: 'Nunito', sans-serif;
   color: var(--text);
   background:
-    radial-gradient(ellipse at 15% 10%, rgba(61, 99, 255, .19), transparent 40%),
-    radial-gradient(ellipse at 85% 30%, rgba(139, 70, 255, .15), transparent 40%),
-    #080b14;
+    radial-gradient(ellipse at 15% 10%, rgba(218, 165, 32, .19), transparent 40%),
+    radial-gradient(ellipse at 85% 30%, rgba(184, 134, 11, .15), transparent 40%),
+    #080805;
   overflow-x: hidden;
   padding: 20px;
 }
@@ -48,7 +48,7 @@ body::before {
   inset: 0;
   pointer-events: none;
   opacity: .15;
-  background-image: radial-gradient(#8298ff 1px, transparent 1px);
+  background-image: radial-gradient(#d6b45c 1px, transparent 1px);
   background-size: 35px 35px;
   z-index: -1;
 }
@@ -65,13 +65,13 @@ body::before {
 }
 
 .glow.one {
-  background: #426bff;
+  background: #d6a83d;
   top: 10%;
   left: -150px;
 }
 
 .glow.two {
-  background: #a044ff;
+  background: #a87919;
   bottom: 5%;
   right: -150px;
 }
@@ -93,14 +93,14 @@ body::before {
 }
 
 .logo span {
-  color: #7295ff;
+  color: #e0b84f;
 }
 
 .home-button {
   text-decoration: none;
   color: white;
   background: rgba(255,255,255,.06);
-  border: 1px solid rgba(255,255,255,.12);
+  border: 1px solid rgba(214,168,61,.25);
   padding: 10px 19px;
   border-radius: 12px;
   font-size: 14px;
@@ -109,7 +109,7 @@ body::before {
 }
 
 .home-button:hover {
-  background: rgba(85,133,255,.2);
+  background: rgba(214,168,61,.2);
   border-color: var(--blue);
   transform: translateY(-2px);
 }
@@ -127,9 +127,9 @@ main {
   gap: 8px;
   padding: 8px 15px;
   border-radius: 30px;
-  background: rgba(85,133,255,.11);
-  border: 1px solid rgba(85,133,255,.27);
-  color: #9db6ff;
+  background: rgba(214,168,61,.11);
+  border: 1px solid rgba(214,168,61,.27);
+  color: #e8c66d;
   font-size: 12px;
   font-weight: 900;
   letter-spacing: 1.5px;
@@ -154,7 +154,7 @@ h1 {
 }
 
 .gradient-text {
-  background: linear-gradient(100deg, #78a4ff, #a78aff, #e09aff);
+  background: linear-gradient(100deg, #f7d879, #d6a83d, #a87919);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -175,7 +175,7 @@ h1 {
   padding: 27px;
   border-radius: 23px;
   background: var(--panel);
-  border: 1px solid rgba(140,160,255,.16);
+  border: 1px solid rgba(214,168,61,.2);
   box-shadow: 0 20px 70px rgba(0,0,0,.3);
   backdrop-filter: blur(20px);
   text-align: left;
@@ -196,8 +196,8 @@ h1 {
 input {
   width: 100%;
   min-width: 0;
-  background: rgba(5,9,20,.75);
-  border: 1px solid rgba(140,160,255,.2);
+  background: rgba(8,7,4,.85);
+  border: 1px solid rgba(214,168,61,.24);
   outline: none;
   border-radius: 13px;
   padding: 17px;
@@ -208,12 +208,12 @@ input {
 }
 
 input::placeholder {
-  color: #64718e;
+  color: #81734f;
 }
 
 input:focus {
-  border-color: #668bff;
-  box-shadow: 0 0 0 4px rgba(85,133,255,.12);
+  border-color: #e0b84f;
+  box-shadow: 0 0 0 4px rgba(214,168,61,.12);
 }
 
 button {
@@ -226,17 +226,17 @@ button {
   flex-shrink: 0;
   padding: 0 27px;
   border-radius: 13px;
-  color: white;
+  color: #171106;
   font-size: 15px;
   font-weight: 900;
-  background: linear-gradient(110deg, #527eff, #925fff);
-  box-shadow: 0 5px 25px rgba(92,105,255,.27);
+  background: linear-gradient(110deg, #f0ca65, #c99528);
+  box-shadow: 0 5px 25px rgba(214,168,61,.27);
   transition: .25s;
 }
 
 .watch-button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 9px 30px rgba(110,105,255,.45);
+  box-shadow: 0 9px 30px rgba(214,168,61,.45);
 }
 
 .watch-button:active {
@@ -245,7 +245,7 @@ button {
 
 .hint {
   margin-top: 13px;
-  color: #77849f;
+  color: #92845f;
   font-size: 12px;
 }
 
@@ -284,9 +284,9 @@ button {
 
 .video-heading span {
   font-size: 11px;
-  color: #8fa7ff;
-  background: rgba(85,133,255,.12);
-  border: 1px solid rgba(85,133,255,.2);
+  color: #e5c36a;
+  background: rgba(214,168,61,.12);
+  border: 1px solid rgba(214,168,61,.25);
   padding: 6px 11px;
   border-radius: 20px;
   font-weight: 900;
@@ -297,7 +297,7 @@ button {
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 19px;
-  border: 1px solid rgba(135,155,255,.25);
+  border: 1px solid rgba(214,168,61,.3);
   background: #000;
   box-shadow: 0 15px 60px rgba(0,0,0,.45);
 }
@@ -335,15 +335,15 @@ iframe {
   text-align: left;
   padding: 25px;
   border-radius: 18px;
-  background: rgba(19,25,43,.72);
-  border: 1px solid rgba(140,160,255,.12);
+  background: rgba(27,23,13,.78);
+  border: 1px solid rgba(214,168,61,.16);
   transition: .3s;
 }
 
 .info-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(110,145,255,.4);
-  background: rgba(28,36,62,.85);
+  border-color: rgba(214,168,61,.45);
+  background: rgba(43,35,17,.9);
 }
 
 .card-icon {
@@ -367,19 +367,19 @@ iframe {
 footer {
   text-align: center;
   padding: 30px 15px 15px;
-  border-top: 1px solid rgba(140,160,255,.1);
-  color: #7f8ba5;
+  border-top: 1px solid rgba(214,168,61,.15);
+  color: #92845f;
   font-size: 13px;
 }
 
 footer a {
-  color: #91aaff;
+  color: #e3bd59;
   text-decoration: none;
   font-weight: 800;
 }
 
 footer a:hover {
-  color: white;
+  color: #fff0bd;
 }
 
 /* Mobile */
@@ -560,7 +560,7 @@ footer a:hover {
     </a>
   </p>
 
-  <p style="margin-top:15px;font-size:11px;color:#56617a">
+  <p style="margin-top:15px;font-size:11px;color:#766944">
     © Savnac Media
   </p>
 </footer>
