@@ -279,8 +279,6 @@ filter:brightness(1.15);
 box-shadow:0 8px 30px rgba(255,190,40,.45);
 }
 
-/* ADMIN PORTAL BUTTON */
-
 .admin-portal-btn{
 position:relative;
 overflow:hidden;
@@ -298,8 +296,7 @@ font-weight:900;
 letter-spacing:.5px;
 background:linear-gradient(135deg,rgba(120,75,8,.5),rgba(255,193,55,.15));
 border:1px solid rgba(255,205,90,.65);
-box-shadow:0 0 15px rgba(255,190,40,.13),
-inset 0 1px 0 rgba(255,255,255,.12);
+box-shadow:0 0 15px rgba(255,190,40,.13),inset 0 1px 0 rgba(255,255,255,.12);
 transition:all .25s ease;
 }
 
@@ -315,17 +312,14 @@ transform:skewX(-25deg);
 transition:left .6s ease;
 }
 
-.admin-portal-btn:hover:before{
-left:150%;
-}
+.admin-portal-btn:hover:before{left:150%}
 
 .admin-portal-btn:hover{
 transform:translateY(-4px) scale(1.04);
 color:#fff4cb;
 border-color:#ffe18a;
 background:linear-gradient(120deg,#98620b,#d99b18,#ffdf83);
-box-shadow:0 0 12px #d99b18,
-0 0 30px rgba(255,190,40,.4);
+box-shadow:0 0 12px #d99b18,0 0 30px rgba(255,190,40,.4);
 }
 
 .admin-portal-btn svg{
@@ -379,11 +373,12 @@ letter-spacing:1.5px;
 margin-top:7px;
 }
 
-/* ACTIVE VISITORS LABEL AND GREEN DOT */
+/* GREEN DOT ALIGNED WITH ACTIVE VISITORS */
 
 .visitor-status{
 display:flex!important;
-align-items:center;
+align-items:center!important;
+justify-content:flex-start;
 gap:7px;
 margin-top:7px;
 color:var(--muted);
@@ -391,17 +386,22 @@ font-size:10px;
 font-weight:800;
 letter-spacing:1.5px;
 white-space:nowrap;
+line-height:1;
 }
 
-.visitor-dot{
-display:inline-block;
+.visitor-status .visitor-dot{
+display:block;
 width:7px;
 height:7px;
-flex-shrink:0;
+min-width:7px;
+flex:0 0 7px;
 border-radius:50%;
 background:#55d68b;
 box-shadow:0 0 9px #55d68b;
 margin:0;
+padding:0;
+position:relative;
+top:0;
 }
 
 .search-box{
@@ -528,11 +528,7 @@ justify-content:space-between;
 overflow:hidden;
 border:1px solid color-mix(in srgb,var(--game-color) 45%,transparent);
 border-radius:16px;
-background:
-linear-gradient(125deg,
-color-mix(in srgb,var(--game-color) 19%,transparent),
-rgba(255,255,255,.025) 55%,
-color-mix(in srgb,var(--game-color2) 12%,transparent));
+background:linear-gradient(125deg,color-mix(in srgb,var(--game-color) 19%,transparent),rgba(255,255,255,.025) 55%,color-mix(in srgb,var(--game-color2) 12%,transparent));
 box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 5px 18px rgba(0,0,0,.13);
 transition:transform .25s,border-color .25s,box-shadow .25s;
 isolation:isolate;
@@ -873,11 +869,15 @@ font-size:8px;
 letter-spacing:.7px;
 gap:4px;
 margin-top:6px;
+line-height:1;
+align-items:center!important;
 }
 
-.visitor-dot{
+.visitor-status .visitor-dot{
 width:6px;
 height:6px;
+min-width:6px;
+flex:0 0 6px;
 }
 
 .filter-pills{gap:6px}
@@ -924,7 +924,6 @@ transition:none!important;
 <div class="ambient two"></div>
 
 <nav class="top-bar" aria-label="Main navigation">
-
 <div class="top-left">
 
 <a href="menu.html" class="btn" id="menuBtn" title="Menu" aria-label="Menu">
@@ -957,7 +956,6 @@ transition:none!important;
 </div>
 
 <div class="top-right">
-
 <button class="btn" id="favBtn" title="Favorites" aria-label="Favorites">
 <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
 </button>
@@ -977,7 +975,6 @@ transition:none!important;
 <button class="btn" id="modeToggle" title="Light/dark mode" aria-label="Light/dark mode">
 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
 </button>
-
 </div>
 </nav>
 
@@ -991,14 +988,8 @@ transition:none!important;
 </header>
 
 <div class="hero-actions">
-
-<button class="btn hero-action primary" id="randomGameBtn">
-✦ Surprise me
-</button>
-
-<button class="btn hero-action" id="clearFiltersBtn">
-↺ Reset library
-</button>
+<button class="btn hero-action primary" id="randomGameBtn">✦ Surprise me</button>
+<button class="btn hero-action" id="clearFiltersBtn">↺ Reset library</button>
 
 <a href="savnac-admin-dashboard.html" class="admin-portal-btn">
 <svg viewBox="0 0 24 24">
@@ -1008,7 +999,6 @@ transition:none!important;
 </svg>
 Admin Portal
 </a>
-
 </div>
 
 <div class="dashboard">
@@ -1027,7 +1017,6 @@ Admin Portal
 <span>RECENTLY PLAYED</span>
 </div>
 
-<!-- ACTIVE VISITORS BOX -->
 <div class="stat-card">
 <strong id="visitorCount">1</strong>
 <div class="visitor-status">
@@ -1072,7 +1061,6 @@ ACTIVE VISITORS
 <section class="settings-modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
 <button id="closeSettingsBtn" aria-label="Close settings">&times;</button>
 <h2 id="settingsHeading">SETTINGS</h2>
-
 <label for="tabPreset">TAB CLOAK PRESET</label>
 
 <select id="tabPreset" class="settings-input">
@@ -1086,9 +1074,7 @@ ACTIVE VISITORS
 
 <input id="customIconUrl" class="settings-input" placeholder="Custom icon image URL" style="display:none">
 <input id="customTabTitle" class="settings-input" placeholder="Custom tab title (optional)">
-
 <button class="btn" id="applyTabBtn">Apply Tab Logo</button>
-
 <div class="settings-note">Your tab title and favicon preferences are saved on this device.</div>
 </section>
 
@@ -1133,9 +1119,7 @@ localStorage.setItem(visitorIdKey,visitorId);
 
 let count=parseInt(localStorage.getItem(visitorCountKey)||"0",10);
 
-if(!Number.isFinite(count)||count<0){
-count=0;
-}
+if(!Number.isFinite(count)||count<0)count=0;
 
 count++;
 localStorage.setItem(visitorCountKey,String(count));
@@ -1188,10 +1172,8 @@ const meta=document.createElement("small");
 
 link.href=href;
 link.title="Play "+name;
-
 icon.className="game-icon";
 icon.textContent=initials(name);
-
 label.textContent=name;
 
 meta.className="game-meta";
