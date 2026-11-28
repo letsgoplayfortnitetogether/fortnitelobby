@@ -4,90 +4,342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Canvas | Account</title>
+<title>Savnac | Account</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box}
+
 body{
-  margin:0;padding:25px 15px;min-height:100vh;
-  display:flex;justify-content:center;align-items:flex-start;
-  font-family:Arial,sans-serif;color:white;
-  background:radial-gradient(circle at top left,#172c58,#080d1a 55%,#170e35);
+  margin:0;
+  padding:25px 15px;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  font-family:'Inter',Arial,sans-serif;
+  color:#f8e5ae;
+  background:
+    radial-gradient(ellipse at 15% 15%,#49330d 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#30200a 0%,transparent 45%),
+    #100d07;
 }
+
+/* GOLD GRID */
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background-image:
+    linear-gradient(rgba(212,175,55,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(212,175,55,.12) 1px,transparent 1px);
+  background-size:45px 45px;
+  mask-image:linear-gradient(to bottom,black,transparent);
+}
+
+/* BACKGROUND GLOW */
+
+body::after{
+  content:"";
+  position:fixed;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  background:#d4a72c;
+  filter:blur(120px);
+  opacity:.12;
+  bottom:-150px;
+  right:-100px;
+  pointer-events:none;
+}
+
 .container{
-  width:100%;max-width:720px;padding:30px;
-  background:rgba(20,29,51,.92);
-  border:1px solid #ffffff18;border-radius:22px;
-  box-shadow:0 20px 60px #0008;
-  backdrop-filter:blur(15px);
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:720px;
+  padding:35px 30px;
+  background:linear-gradient(145deg,rgba(48,37,17,.94),rgba(19,15,8,.97));
+  border:1px solid rgba(212,175,55,.3);
+  border-radius:24px;
+  box-shadow:
+    0 20px 60px #0009,
+    0 0 45px rgba(212,175,55,.08),
+    inset 0 1px rgba(255,225,150,.1);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  animation:appear .6s ease;
 }
-h1{text-align:center;font-size:32px}
-h2{margin-top:0}
-.subtitle{text-align:center;color:#9eacc7;margin-bottom:25px}
+
+.container::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:15%;
+  width:70%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#ffe39a,#b99135,transparent);
+  box-shadow:0 0 18px rgba(212,175,55,.6);
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* BRAND */
+
+.brand{
+  text-align:center;
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:7px;
+  color:#f8df91;
+  text-shadow:0 0 18px rgba(212,175,55,.5);
+  margin-bottom:15px;
+}
+
+.brand span{
+  color:#fff0b0;
+}
+
+/* HEADING */
+
+h1{
+  text-align:center;
+  font-size:36px;
+  font-weight:900;
+  letter-spacing:-1px;
+  margin:10px 0;
+  color:#f8e5ae;
+}
+
+h2{
+  margin-top:0;
+  color:#f5d77a;
+}
+
+.subtitle{
+  text-align:center;
+  color:#c9b77e;
+  margin-bottom:25px;
+  font-size:14px;
+  line-height:1.6;
+}
+
 .glow{
-  width:55px;height:4px;margin:0 auto 20px;
-  border-radius:10px;background:linear-gradient(90deg,#438cff,#a16bff);
+  width:65px;
+  height:4px;
+  margin:0 auto 20px;
+  border-radius:10px;
+  background:linear-gradient(90deg,#fff0b0,#d4af37,#946515);
+  box-shadow:0 0 15px rgba(212,175,55,.5);
 }
-label{display:block;color:#9eacc7;font-size:12px;margin-top:13px}
+
+/* INPUTS */
+
+label{
+  display:block;
+  color:#d5c28e;
+  font-size:12px;
+  font-weight:700;
+  margin-top:15px;
+  letter-spacing:.3px;
+}
+
 input,select,button{
-  width:100%;padding:14px;margin:8px 0;
-  border-radius:10px;font-size:15px;
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border-radius:11px;
+  font-size:15px;
+  font-family:inherit;
 }
+
 input,select{
-  background:#0b1428;color:white;
-  border:1px solid #ffffff20;outline:none;
-}
-input:focus,select:focus{border-color:#438cff}
-button{
-  border:0;background:linear-gradient(110deg,#357eff,#8055ef);
-  color:white;font-weight:bold;cursor:pointer;
+  background:#171207;
+  color:#f8e5ae;
+  border:1px solid rgba(212,175,55,.25);
+  outline:none;
   transition:.2s;
 }
-button:hover{transform:translateY(-2px);filter:brightness(1.15)}
-button:disabled{opacity:.5;cursor:wait}
+
+input::placeholder{
+  color:#9d8b5e;
+}
+
+input:focus,select:focus{
+  border-color:#e6bd4f;
+  box-shadow:0 0 0 3px rgba(212,175,55,.12);
+}
+
+select option{
+  background:#171207;
+  color:#f8e5ae;
+}
+
+/* BUTTONS */
+/* All original buttons and functionality preserved */
+
+button{
+  border:1px solid #e6bd4f;
+  background:linear-gradient(110deg,#e2bb58,#a77b20);
+  color:#211707;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+  box-shadow:0 4px 15px rgba(212,175,55,.15);
+}
+
+button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.15);
+  box-shadow:0 7px 22px rgba(212,175,55,.3);
+}
+
+button:active{
+  transform:scale(.98);
+}
+
+button:disabled{
+  opacity:.5;
+  cursor:wait;
+}
+
 .secondary{
-  background:#ffffff10;border:1px solid #ffffff20;
+  background:linear-gradient(135deg,#38290e,#211707);
+  border:1px solid rgba(212,175,55,.4);
+  color:#f8df91;
 }
+
 #adminBtn{
-  background:#8055ef20;border:1px solid #8055ef66;
+  background:rgba(212,175,55,.1);
+  border:1px solid rgba(212,175,55,.5);
+  color:#f8df91;
 }
+
+#adminBtn:hover{
+  background:linear-gradient(110deg,#e2bb58,#a77b20);
+  color:#211707;
+}
+
+/* ADMIN PANEL */
+
 #adminPanel{
-  display:none;margin-top:25px;padding:20px;
-  border-radius:15px;background:#080f20;
-  border:1px solid #ffffff18;
+  display:none;
+  margin-top:25px;
+  padding:20px;
+  border-radius:15px;
+  background:rgba(8,6,3,.6);
+  border:1px solid rgba(212,175,55,.25);
+  box-shadow:inset 0 1px rgba(255,225,150,.05);
 }
-.controls{display:flex;gap:10px}
-.controls input{flex:1;min-width:0}
-.controls button{width:110px}
+
+.controls{
+  display:flex;
+  gap:10px;
+}
+
+.controls input{
+  flex:1;
+  min-width:0;
+}
+
+.controls button{
+  width:110px;
+}
+
+/* FEEDBACK */
+
 .feedback-item{
-  padding:15px;margin:12px 0;
-  background:#ffffff08;border:1px solid #ffffff18;
-  border-radius:12px;overflow-wrap:anywhere;
+  padding:15px;
+  margin:12px 0;
+  background:rgba(212,175,55,.06);
+  border:1px solid rgba(212,175,55,.2);
+  border-radius:12px;
+  overflow-wrap:anywhere;
 }
-.feedback-item strong{color:#82b3ff}
-.feedback-item p{white-space:pre-wrap;line-height:1.5}
-.feedback-item small{color:#91a0bb}
-.empty{text-align:center;color:#91a0bb;padding:25px}
+
+.feedback-item strong{
+  color:#f5d77a;
+}
+
+.feedback-item p{
+  white-space:pre-wrap;
+  line-height:1.5;
+  color:#f1e4c0;
+}
+
+.feedback-item small{
+  color:#b49b60;
+}
+
+.empty{
+  text-align:center;
+  color:#b49b60;
+  padding:25px;
+}
+
+/* NOTIFICATION */
+
 #notification{
-  position:fixed;top:-100px;left:50%;
+  position:fixed;
+  top:-100px;
+  left:50%;
   transform:translateX(-50%);
-  padding:14px 20px;border-radius:10px;
-  background:#16865b;color:white;
-  z-index:1000;transition:top .35s;
-  max-width:90%;overflow-wrap:anywhere;
+  padding:14px 20px;
+  border-radius:10px;
+  background:linear-gradient(110deg,#e2bb58,#a77b20);
+  color:#211707;
+  font-weight:800;
+  z-index:1000;
+  transition:top .35s;
+  max-width:90%;
+  overflow-wrap:anywhere;
+  box-shadow:0 8px 25px #0008;
 }
-#notification.error{background:#c83c50}
-.footer{text-align:center;color:#71809c;font-size:12px;margin-top:25px}
+
+#notification.error{
+  background:linear-gradient(110deg,#c83c50,#812334);
+  color:white;
+}
+
+/* FOOTER */
+
+.footer{
+  text-align:center;
+  color:#a58b50;
+  font-size:11px;
+  margin-top:25px;
+  letter-spacing:2px;
+  font-weight:700;
+}
+
 @media(max-width:500px){
-  .container{padding:22px 16px}
+  .container{padding:25px 16px}
   .controls{flex-direction:column}
   .controls button{width:100%}
+  h1{font-size:30px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
 
 <body>
 <div class="container">
+
+<div class="brand">SAVNAC<span>.</span></div>
 
 <div class="glow"></div>
 <h1>Account</h1>
@@ -127,7 +379,7 @@ button:disabled{opacity:.5;cursor:wait}
 </div>
 </div>
 
-<div class="footer">Canvas Account System</div>
+<div class="footer">SAVNAC ACCOUNT SYSTEM</div>
 </div>
 
 <div id="notification"></div>
@@ -213,7 +465,6 @@ form.addEventListener("submit", function(e) {
   }
 
   if (success) {
-    // Save email and the user's nice thing to say in feedback.
     const feedback = getData("canvas_feedback");
 
     feedback.push({
