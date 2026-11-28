@@ -10,9 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -22,12 +20,13 @@ body {
   align-items: center;
   justify-content: center;
   font-family: 'Inter', Arial, sans-serif;
-  color: white;
+  color: #f8e5ae;
   background:
-    radial-gradient(ellipse at 15% 15%, #172b62 0%, transparent 45%),
-    radial-gradient(ellipse at 85% 85%, #40145e 0%, transparent 45%),
-    #080b16;
+    radial-gradient(ellipse at 15% 15%, #49330d 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 85%, #30200a 0%, transparent 45%),
+    #100d07;
   overflow-x: hidden;
+  transition: background .35s, color .35s;
 }
 
 body::before {
@@ -35,10 +34,10 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: .18;
+  opacity: .15;
   background-image:
-    linear-gradient(rgba(100,140,255,.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(100,140,255,.12) 1px, transparent 1px);
+    linear-gradient(rgba(212,175,55,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,175,55,.12) 1px, transparent 1px);
   background-size: 45px 45px;
   mask-image: linear-gradient(to bottom, black, transparent);
 }
@@ -49,19 +48,19 @@ body::before {
   height: 350px;
   border-radius: 50%;
   filter: blur(100px);
-  opacity: .18;
+  opacity: .2;
   pointer-events: none;
   animation: float 8s ease-in-out infinite alternate;
 }
 
 .glow.one {
-  background: #3977ff;
+  background: #d4a72c;
   top: -130px;
   left: -100px;
 }
 
 .glow.two {
-  background: #a13cff;
+  background: #a87517;
   bottom: -150px;
   right: -100px;
   animation-delay: -4s;
@@ -77,21 +76,50 @@ body::before {
   max-width: 650px;
   padding: 45px 35px;
   text-align: center;
-  border: 1px solid rgba(145,170,255,.2);
+  border: 1px solid rgba(212,175,55,.3);
   border-radius: 28px;
-  background: rgba(14,19,39,.78);
+  background: linear-gradient(145deg,rgba(48,37,17,.88),rgba(19,15,8,.94));
   backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
   box-shadow:
-    0 25px 90px rgba(0,0,0,.45),
-    0 0 55px rgba(65,100,255,.09),
-    inset 0 1px rgba(255,255,255,.07);
+    0 25px 90px rgba(0,0,0,.5),
+    0 0 55px rgba(212,175,55,.09),
+    inset 0 1px rgba(255,225,150,.1);
   animation: appear .7s ease;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 2px;
+  background: linear-gradient(90deg,transparent,#ffe39a,#b99135,transparent);
+  box-shadow: 0 0 18px rgba(212,175,55,.6);
 }
 
 @keyframes appear {
   from { opacity: 0; transform: translateY(20px) scale(.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+/* SAVNAC BRAND */
+
+.brand {
+  margin: 0 auto 25px;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 7px;
+  color: #f8df91;
+  text-shadow: 0 0 18px rgba(212,175,55,.55);
+}
+
+.brand span {
+  color: #fff0b0;
+}
+
+/* LOGO */
 
 .logo {
   width: 85px;
@@ -101,25 +129,34 @@ body::before {
   margin: 0 auto 22px;
   font-size: 38px;
   border-radius: 25px;
-  background: linear-gradient(135deg, #287bff, #963dff);
-  box-shadow: 0 0 35px rgba(91,90,255,.45);
+  background: linear-gradient(135deg,#e2bb58,#9b711c,#49330d);
+  border: 1px solid rgba(255,230,160,.65);
+  box-shadow: 0 0 35px rgba(212,175,55,.35), inset 0 1px rgba(255,255,255,.3);
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(30px, 6vw, 43px);
+  font-size: clamp(30px,6vw,43px);
   font-weight: 900;
   letter-spacing: -1.8px;
+  color: #f8e5ae;
 }
 
 h1 span {
-  background: linear-gradient(90deg, #64b5ff, #b58aff);
+  background: linear-gradient(90deg,#fff2c2,#e6bd4f,#a8791e,#ffe9a1);
+  background-size: 200% auto;
   -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
+  animation: goldShine 5s linear infinite;
+}
+
+@keyframes goldShine {
+  to { background-position: 200% center; }
 }
 
 .subtitle {
-  color: #9ba9c9;
+  color: #c9b77e;
   font-size: 14px;
   line-height: 1.7;
   margin: 13px auto 28px;
@@ -131,10 +168,10 @@ h1 span {
   align-items: center;
   gap: 9px;
   padding: 9px 15px;
-  border: 1px solid rgba(100,130,255,.2);
+  border: 1px solid rgba(212,175,55,.28);
   border-radius: 30px;
-  background: rgba(60,90,180,.1);
-  color: #b7c8f5;
+  background: rgba(212,175,55,.08);
+  color: #f0d58b;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .5px;
@@ -150,8 +187,8 @@ h1 span {
 }
 
 .status.listening .dot {
-  background: #ff4c9a;
-  box-shadow: 0 0 15px #ff4c9a;
+  background: #ffd45e;
+  box-shadow: 0 0 15px #ffd45e;
   animation: pulse .8s infinite alternate;
 }
 
@@ -159,60 +196,57 @@ h1 span {
   to { opacity: .3; transform: scale(.7); }
 }
 
-.mic-area {
-  margin: 0 auto 25px;
-}
+.mic-area { margin: 0 auto 25px; }
 
 .mic-button {
   position: relative;
   width: 115px;
   height: 115px;
-  border: 0;
+  border: 1px solid #ffe39a;
   border-radius: 50%;
   cursor: pointer;
-  color: white;
+  color: #211707;
   font-size: 43px;
-  background: linear-gradient(145deg, #397fff, #853dff);
-  box-shadow: 0 0 35px rgba(86,104,255,.4);
+  background: linear-gradient(145deg,#ffe9a1,#d4a72c,#946515);
+  box-shadow: 0 0 35px rgba(212,175,55,.4), inset 0 2px 5px rgba(255,255,255,.4);
   transition: .25s ease;
 }
 
 .mic-button:hover {
   transform: scale(1.08);
-  box-shadow: 0 0 55px rgba(100,110,255,.7);
+  box-shadow: 0 0 55px rgba(212,175,55,.7), inset 0 2px 5px rgba(255,255,255,.5);
 }
 
-.mic-button:active {
-  transform: scale(.94);
-}
+.mic-button:active { transform: scale(.94); }
 
 .mic-button.listening {
   animation: micPulse 1.2s infinite;
-  background: linear-gradient(145deg, #fa438e, #a53dff);
+  background: linear-gradient(145deg,#fff0b3,#d6a52c);
 }
 
 @keyframes micPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(180,80,255,.4); }
-  50% { box-shadow: 0 0 0 22px rgba(180,80,255,0); }
+  0%,100% { box-shadow: 0 0 0 0 rgba(212,175,55,.4); }
+  50% { box-shadow: 0 0 0 22px rgba(212,175,55,0); }
 }
 
 .mic-label {
   margin-top: 15px;
-  color: #aebcda;
+  color: #d9c17d;
   font-size: 13px;
 }
 
 .command-box {
   padding: 20px;
   margin: 28px 0;
-  border: 1px solid rgba(130,155,255,.14);
+  border: 1px solid rgba(212,175,55,.2);
   border-radius: 18px;
-  background: rgba(255,255,255,.035);
+  background: rgba(212,175,55,.045);
   text-align: left;
+  box-shadow: inset 0 1px rgba(255,225,150,.04);
 }
 
 .command-title {
-  color: #8296c4;
+  color: #d4af50;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -224,15 +258,12 @@ h1 span {
   align-items: center;
   gap: 12px;
   padding: 10px 0;
-  color: #dce5ff;
+  color: #f1e4c0;
   font-size: 13px;
-  border-bottom: 1px solid rgba(255,255,255,.06);
+  border-bottom: 1px solid rgba(212,175,55,.12);
 }
 
-.command:last-child {
-  border: 0;
-  padding-bottom: 0;
-}
+.command:last-child { border: 0; padding-bottom: 0; }
 
 .command-icon {
   width: 32px;
@@ -241,28 +272,25 @@ h1 span {
   place-items: center;
   flex-shrink: 0;
   border-radius: 10px;
-  background: rgba(91,117,255,.15);
+  background: rgba(212,175,55,.13);
+  border: 1px solid rgba(212,175,55,.2);
 }
 
-.command b {
-  color: #80baff;
-}
+.command b { color: #f5d77a; }
 
 .result {
   min-height: 48px;
   padding: 14px 16px;
   margin-bottom: 22px;
   border-radius: 13px;
-  background: rgba(5,9,23,.55);
-  border: 1px solid rgba(130,155,255,.12);
-  color: #b9c8e8;
+  background: rgba(5,9,5,.45);
+  border: 1px solid rgba(212,175,55,.18);
+  color: #d9c994;
   font-size: 13px;
   line-height: 1.5;
 }
 
-.result strong {
-  color: white;
-}
+.result strong { color: #ffe39a; }
 
 .buttons {
   display: flex;
@@ -273,36 +301,48 @@ h1 span {
 
 .action-button {
   padding: 13px 22px;
-  border: 1px solid rgba(135,160,255,.25);
+  border: 1px solid rgba(212,175,55,.45);
   border-radius: 13px;
-  background: rgba(70,95,170,.13);
-  color: white;
+  background: linear-gradient(135deg,#38290e,#211707);
+  color: #f8df91;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   transition: .2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
 }
 
 .action-button:hover {
-  background: rgba(90,120,230,.25);
-  border-color: #829dff;
+  background: linear-gradient(135deg,#e2bb58,#a77b20);
+  border-color: #ffe39a;
+  color: #211707;
   transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(212,175,55,.25);
 }
 
-.home-button {
-  background: rgba(255,255,255,.06);
-}
+.action-button:active { transform: scale(.97); }
+
+.home-button { background: rgba(255,255,255,.045); }
 
 .footer {
   margin-top: 28px;
-  color: #657494;
+  color: #a58b50;
   font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
 }
 
-@media(max-width: 500px) {
+@media(max-width:500px) {
   body { padding: 15px; }
   .container { padding: 35px 20px; }
   .mic-button { width: 100px; height: 100px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
 }
 </style>
 </head>
@@ -313,12 +353,14 @@ h1 span {
 
 <main class="container">
 
+  <div class="brand">SAVNAC<span>.</span></div>
+
   <div class="logo">🎙️</div>
 
   <h1>Voice <span>Commands</span></h1>
 
   <p class="subtitle">
-    Your voice is your controller. Tell Canvas what game you want to play and let the magic happen.
+    Your voice is your controller. Tell Savnac what game you want to play and let the magic happen.
   </p>
 
   <div class="status" id="status">
@@ -359,7 +401,7 @@ h1 span {
     <button class="action-button home-button" onclick="goHome()">⌂ Home</button>
   </div>
 
-  <div class="footer">CANVAS ARCADE • VOICE CONTROL SYSTEM</div>
+  <div class="footer">SAVNAC ARCADE • VOICE CONTROL SYSTEM</div>
 </main>
 
 <script>
