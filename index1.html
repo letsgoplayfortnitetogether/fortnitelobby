@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,91 +6,101 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Canvas Arcade — Play Something Great</title>
 <link id="favicon" rel="icon" href="https://www.wabash.edu/images2/technology/canvas.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
---bg:#070914;
---glass:rgba(14,18,34,.84);
---border:rgba(255,255,255,.1);
+--bg:#070d1b;
+--glass:rgba(13,24,47,.88);
+--border:rgba(75,155,255,.17);
 --card:rgba(255,255,255,.045);
---hover:rgba(0,240,255,.1);
---text:#f1f5ff;
---muted:#94a3b8;
---accent:#00eaff;
---accent2:#9b5cff;
---glow:rgba(0,234,255,.3);
---scroll:rgba(0,234,255,.4);
+--hover:rgba(0,140,255,.15);
+--text:#f3f7ff;
+--muted:#8ea6c7;
+--accent:#168cff;
+--accent2:#00d4ff;
+--glow:rgba(0,145,255,.3);
+--scroll:#168cff;
 }
 
 body.light-mode{
---bg:#edf3ff;
---glass:rgba(255,255,255,.9);
---border:rgba(15,23,42,.1);
---card:rgba(15,23,42,.035);
---hover:rgba(2,132,199,.1);
---text:#0f172a;
---muted:#64748b;
---accent:#0284c7;
---accent2:#7c3aed;
---glow:rgba(2,132,199,.2);
---scroll:rgba(2,132,199,.3);
+--bg:#edf5ff;
+--glass:rgba(255,255,255,.93);
+--border:rgba(15,90,170,.14);
+--card:rgba(15,50,100,.045);
+--hover:rgba(0,130,255,.1);
+--text:#102440;
+--muted:#66809e;
+--accent:#0879dc;
+--accent2:#00a9db;
+--glow:rgba(0,130,255,.18);
+--scroll:#168cff;
 }
 
 *{box-sizing:border-box}
+
 html,body{
 margin:0;
 min-height:100%;
 font-family:Inter,sans-serif;
 overflow-x:hidden;
 -webkit-font-smoothing:antialiased;
+scroll-behavior:smooth;
 }
 
 body{
 background:var(--bg);
 color:var(--text);
 min-height:100vh;
-padding-top:78px;
+padding-top:82px;
 transition:background .3s,color .3s;
 }
 
 button,input,select{font:inherit}
-::-webkit-scrollbar{width:6px}
-::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:20px}
+
+::-webkit-scrollbar{width:7px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{
+background:var(--scroll);
+border-radius:20px;
+}
 
 #particles-js{
 position:fixed;
 inset:0;
 z-index:-3;
 background:
-radial-gradient(ellipse at 50% 0%,#17243b 0%,#090b10 70%);
+radial-gradient(ellipse at 50% -10%,#123c72 0%,transparent 48%),
+radial-gradient(ellipse at 10% 50%,#09244b 0%,transparent 45%),
+linear-gradient(145deg,#060b17,#091529 65%,#071020);
 }
 
 body.light-mode #particles-js{
-background:radial-gradient(ellipse at 50% 0%,#dbeafe,#edf2f8 75%);
+background:radial-gradient(ellipse at 50% 0%,#c7e4ff,#edf5ff 75%);
 }
 
 .ambient{
 position:fixed;
-width:380px;
-height:380px;
+width:450px;
+height:450px;
 border-radius:50%;
-filter:blur(120px);
-opacity:.2;
+filter:blur(130px);
+opacity:.18;
 pointer-events:none;
 z-index:-2;
-background:var(--accent);
-top:180px;
-left:-180px;
+background:#008cff;
+top:150px;
+left:-220px;
 }
 
 .ambient.two{
-background:var(--accent2);
+background:#00d4ff;
 left:auto;
-right:-180px;
-top:450px;
+right:-220px;
+top:500px;
 }
 
 .top-bar{
@@ -97,18 +108,18 @@ position:fixed;
 top:10px;
 left:50%;
 transform:translateX(-50%);
-width:calc(100% - 24px);
-max-width:1250px;
-min-height:52px;
+width:calc(100% - 30px);
+max-width:1350px;
+min-height:58px;
 display:flex;
 align-items:center;
 justify-content:space-between;
-padding:7px 12px;
+padding:8px 13px;
 background:var(--glass);
-backdrop-filter:blur(18px);
+backdrop-filter:blur(22px);
 border:1px solid var(--border);
-border-radius:15px;
-box-shadow:0 12px 35px rgba(0,0,0,.3);
+border-radius:17px;
+box-shadow:0 12px 40px rgba(0,0,0,.28);
 z-index:9999;
 gap:8px;
 }
@@ -116,13 +127,13 @@ gap:8px;
 .top-left,.top-center,.top-right{
 display:flex;
 align-items:center;
-gap:7px;
+gap:8px;
 }
 
 .top-center{
 color:var(--muted);
-font-size:12px;
-padding:6px 12px;
+font-size:11px;
+padding:8px 13px;
 background:var(--card);
 border:1px solid var(--border);
 border-radius:30px;
@@ -135,24 +146,24 @@ display:inline-flex;
 align-items:center;
 justify-content:center;
 gap:6px;
-height:35px;
-min-width:35px;
-padding:0 10px;
-border-radius:9px;
+height:37px;
+min-width:37px;
+padding:0 11px;
+border-radius:11px;
 background:var(--card);
 border:1px solid var(--border);
 color:var(--text);
 cursor:pointer;
 text-decoration:none;
 font-size:13px;
-font-weight:500;
-transition:all .2s ease;
+font-weight:600;
+transition:all .22s ease;
 white-space:nowrap;
 }
 
 .btn svg{
-width:16px;
-height:16px;
+width:17px;
+height:17px;
 stroke:currentColor;
 fill:none;
 stroke-width:2;
@@ -161,17 +172,17 @@ stroke-linejoin:round;
 }
 
 .btn:hover{
-transform:translateY(-2px);
-color:var(--accent);
+transform:translateY(-3px);
+color:var(--accent2);
 border-color:var(--accent);
 background:var(--hover);
-box-shadow:0 4px 18px var(--glow);
+box-shadow:0 5px 20px var(--glow);
 }
 
 .btn.active{
-color:var(--accent);
+color:var(--accent2);
 border-color:var(--accent);
-background:linear-gradient(135deg,rgba(0,240,255,.18),rgba(139,92,246,.18));
+background:linear-gradient(135deg,rgba(0,140,255,.2),rgba(0,212,255,.12));
 }
 
 #secret-button{
@@ -184,12 +195,12 @@ cursor:default;
 .page-wrap{
 display:flex;
 justify-content:center;
-padding:30px 16px 50px;
+padding:35px 20px 60px;
 }
 
 .content-wrapper{
 width:100%;
-max-width:1040px;
+max-width:1150px;
 text-align:center;
 position:relative;
 }
@@ -198,24 +209,14 @@ position:relative;
 display:flex;
 flex-direction:column;
 align-items:center;
-margin-bottom:22px;
-}
-
-.hero-header:after{
-content:"";
-width:90px;
-height:3px;
-margin-top:18px;
-border-radius:9px;
-background:linear-gradient(90deg,var(--accent),var(--accent2));
-box-shadow:0 0 18px var(--glow);
+margin-bottom:28px;
 }
 
 .hero-logo{
-height:85px;
+height:90px;
 max-width:90%;
 object-fit:contain;
-filter:drop-shadow(0 0 18px var(--glow));
+filter:drop-shadow(0 0 22px var(--glow));
 transition:transform .3s;
 }
 
@@ -223,222 +224,202 @@ transition:transform .3s;
 
 h1{
 font-family:Orbitron,sans-serif;
-font-size:clamp(30px,5vw,48px);
-margin:10px 0 5px;
-letter-spacing:4px;
-background:linear-gradient(90deg,var(--accent),var(--accent2));
+font-size:clamp(32px,5vw,55px);
+margin:13px 0 7px;
+letter-spacing:5px;
+background:linear-gradient(100deg,#168cff,#00d4ff,#8cbdff);
 background-clip:text;
 -webkit-background-clip:text;
 color:transparent;
-text-shadow:0 0 32px var(--glow);
+filter:drop-shadow(0 0 20px var(--glow));
 }
 
 .subtitle{
 color:var(--muted);
-letter-spacing:2.5px;
+letter-spacing:3px;
 font-size:11px;
-font-weight:700;
-margin-top:5px;
+font-weight:800;
+margin-top:8px;
+}
+
+.hero-header:after{
+content:"";
+width:100px;
+height:3px;
+margin-top:21px;
+border-radius:9px;
+background:linear-gradient(90deg,#168cff,#00d4ff);
+box-shadow:0 0 20px var(--glow);
 }
 
 .hero-actions{
 display:flex;
 justify-content:center;
-gap:10px;
+gap:12px;
 flex-wrap:wrap;
-margin:0 auto 22px;
+margin:0 auto 25px;
 }
 
 .hero-action{
-height:40px;
-padding:0 16px;
+height:43px;
+padding:0 19px;
 border-radius:12px;
-font-weight:700;
+font-weight:800;
 }
 
 .hero-action.primary{
-background:linear-gradient(110deg,var(--accent),var(--accent2));
-color:#07111b;
+background:linear-gradient(110deg,#087bff,#00c7f5);
+color:white;
 border:0;
+box-shadow:0 6px 22px rgba(0,140,255,.25);
 }
 
 .hero-action.primary:hover{
-color:#07111b;
-filter:brightness(1.12);
+color:white;
+filter:brightness(1.15);
+box-shadow:0 8px 30px rgba(0,140,255,.4);
 }
 
 .dashboard{
 display:grid;
 grid-template-columns:repeat(3,1fr);
-gap:10px;
-margin:0 auto 20px;
+gap:13px;
+margin:0 auto 25px;
 }
 
 .stat-card{
-padding:13px;
+padding:17px;
 border:1px solid var(--border);
-border-radius:14px;
+border-radius:16px;
 background:var(--glass);
 text-align:left;
 backdrop-filter:blur(14px);
+box-shadow:0 7px 25px rgba(0,0,0,.1);
+transition:.25s;
+}
+
+.stat-card:hover{
+transform:translateY(-4px);
+border-color:var(--accent);
+box-shadow:0 8px 25px var(--glow);
 }
 
 .stat-card strong{
 display:block;
-color:var(--accent);
-font:800 20px Orbitron,sans-serif;
+color:var(--accent2);
+font:800 23px Orbitron,sans-serif;
 }
 
 .stat-card span{
 display:block;
 color:var(--muted);
 font-size:10px;
-font-weight:700;
-letter-spacing:1.3px;
-margin-top:5px;
+font-weight:800;
+letter-spacing:1.5px;
+margin-top:7px;
 }
 
 .search-box{
 position:relative;
-margin:0 auto 12px;
+margin:0 auto 19px;
 width:100%;
 }
 
 .search-icon{
 position:absolute;
-left:17px;
+left:19px;
 top:50%;
 transform:translateY(-50%);
-color:var(--muted);
-font-size:19px;
+color:var(--accent2);
+font-size:23px;
 pointer-events:none;
 }
 
 #searchInput{
 width:100%;
-padding:16px 48px;
-border-radius:15px;
+padding:19px 55px;
+border-radius:16px;
 border:1px solid var(--border);
 background:var(--glass);
 backdrop-filter:blur(14px);
 color:var(--text);
 font-size:15px;
 outline:none;
-box-shadow:0 8px 25px rgba(0,0,0,.2);
-transition:.2s;
+box-shadow:0 9px 30px rgba(0,0,0,.2);
+transition:.25s;
 }
 
 #searchInput::placeholder{color:var(--muted)}
 
 #searchInput:focus{
 border-color:var(--accent);
-box-shadow:0 0 0 3px var(--glow);
+box-shadow:0 0 0 3px var(--glow),0 10px 30px rgba(0,0,0,.2);
 }
 
 .search-hint{
 position:absolute;
-right:13px;
+right:16px;
 top:50%;
 transform:translateY(-50%);
 font-size:10px;
 color:var(--muted);
 border:1px solid var(--border);
-border-radius:6px;
-padding:4px 6px;
+border-radius:7px;
+padding:5px 8px;
 pointer-events:none;
-}
-
-.library-tools{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-margin:0 2px 12px;
-flex-wrap:wrap;
 }
 
 .filter-pills{
 display:flex;
-gap:7px;
+gap:9px;
 flex-wrap:wrap;
+margin:0 0 17px;
 }
 
 .filter-pill{
 border:1px solid var(--border);
-border-radius:999px;
+border-radius:11px;
 background:var(--glass);
 color:var(--muted);
-padding:8px 13px;
-font-size:11px;
-font-weight:700;
+padding:10px 16px;
+font-size:12px;
+font-weight:800;
 cursor:pointer;
 transition:.2s;
 }
 
 .filter-pill:hover,.filter-pill.active{
-color:var(--accent);
+color:white;
 border-color:var(--accent);
-background:var(--hover);
-}
-
-#sortSelect,#categorySelect{
-background:var(--glass);
-color:var(--text);
-border:1px solid var(--border);
-border-radius:9px;
-padding:8px 10px;
-font-size:11px;
-outline:none;
-max-width:100%;
-}
-
-.library-extra{
-display:flex;
-gap:7px;
-align-items:center;
-flex-wrap:wrap;
-}
-
-.tool-btn{
-border:1px solid var(--border);
-border-radius:9px;
-background:var(--glass);
-color:var(--muted);
-padding:8px 10px;
-font-size:11px;
-font-weight:700;
-cursor:pointer;
-}
-
-.tool-btn:hover,.tool-btn.active{
-border-color:var(--accent);
-color:var(--accent);
-background:var(--hover);
+background:linear-gradient(110deg,#087bff,#087bdc);
+box-shadow:0 4px 16px var(--glow);
 }
 
 .game-heading{
 display:flex;
 justify-content:space-between;
 align-items:center;
-margin:8px 3px 12px;
-font-size:13px;
+margin:12px 4px 13px;
+font-size:12px;
+font-weight:800;
+letter-spacing:1.5px;
 color:var(--muted);
 }
 
 #gameCount{
-color:var(--accent);
-font-weight:700;
+color:var(--accent2);
+font-weight:900;
 }
 
 #gamesContainer{
-max-height:650px;
+max-height:700px;
 overflow-y:auto;
-padding:15px;
+padding:17px;
 border-radius:20px;
 border:1px solid var(--border);
 background:var(--glass);
-backdrop-filter:blur(16px);
-box-shadow:0 18px 45px rgba(0,0,0,.3);
+backdrop-filter:blur(18px);
+box-shadow:0 20px 55px rgba(0,0,0,.28);
 }
 
 #gamesList{
@@ -447,78 +428,68 @@ padding:0;
 margin:0;
 display:grid;
 grid-template-columns:repeat(3,minmax(0,1fr));
-gap:14px;
+gap:13px;
 }
 
-/* GAME CARD REDESIGN */
+/* GAME CARDS */
 
 #gamesList li{
---game-color:#00d9ff;
---game-color2:#675cff;
+--game-color:#168cff;
+--game-color2:#00d4ff;
 position:relative;
 min-width:0;
-min-height:88px;
+min-height:91px;
 display:flex;
 align-items:center;
 justify-content:space-between;
 overflow:hidden;
-border:1px solid color-mix(in srgb,var(--game-color) 30%,transparent);
-border-radius:17px;
+border:1px solid color-mix(in srgb,var(--game-color) 32%,transparent);
+border-radius:16px;
 background:
-linear-gradient(135deg,
-color-mix(in srgb,var(--game-color) 13%,transparent),
+linear-gradient(125deg,
+color-mix(in srgb,var(--game-color) 15%,transparent),
 rgba(255,255,255,.025) 55%,
 color-mix(in srgb,var(--game-color2) 10%,transparent));
-box-shadow:
-inset 0 1px 0 rgba(255,255,255,.06),
-0 5px 16px rgba(0,0,0,.13);
-transition:
-transform .25s ease,
-border-color .25s ease,
-box-shadow .25s ease,
-background .25s ease;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 5px 18px rgba(0,0,0,.13);
+transition:transform .25s,border-color .25s,box-shadow .25s;
 isolation:isolate;
 }
 
 #gamesList li:before{
 content:"";
 position:absolute;
-width:110px;
-height:110px;
-right:-55px;
-top:-60px;
+width:130px;
+height:130px;
+right:-65px;
+top:-70px;
 border-radius:50%;
 background:var(--game-color);
 filter:blur(45px);
 opacity:.17;
 z-index:-1;
-transition:opacity .25s,transform .35s;
+transition:.3s;
 }
 
 #gamesList li:after{
 content:"";
 position:absolute;
 left:0;
-top:15%;
-bottom:15%;
+top:18%;
+bottom:18%;
 width:3px;
 border-radius:5px;
 background:linear-gradient(180deg,var(--game-color),var(--game-color2));
 box-shadow:0 0 12px var(--game-color);
-opacity:.8;
 }
 
 #gamesList li:hover{
 transform:translateY(-5px) scale(1.015);
 border-color:var(--game-color);
-box-shadow:
-0 12px 28px rgba(0,0,0,.3),
-0 0 18px color-mix(in srgb,var(--game-color) 22%,transparent),
-inset 0 1px 0 rgba(255,255,255,.1);
+box-shadow:0 13px 30px rgba(0,0,0,.3),0 0 20px color-mix(in srgb,var(--game-color) 25%,transparent);
 }
 
 #gamesList li:hover:before{
-opacity:.38;
+opacity:.4;
 transform:scale(1.5);
 }
 
@@ -558,9 +529,7 @@ font-weight:900;
 color:white;
 background:linear-gradient(135deg,var(--game-color),var(--game-color2));
 border:1px solid rgba(255,255,255,.23);
-box-shadow:
-0 5px 15px color-mix(in srgb,var(--game-color) 30%,transparent),
-inset 0 1px 0 rgba(255,255,255,.3);
+box-shadow:0 5px 15px color-mix(in srgb,var(--game-color) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.3);
 transition:transform .3s,box-shadow .3s;
 position:relative;
 overflow:hidden;
@@ -570,32 +539,22 @@ overflow:hidden;
 content:"";
 position:absolute;
 inset:0;
-background:linear-gradient(135deg,rgba(255,255,255,.28),transparent 55%);
+background:linear-gradient(135deg,rgba(255,255,255,.3),transparent 55%);
 pointer-events:none;
 }
 
 #gamesList li:hover .game-icon{
 transform:rotate(-6deg) scale(1.1);
-box-shadow:0 0 22px color-mix(in srgb,var(--game-color) 45%,transparent);
+box-shadow:0 0 23px color-mix(in srgb,var(--game-color) 45%,transparent);
 }
 
 .game-meta{
 display:block;
 color:var(--muted);
 font-size:9px;
-font-weight:600;
+font-weight:700;
 margin-top:5px;
 letter-spacing:1px;
-}
-
-#gamesList li .game-category{
-display:block;
-color:var(--game-color);
-font-size:8px;
-font-weight:900;
-letter-spacing:1px;
-margin-top:4px;
-text-transform:uppercase;
 }
 
 .star{
@@ -622,19 +581,9 @@ color:#facc15;
 text-shadow:0 0 12px rgba(250,204,21,.7);
 }
 
-#gamesList.compact{
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:8px;
-}
-
-#gamesList.compact li{min-height:55px}
-#gamesList.compact li a{padding:8px;gap:8px;font-size:11px}
-#gamesList.compact .game-icon{width:34px;height:34px;border-radius:10px;font-size:10px}
-#gamesList.compact .game-meta{display:none}
-
 #emptyMessage{
 display:none;
-padding:30px;
+padding:35px;
 color:var(--muted);
 font-size:14px;
 }
@@ -644,13 +593,13 @@ display:flex;
 justify-content:center;
 align-items:center;
 gap:8px;
-margin-top:16px;
-padding:13px;
+margin-top:18px;
+padding:15px;
 background:var(--card);
 border:1px solid var(--border);
-border-radius:11px;
+border-radius:12px;
 color:var(--muted);
-font-size:13px;
+font-size:12px;
 }
 
 #backupInput{display:none}
@@ -658,8 +607,8 @@ font-size:13px;
 .modal-overlay{
 position:fixed;
 inset:0;
-background:rgba(0,0,0,.55);
-backdrop-filter:blur(5px);
+background:rgba(0,0,0,.65);
+backdrop-filter:blur(7px);
 z-index:9998;
 display:none;
 }
@@ -679,7 +628,7 @@ gap:14px;
 background:var(--glass);
 color:var(--text);
 border:1px solid var(--accent);
-border-radius:17px;
+border-radius:18px;
 box-shadow:0 25px 70px rgba(0,0,0,.6),0 0 25px var(--glow);
 backdrop-filter:blur(20px);
 z-index:10000;
@@ -694,7 +643,7 @@ transform:translate(-50%,-50%) scale(1);
 font-family:Orbitron,sans-serif;
 font-size:19px;
 margin:0 0 5px;
-color:var(--accent);
+color:var(--accent2);
 }
 
 .settings-modal label{
@@ -742,7 +691,7 @@ transform:translate(-50%,20px);
 opacity:0;
 pointer-events:none;
 z-index:10010;
-padding:11px 16px;
+padding:12px 18px;
 border:1px solid var(--accent);
 border-radius:12px;
 background:var(--glass);
@@ -768,8 +717,8 @@ position:fixed;
 width:7px;
 height:7px;
 border-radius:50%;
-background:var(--accent);
-box-shadow:0 0 12px var(--accent);
+background:var(--accent2);
+box-shadow:0 0 12px var(--accent2);
 pointer-events:none;
 transform:translate(-50%,-50%);
 z-index:10002;
@@ -780,7 +729,7 @@ position:fixed;
 width:27px;
 height:27px;
 border:1px solid var(--accent);
-background:rgba(0,240,255,.07);
+background:rgba(0,140,255,.08);
 border-radius:50%;
 pointer-events:none;
 transform:translate(-50%,-50%);
@@ -791,13 +740,13 @@ transition:width .18s,height .18s,background .18s;
 .cursor.hovering{
 width:42px;
 height:42px;
-background:rgba(0,240,255,.14);
+background:rgba(0,140,255,.15);
 border-color:var(--accent2);
 }
 
-/* Unique colors for different games */
+/* GAME COLORS */
 
-#gamesList li:nth-child(10n+1){--game-color:#00e5ff;--game-color2:#2563eb}
+#gamesList li:nth-child(10n+1){--game-color:#00c8ff;--game-color2:#2563eb}
 #gamesList li:nth-child(10n+2){--game-color:#a78bfa;--game-color2:#7c3aed}
 #gamesList li:nth-child(10n+3){--game-color:#fb923c;--game-color2:#ef4444}
 #gamesList li:nth-child(10n+4){--game-color:#facc15;--game-color2:#f97316}
@@ -810,11 +759,11 @@ border-color:var(--accent2);
 
 @media(max-width:850px){
 #gamesList{grid-template-columns:repeat(2,minmax(0,1fr))}
-#gamesList.compact{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 @media(max-width:650px){
 body{padding-top:65px;cursor:auto}
+
 .top-bar{
 top:5px;
 width:calc(100% - 10px);
@@ -822,30 +771,33 @@ min-height:46px;
 padding:5px;
 gap:3px;
 }
+
 .top-left,.top-right{gap:4px}
 .top-center{display:none}
 .btn{min-width:30px;height:32px;padding:0 7px;font-size:12px}
+
 #welcomeMessage{display:none}
+
 .page-wrap{padding:22px 10px 35px}
-h1{font-size:27px}
+h1{font-size:27px;letter-spacing:3px}
 .hero-logo{height:70px}
+
 .dashboard{gap:7px}
-.stat-card{padding:10px}
+.stat-card{padding:11px}
 .stat-card strong{font-size:16px}
-.stat-card span{font-size:8px}
-.library-tools{align-items:flex-start}
-.library-extra{width:100%;justify-content:space-between}
-.filter-pills{gap:5px}
-.filter-pill{padding:7px 10px;font-size:10px}
-#categorySelect{flex:1}
+.stat-card span{font-size:8px;letter-spacing:1px}
+
+.filter-pills{gap:6px}
+.filter-pill{padding:9px 12px;font-size:10px}
+
 #gamesContainer{max-height:66vh;padding:9px}
 #gamesList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#gamesList.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
 #gamesList li{min-height:69px}
 #gamesList li a{padding:9px;gap:8px;font-size:11px}
 .game-icon{width:39px;height:39px;font-size:10px;border-radius:11px}
 .game-meta{display:none}
 .star{padding:8px;font-size:16px}
+
 .search-hint{display:none}
 .cursor,.cursor-dot{display:none}
 }
@@ -866,28 +818,37 @@ transition:none!important;
 </head>
 
 <body>
+
 <div id="particles-js"></div>
 <div class="ambient"></div>
 <div class="ambient two"></div>
 
 <nav class="top-bar" aria-label="Main navigation">
+
 <div class="top-left">
+
 <a href="menu.html" class="btn" id="menuBtn" title="Menu" aria-label="Menu">
 <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
 </a>
+
 <span id="welcomeMessage"></span>
+
 <button class="btn" id="settingsBtn" title="Settings" aria-label="Settings">
 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82A1.65 1.65 0 0 0 3.22 14H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
 </button>
+
 <a href="chat.html" class="btn" id="chatBtn" title="Chat" aria-label="Chat">
 <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
 </a>
+
 <a href="admin.html" class="btn" id="adminBtn" title="Admin" aria-label="Admin">
 <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
 </a>
+
 <a href="ytu.html" class="btn" id="YouTubeUnblockerBtn" title="YouTube" aria-label="YouTube">
 <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/></svg>
 </a>
+
 </div>
 
 <div class="top-center">
@@ -896,21 +857,27 @@ transition:none!important;
 </div>
 
 <div class="top-right">
+
 <button class="btn" id="favBtn" title="Favorites" aria-label="Favorites">
 <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
 </button>
+
 <button class="btn" id="recentsBtn" title="Recently played" aria-label="Recently played">
 <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
 </button>
+
 <button class="btn" id="bgToggleBtn" title="Change background" aria-label="Change background">
 <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-1.1-.9-2-2-2h-1.5a1.5 1.5 0 0 1-1.2-2.4A2 2 0 0 0 14.7 4H12z"/><circle cx="7.5" cy="10" r="1"/><circle cx="10" cy="6.5" r="1"/><circle cx="15" cy="7" r="1"/></svg>
 </button>
+
 <button class="btn" id="musicToggleBtn" title="Music" aria-label="Music">
 <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
 </button>
+
 <button class="btn" id="modeToggle" title="Light/dark mode" aria-label="Light/dark mode">
 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
 </button>
+
 </div>
 </nav>
 
@@ -940,35 +907,10 @@ transition:none!important;
 <span class="search-hint">/ to search</span>
 </div>
 
-<div class="library-tools">
 <div class="filter-pills">
 <button class="filter-pill active" data-filter="all">All games</button>
 <button class="filter-pill" data-filter="favorites">★ Favorites</button>
 <button class="filter-pill" data-filter="recents">◷ Recent</button>
-</div>
-
-<div class="library-extra">
-<select id="categorySelect" aria-label="Filter by genre">
-<option value="all">All genres</option>
-<option value="action">Action</option>
-<option value="arcade">Arcade</option>
-<option value="racing">Racing</option>
-<option value="sports">Sports</option>
-<option value="strategy">Strategy</option>
-<option value="puzzle">Puzzle</option>
-<option value="simulation">Simulation</option>
-</select>
-<select id="sortSelect" aria-label="Sort games">
-<option value="default">Default order</option>
-<option value="az">Name: A–Z</option>
-<option value="za">Name: Z–A</option>
-<option value="recent">Recently played first</option>
-</select>
-<button class="tool-btn" id="viewToggle" type="button" title="Toggle compact view">▦ View</button>
-<button class="tool-btn" id="exportBtn" type="button" title="Export favorites and history">⇩ Backup</button>
-<button class="tool-btn" id="importBtn" type="button" title="Restore a backup">⇧ Restore</button>
-<input id="backupInput" type="file" accept="application/json">
-</div>
 </div>
 
 <div class="game-heading">
@@ -981,7 +923,10 @@ transition:none!important;
 <div id="emptyMessage">No games found. Try another search or reset your filters.</div>
 </section>
 
-<div id="randomText"><span>✦</span><span>Pick a game, chase a high score, and have fun.</span></div>
+<div id="randomText">
+<span>✦</span>
+<span>Pick a game, chase a high score, and have fun.</span>
+</div>
 
 </div>
 </main>
@@ -991,7 +936,9 @@ transition:none!important;
 <section class="settings-modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
 <button id="closeSettingsBtn" aria-label="Close settings">&times;</button>
 <h2 id="settingsHeading">SETTINGS</h2>
+
 <label for="tabPreset">TAB CLOAK PRESET</label>
+
 <select id="tabPreset" class="settings-input">
 <option value="canvas">Canvas</option>
 <option value="google">Google</option>
@@ -1000,9 +947,12 @@ transition:none!important;
 <option value="newtab">New Tab</option>
 <option value="custom">Custom URL...</option>
 </select>
+
 <input id="customIconUrl" class="settings-input" placeholder="Custom icon image URL" style="display:none">
 <input id="customTabTitle" class="settings-input" placeholder="Custom tab title (optional)">
+
 <button class="btn" id="applyTabBtn">Apply Tab Logo</button>
+
 <div class="settings-note">Your tab title and favicon preferences are saved on this device.</div>
 </section>
 
@@ -1051,35 +1001,17 @@ $("favoritesStat").textContent=favorites.length;
 $("recentStat").textContent=recents.length;
 }
 
-const categoryFor=name=>{
-const n=name.toLowerCase();
-if(/slope|moto|drift|drive mad|snow rider|wheelie|poly track|flight/.test(n))return "racing";
-if(/soccer|football|basket|baseball|boxing|cup|retro bowl/.test(n))return "sports";
-if(/2048|tetris|hextris|block blast|snake|crossy|tomb|we become/.test(n))return "puzzle";
-if(/bloons|age of war|monkey mart|oregon trail|bitlife|cookie clicker/.test(n))return "strategy";
-if(/minecraft|simulator|life|mart|bitlife/.test(n))return "simulation";
-if(/fnaf|granny|shooter|gun|zombies|superhot|1v1|among us|archer|war|hook|yohoho|assassin/.test(n))return "action";
-return "arcade";
-};
-
 function renderGames(){
 gamesList.replaceChildren();
 
 const search=searchInput.value.toLowerCase().trim();
-const category=$("categorySelect").value;
 
 let filtered=games.filter(([name])=>
 name.toLowerCase().includes(search)&&
 (currentFilter==="all"||
 (currentFilter==="favorites"&&favorites.includes(name))||
-(currentFilter==="recents"&&recents.includes(name)))&&
-(category==="all"||categoryFor(name)===category)
+(currentFilter==="recents"&&recents.includes(name)))
 );
-
-const sort=$("sortSelect").value;
-if(sort==="az")filtered.sort((a,b)=>a[0].localeCompare(b[0]));
-if(sort==="za")filtered.sort((a,b)=>b[0].localeCompare(a[0]));
-if(sort==="recent")filtered.sort((a,b)=>recents.indexOf(a[0])-recents.indexOf(b[0]));
 
 filtered.forEach(([name,href])=>{
 const li=document.createElement("li");
@@ -1088,7 +1020,6 @@ const icon=document.createElement("div");
 const label=document.createElement("span");
 const star=document.createElement("button");
 const meta=document.createElement("small");
-const genre=document.createElement("small");
 
 link.href=href;
 link.title="Play "+name;
@@ -1101,10 +1032,7 @@ label.textContent=name;
 meta.className="game-meta";
 meta.textContent=recents.includes(name)?"PLAY AGAIN":"READY TO PLAY";
 
-genre.className="game-category";
-genre.textContent=categoryFor(name);
-
-label.append(meta,genre);
+label.append(meta);
 link.append(icon,label);
 
 link.addEventListener("click",()=>{
@@ -1138,7 +1066,6 @@ emptyMessage.style.display=filtered.length?"none":"block";
 $("filterTitle").textContent=
 currentFilter==="favorites"?"YOUR FAVORITES":
 currentFilter==="recents"?"RECENTLY PLAYED":
-category!=="all"?category.toUpperCase()+" GAMES":
 search?"SEARCH RESULTS":"ALL GAMES";
 
 document.querySelectorAll(".filter-pill").forEach(b=>
@@ -1170,79 +1097,9 @@ renderGames();
 })
 );
 
-$("sortSelect").addEventListener("change",renderGames);
-$("categorySelect").addEventListener("change",renderGames);
-
-$("viewToggle").addEventListener("click",()=>{
-gamesList.classList.toggle("compact");
-const compact=gamesList.classList.contains("compact");
-localStorage.setItem("compactView",compact);
-$("viewToggle").classList.toggle("active",compact);
-showToast(compact?"Compact view enabled":"Comfortable view enabled");
-});
-
-if(localStorage.getItem("compactView")==="true"){
-gamesList.classList.add("compact");
-$("viewToggle").classList.add("active");
-}
-
-$("exportBtn").addEventListener("click",()=>{
-const data={
-version:1,
-favorites,
-recents,
-lightMode:localStorage.getItem("lightMode"),
-compactView:localStorage.getItem("compactView")
-};
-
-const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="canvas-arcade-backup.json";
-a.click();
-URL.revokeObjectURL(url);
-showToast("Backup exported");
-});
-
-$("importBtn").addEventListener("click",()=>$("backupInput").click());
-
-$("backupInput").addEventListener("change",async e=>{
-const file=e.target.files[0];
-if(!file)return;
-
-try{
-const data=JSON.parse(await file.text());
-if(!data||!Array.isArray(data.favorites)||!Array.isArray(data.recents))throw Error("Invalid backup");
-
-const valid=new Set(games.map(g=>g[0]));
-favorites=[...new Set(data.favorites.filter(x=>valid.has(x)))];
-recents=[...new Set(data.recents.filter(x=>valid.has(x)))].slice(0,30);
-
-localStorage.setItem("favorites",JSON.stringify(favorites));
-localStorage.setItem("recents",JSON.stringify(recents));
-
-if(typeof data.lightMode==="string")localStorage.setItem("lightMode",data.lightMode);
-if(typeof data.compactView==="string")localStorage.setItem("compactView",data.compactView);
-
-document.body.classList.toggle("light-mode",localStorage.getItem("lightMode")==="true");
-gamesList.classList.toggle("compact",localStorage.getItem("compactView")==="true");
-$("viewToggle").classList.toggle("active",gamesList.classList.contains("compact"));
-
-updateModeIcon();
-renderGames();
-showToast("Backup restored");
-}catch(err){
-showToast("That backup file isn't valid");
-}
-e.target.value="";
-});
-
 $("clearFiltersBtn").addEventListener("click",()=>{
 currentFilter="all";
 searchInput.value="";
-$("sortSelect").value="default";
-$("categorySelect").value="all";
 renderGames();
 showToast("Library reset");
 });
@@ -1410,7 +1267,7 @@ particlesDiv.style.background=bg==="particles"
 :`url("${bg}") center/cover no-repeat`;
 
 if(bg==="particles"){
-particlesDiv.style.background="radial-gradient(ellipse at 50% 0%,#17243b 0%,#090b10 70%)";
+particlesDiv.style.background="radial-gradient(ellipse at 50% -10%,#123c72 0%,transparent 48%),linear-gradient(145deg,#060b17,#091529 65%,#071020)";
 }
 
 currentBg=bg;
@@ -1487,5 +1344,6 @@ $("menuBtn").classList.add("active");
 
 renderGames();
 </script>
+
 </body>
 </html>
