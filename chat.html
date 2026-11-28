@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,12 +12,12 @@
 
   <style>
     :root {
-      --private-bg: #160b24;
-      --private-primary: #a855f7;
-      --public-bg: #080f1d;
-      --public-primary: #10b981;
-      --panel: rgba(22, 33, 52, 0.82);
-      --border: rgba(148, 163, 184, 0.13);
+      --private-bg: #100c05;
+      --private-primary: #e0b84f;
+      --public-bg: #080805;
+      --public-primary: #d6a83d;
+      --panel: rgba(27, 23, 13, 0.84);
+      --border: rgba(214, 168, 61, 0.18);
     }
 
     * {
@@ -26,8 +27,8 @@
     body {
       font-family: 'Inter', sans-serif;
       background:
-        radial-gradient(ellipse at 15% 10%, rgba(16,185,129,.13), transparent 38%),
-        radial-gradient(ellipse at 85% 85%, rgba(59,130,246,.12), transparent 38%),
+        radial-gradient(ellipse at 15% 10%, rgba(214,168,61,.14), transparent 38%),
+        radial-gradient(ellipse at 85% 85%, rgba(168,121,25,.12), transparent 38%),
         var(--public-bg);
       color: white;
       transition: background .5s ease;
@@ -35,8 +36,8 @@
 
     body.private-mode {
       background:
-        radial-gradient(ellipse at 15% 10%, rgba(168,85,247,.20), transparent 40%),
-        radial-gradient(ellipse at 85% 85%, rgba(126,34,206,.14), transparent 40%),
+        radial-gradient(ellipse at 15% 10%, rgba(224,184,79,.20), transparent 40%),
+        radial-gradient(ellipse at 85% 85%, rgba(168,121,25,.15), transparent 40%),
         var(--private-bg);
     }
 
@@ -68,8 +69,8 @@
     }
 
     .message {
-      background: rgba(51,65,85,.38);
-      border: 1px solid rgba(148,163,184,.09);
+      background: rgba(65, 52, 25, .28);
+      border: 1px solid rgba(214,168,61,.12);
       border-radius: 14px;
       padding: 13px 15px;
       animation: appear .3s ease both;
@@ -77,7 +78,7 @@
     }
 
     .message:hover {
-      background: rgba(71,85,105,.42);
+      background: rgba(91, 70, 30, .35);
       transform: translateY(-1px);
     }
 
@@ -87,33 +88,34 @@
     }
 
     .input-field {
-      background: rgba(15,23,42,.7);
-      border: 1px solid rgba(148,163,184,.17);
+      background: rgba(12,10,6,.8);
+      border: 1px solid rgba(214,168,61,.22);
       color: white;
       outline: none;
       transition: all .25s ease;
     }
 
     .input-field::placeholder {
-      color: #8491a5;
+      color: #8b7b55;
     }
 
     .input-field:focus {
       border-color: var(--public-primary);
-      box-shadow: 0 0 0 3px rgba(16,185,129,.13);
-      background: rgba(15,23,42,.95);
+      box-shadow: 0 0 0 3px rgba(214,168,61,.14);
+      background: rgba(15,12,6,.95);
     }
 
     .primary-button {
       background: var(--public-primary);
-      box-shadow: 0 8px 25px rgba(16,185,129,.22);
+      color: #171106;
+      box-shadow: 0 8px 25px rgba(214,168,61,.22);
       transition: all .22s ease;
     }
 
     .primary-button:hover {
       filter: brightness(1.12);
       transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(16,185,129,.3);
+      box-shadow: 0 12px 30px rgba(214,168,61,.3);
     }
 
     .primary-button:active,
@@ -140,12 +142,13 @@
 
     .private-mode .primary-button {
       background: var(--private-primary) !important;
-      box-shadow: 0 8px 25px rgba(168,85,247,.25);
+      color: #171106;
+      box-shadow: 0 8px 25px rgba(224,184,79,.25);
     }
 
     .private-mode .input-field:focus {
       border-color: var(--private-primary);
-      box-shadow: 0 0 0 3px rgba(168,85,247,.15);
+      box-shadow: 0 0 0 3px rgba(224,184,79,.15);
     }
 
     .private-mode .message-name {
@@ -153,11 +156,12 @@
     }
 
     .private-mode .message:hover {
-      background: rgba(126,58,180,.15);
+      background: rgba(126,95,35,.18);
     }
 
     .chat-header {
       background: var(--public-primary);
+      color: #171106;
       transition: background .4s ease;
     }
 
@@ -170,16 +174,16 @@
     }
 
     #feedbackList::-webkit-scrollbar-thumb {
-      background: rgba(148,163,184,.3);
+      background: rgba(214,168,61,.35);
       border-radius: 20px;
     }
 
     #feedbackList::-webkit-scrollbar-thumb:hover {
-      background: rgba(148,163,184,.55);
+      background: rgba(214,168,61,.6);
     }
 
     .empty-state {
-      color: #8491a5;
+      color: #a89a78;
     }
 
     @media (max-width: 640px) {
@@ -206,7 +210,7 @@
   <div class="w-full max-w-4xl">
 
     <div class="text-center mb-8 mt-5">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-700/60 bg-gray-800/40 text-xs font-semibold tracking-widest text-gray-400 uppercase mb-4">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-yellow-700/40 bg-yellow-900/20 text-xs font-semibold tracking-widest text-yellow-500 uppercase mb-4">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         Savnac Community
       </div>
@@ -294,7 +298,7 @@
           </button>
 
           <button id="privateBtn"
-            class="secondary-button w-full py-3 px-4 rounded-xl font-semibold text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 hover:border-indigo-400/60 flex items-center justify-center gap-2 transition-all duration-200">
+            class="secondary-button w-full py-3 px-4 rounded-xl font-semibold text-yellow-300 bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/30 hover:border-yellow-400/60 flex items-center justify-center gap-2 transition-all duration-200">
 
             <svg id="lockIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
@@ -305,9 +309,9 @@
 
         </div>
 
-        <div class="border-t border-gray-700/70 my-5"></div>
+        <div class="border-t border-yellow-700/30 my-5"></div>
 
-        <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
+        <div class="text-xs font-semibold text-yellow-700 uppercase tracking-wider mb-3">
           Quick actions
         </div>
 
@@ -315,9 +319,9 @@
         <div class="flex gap-3">
 
           <button id="homeBtn"
-            class="secondary-button flex-1 py-3 px-3 rounded-xl font-medium text-gray-300 bg-gray-700/40 hover:bg-gray-700/80 border border-gray-600/50 hover:border-gray-500 flex items-center justify-center gap-2 transition-all duration-200 text-sm">
+            class="secondary-button flex-1 py-3 px-3 rounded-xl font-medium text-gray-300 bg-yellow-900/20 hover:bg-yellow-800/40 border border-yellow-700/30 hover:border-yellow-600/60 flex items-center justify-center gap-2 transition-all duration-200 text-sm">
 
-            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
             </svg>
 
@@ -337,14 +341,14 @@
         </div>
 
         <div class="mt-auto pt-6 text-center">
-          <p class="text-gray-600 text-xs">Canvas Chat • Community Space</p>
+          <p class="text-gray-600 text-xs">Savnac Chat • Community Space</p>
         </div>
 
       </div>
     </div>
 
     <footer class="text-center text-gray-600 text-xs mt-8 mb-4">
-      Made for the Canvas community
+      Made for the Savnac community
     </footer>
 
   </div>
@@ -462,8 +466,8 @@
         empty.className = 'empty-state h-full min-h-48 flex flex-col items-center justify-center text-center gap-3';
 
         empty.innerHTML = `
-          <div class="w-14 h-14 rounded-2xl bg-gray-700/40 flex items-center justify-center">
-            <svg class="w-7 h-7 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="w-14 h-14 rounded-2xl bg-yellow-900/20 flex items-center justify-center">
+            <svg class="w-7 h-7 text-yellow-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
               d="M8 10h8m-8 4h5m-9 7l3.5-3H17a4 4 0 004-4V6a4 4 0 00-4-4H7a4 4 0 00-4 4v9a4 4 0 004 4z"/>
             </svg>
