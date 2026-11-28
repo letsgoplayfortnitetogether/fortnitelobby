@@ -6,210 +6,294 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Canvas | Admin Access</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-* {
-    box-sizing: border-box;
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: Arial, sans-serif;
-    color: white;
+:root{
+    --gold:#d4af37;
+    --light:#f8e5ae;
+    --muted:#b8a779;
+    --bg:#100d07;
+    --panel:#21190d;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px 16px;
+    font-family:Inter,Arial,sans-serif;
+    color:var(--light);
     background:
-        radial-gradient(ellipse at top, #25205a 0%, transparent 55%),
-        linear-gradient(135deg, #080b18, #11152b, #080b18);
-    overflow: hidden;
+        radial-gradient(ellipse at 15% 15%,#49330d 0%,transparent 45%),
+        radial-gradient(ellipse at 85% 85%,#30200a 0%,transparent 45%),
+        var(--bg);
+    overflow:hidden;
 }
 
-/* Background effects */
-body::before,
-body::after {
-    content: "";
-    position: fixed;
-    width: 350px;
-    height: 350px;
-    border-radius: 50%;
-    filter: blur(110px);
-    opacity: .25;
-    pointer-events: none;
+/* Gold particle background */
+
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    background-image:
+        radial-gradient(rgba(212,175,55,.16) 1px,transparent 1px);
+    background-size:35px 35px;
 }
 
-body::before {
-    background: #773cff;
-    top: -130px;
-    left: -100px;
-}
+/* Gold background glow */
 
-body::after {
-    background: #007bff;
-    bottom: -150px;
-    right: -100px;
+body:after{
+    content:"";
+    position:fixed;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    background:#b88620;
+    filter:blur(130px);
+    opacity:.12;
+    top:-180px;
+    right:-100px;
+    pointer-events:none;
 }
 
 /* Main card */
-.container {
-    position: relative;
-    width: 90%;
-    max-width: 410px;
-    padding: 38px 30px;
-    text-align: center;
-    background: rgba(20, 24, 48, .82);
-    border: 1px solid rgba(151, 125, 255, .3);
-    border-radius: 24px;
+
+.container{
+    position:relative;
+    width:90%;
+    max-width:410px;
+    padding:38px 30px;
+    text-align:center;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(48,37,17,.94),
+            rgba(22,17,9,.97)
+        );
+    border:1px solid rgba(212,175,55,.35);
+    border-radius:24px;
     box-shadow:
-        0 0 40px rgba(100, 65, 255, .15),
-        0 20px 60px rgba(0, 0, 0, .5);
-    backdrop-filter: blur(20px);
-    animation: appear .7s ease;
+        0 20px 70px rgba(0,0,0,.5),
+        0 0 35px rgba(212,175,55,.08);
+    backdrop-filter:blur(20px);
+    animation:appear .7s ease;
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(25px) scale(.96);
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(25px) scale(.96);
     }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
     }
 }
 
 /* Top icon */
-.icon {
-    width: 75px;
-    height: 75px;
-    margin: 0 auto 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 22px;
-    font-size: 32px;
-    background: linear-gradient(135deg, #713cff, #168bff);
-    box-shadow: 0 0 30px rgba(112, 70, 255, .4);
+
+.icon{
+    width:75px;
+    height:75px;
+    margin:0 auto 22px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:22px;
+    font-size:32px;
+    background:linear-gradient(
+        135deg,
+        #f8e5ae,
+        #d4af37,
+        #99701c
+    );
+    box-shadow:
+        0 0 30px rgba(212,175,55,.25);
 }
 
-h2 {
-    margin: 0 0 12px;
-    font-size: 27px;
-    letter-spacing: -.5px;
+/* Heading */
+
+.eyebrow{
+    color:#e6bd4f;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:5px;
+    margin-bottom:10px;
 }
 
-.subtitle {
-    color: #a6acc8;
-    font-size: 14px;
-    margin-bottom: 27px;
-    line-height: 1.6;
+h2{
+    font-size:29px;
+    font-weight:900;
+    letter-spacing:-1px;
+    background:linear-gradient(
+        110deg,
+        #fff2c2,
+        #e6bd4f,
+        #a8791e,
+        #ffe9a1
+    );
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+    margin-bottom:12px;
 }
 
-/* Input */
-input {
-    width: 100%;
-    padding: 17px;
-    margin-bottom: 18px;
-    border-radius: 12px;
-    border: 1px solid #343b60;
-    background: rgba(8, 12, 30, .9);
-    color: white;
-    font-size: 22px;
-    text-align: center;
-    letter-spacing: 9px;
-    outline: none;
-    transition: .3s;
+.subtitle{
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:27px;
+    line-height:1.7;
 }
 
-input::placeholder {
-    color: #656d8d;
-    font-size: 14px;
-    letter-spacing: 1px;
+/* Password input */
+
+input{
+    width:100%;
+    padding:17px;
+    margin-bottom:18px;
+    border-radius:12px;
+    border:1px solid rgba(212,175,55,.3);
+    background:#120e08;
+    color:#fff0c2;
+    font-family:inherit;
+    font-size:22px;
+    text-align:center;
+    letter-spacing:9px;
+    outline:none;
+    transition:.3s;
 }
 
-input:focus {
-    border-color: #906bff;
-    box-shadow: 0 0 18px rgba(125, 85, 255, .25);
+input::placeholder{
+    color:#887951;
+    font-size:14px;
+    letter-spacing:2px;
 }
 
-/* Buttons */
-button {
-    width: 100%;
-    padding: 16px;
-    border: none;
-    border-radius: 12px;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    background: linear-gradient(100deg, #713cff, #267cff);
-    box-shadow: 0 5px 22px rgba(91, 74, 255, .3);
-    transition: .25s;
+input:focus{
+    border-color:#e6bd4f;
+    box-shadow:0 0 0 3px rgba(212,175,55,.12);
 }
 
-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(91, 74, 255, .5);
-    filter: brightness(1.15);
+/* Unlock button */
+
+button{
+    width:100%;
+    padding:16px;
+    border:1px solid rgba(212,175,55,.55);
+    border-radius:12px;
+    color:#f8df91;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:900;
+    cursor:pointer;
+    background:linear-gradient(
+        135deg,
+        #38290e,
+        #211707
+    );
+    box-shadow:0 5px 22px rgba(0,0,0,.25);
+    transition:.25s;
 }
 
-button:active {
-    transform: scale(.97);
+button:hover{
+    transform:translateY(-3px);
+    background:linear-gradient(
+        135deg,
+        #e2bb58,
+        #a77b20
+    );
+    color:#1b1305;
+    border-color:#ffe6a0;
+    box-shadow:0 8px 30px rgba(212,175,55,.2);
 }
 
-/* Message */
-.message {
-    min-height: 24px;
-    margin-top: 20px;
-    font-size: 14px;
-    font-weight: bold;
+button:active{
+    transform:scale(.97);
 }
 
-.correct {
-    color: #45f5a1;
+/* Status message */
+
+.message{
+    min-height:24px;
+    margin-top:20px;
+    font-size:13px;
+    font-weight:800;
 }
 
-.incorrect {
-    color: #ff647c;
+.correct{
+    color:#7df0a5;
 }
 
-/* Home button */
-#menuBtn {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 11px 25px;
-    text-decoration: none;
-    color: #b8a7ff;
-    border: 1px solid rgba(143, 111, 255, .4);
-    border-radius: 10px;
-    font-size: 14px;
-    transition: .25s;
+.incorrect{
+    color:#ff647c;
 }
 
-#menuBtn:hover {
-    background: rgba(119, 73, 255, .15);
-    color: white;
-    border-color: #9874ff;
+/* Back home */
+
+#menuBtn{
+    display:inline-block;
+    margin-top:20px;
+    padding:11px 25px;
+    text-decoration:none;
+    color:#e8cf8a;
+    border:1px solid rgba(212,175,55,.4);
+    border-radius:10px;
+    font-size:13px;
+    font-weight:800;
+    transition:.25s;
+}
+
+#menuBtn:hover{
+    background:rgba(212,175,55,.12);
+    color:#fff2c2;
+    border-color:#e6bd4f;
+    transform:translateY(-2px);
 }
 
 /* Hidden surprise button */
-.totally-white-button {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 30px;
-    height: 30px;
-    opacity: 0;
-    z-index: 10;
-    cursor: pointer;
+
+.totally-white-button{
+    position:fixed;
+    top:0;
+    left:0;
+    width:30px;
+    height:30px;
+    opacity:0;
+    z-index:10;
+    cursor:pointer;
 }
 
 /* Footer */
-.footer {
-    margin-top: 27px;
-    color: #656d8d;
-    font-size: 11px;
-    letter-spacing: 1px;
+
+.footer{
+    margin-top:27px;
+    color:#887951;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:3px;
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+    .container{
+        padding:30px 22px;
+    }
+
+    h2{
+        font-size:26px;
+    }
 }
 </style>
 </head>
@@ -223,6 +307,8 @@ button:active {
 
     <div class="icon">🔐</div>
 
+    <div class="eyebrow">CANVAS ARCADE</div>
+
     <h2>Admin Access</h2>
 
     <p class="subtitle">
@@ -235,15 +321,20 @@ button:active {
         id="passwordInput"
         maxlength="4"
         inputmode="numeric"
+        pattern="[0-9]*"
         placeholder="••••"
         autocomplete="off"
     >
 
-    <button onclick="checkPassword()">Unlock Dashboard →</button>
+    <button onclick="checkPassword()">
+        Unlock Dashboard →
+    </button>
 
-    <div id="message" class="message"></div>
+    <div id="message" class="message" role="status"></div>
 
-    <a href="index.html" id="menuBtn">← Back Home</a>
+    <a href="index.html" id="menuBtn">
+        ← Back Home
+    </a>
 
     <div class="footer">
         CANVAS • SECURE ADMIN PORTAL
@@ -252,37 +343,56 @@ button:active {
 </div>
 
 <script>
+
 const correctPassword = "6741";
 
-function checkPassword() {
-    const userInput = document.getElementById("passwordInput").value;
+function checkPassword(){
+
+    const input = document.getElementById("passwordInput");
+    const userInput = input.value;
     const messageDiv = document.getElementById("message");
 
-    if (userInput === correctPassword) {
-        messageDiv.textContent = "✓ Access granted! Redirecting...";
+    if(userInput === correctPassword){
+
+        messageDiv.textContent =
+            "✓ Access granted! Redirecting...";
+
         messageDiv.className = "message correct";
 
         setTimeout(() => {
+
             window.open(
                 "https://letsgoplayfortnitetogether.github.io/fortnitelobby/realadmin.html",
                 "_blank"
             );
-        }, 500);
 
-    } else {
-        messageDiv.textContent = "✕ Incorrect code. Try again.";
+        },500);
+
+    }else{
+
+        messageDiv.textContent =
+            "✕ Incorrect code. Try again.";
+
         messageDiv.className = "message incorrect";
 
-        document.getElementById("passwordInput").value = "";
+        input.value = "";
+        input.focus();
+
     }
+
 }
 
 // Allow Enter key
-document.getElementById("passwordInput").addEventListener("keydown", function(e) {
-    if (e.key === "Enter") {
+
+document.getElementById("passwordInput")
+.addEventListener("keydown",function(e){
+
+    if(e.key === "Enter"){
         checkPassword();
     }
+
 });
+
 </script>
 
 </body>
