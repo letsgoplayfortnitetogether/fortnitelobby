@@ -1,0 +1,1049 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savnac Admin Dashboard</title>
+
+<style>
+:root {
+  --gold: #e5b94f;
+  --gold-light: #f8dc91;
+  --bg: #090a0d;
+  --panel: #14161c;
+  --border: #292d36;
+  --muted: #9298a5;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at top, #33250d 0%, transparent 40%),
+    var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* LOGIN */
+
+#login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 410px;
+  padding: 40px 30px;
+  background: var(--panel);
+  border: 1px solid #514124;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 80px #000;
+}
+
+.logo {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  background: linear-gradient(135deg, var(--gold-light), #a87820);
+  color: #111;
+  border-radius: 18px;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.login-card h1 {
+  color: var(--gold);
+  letter-spacing: 5px;
+  margin: 0;
+}
+
+.login-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 12px 0 25px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 15px;
+  background: #090a0d;
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: var(--gold);
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--gold-light), #c18b2c);
+  color: #15110a;
+  border: none;
+  font-weight: bold;
+}
+
+.login-button {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.error {
+  color: #ff7777 !important;
+  min-height: 18px;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  background: #0e1015;
+  border-right: 1px solid var(--border);
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 10px 35px;
+}
+
+.brand-icon {
+  background: linear-gradient(135deg, var(--gold-light), #a87820);
+  color: #111;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 20px;
+}
+
+.brand h2 {
+  color: var(--gold);
+  font-size: 19px;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.nav-label {
+  color: #626773;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 12px;
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #a5a9b2;
+  text-align: left;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.nav-button:hover {
+  background: #1b1e25;
+  color: white;
+}
+
+.nav-button.active {
+  background: #d6a83f18;
+  color: var(--gold-light);
+  border-color: #d6a83f44;
+}
+
+.nav-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #382d17;
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.profile strong {
+  display: block;
+  font-size: 12px;
+}
+
+.profile small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* CONTENT */
+
+.content {
+  flex: 1;
+  min-width: 0;
+  max-width: 1600px;
+  margin: auto;
+  padding: 35px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 15px;
+}
+
+.topbar h1 {
+  font-size: 27px;
+  margin: 0 0 8px;
+}
+
+.topbar p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.status {
+  background: #55d69e15;
+  border: 1px solid #55d69e40;
+  color: #55d69e;
+  padding: 10px 14px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* STATS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  background: linear-gradient(145deg, #191c23, #111318);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px;
+  transition: .2s;
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+  border-color: #9c7934;
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.stat-icon {
+  font-size: 20px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 32px;
+  margin-top: 15px;
+  color: var(--gold);
+}
+
+.stat small {
+  color: #777e8b;
+  font-size: 10px;
+}
+
+/* PANEL */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.panel-heading p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 6px 0 0;
+}
+
+.live-tag {
+  color: var(--gold-light);
+  background: #d6a83f18;
+  border: 1px solid #d6a83f44;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+/* TOOLBAR */
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.search-wrap {
+  flex: 1;
+  min-width: 180px;
+}
+
+.search-wrap input {
+  width: 100%;
+  padding: 13px 15px;
+  background: #090a0d;
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 10px;
+  outline: none;
+}
+
+.search-wrap input:focus {
+  border-color: var(--gold);
+}
+
+.btn {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #20232b;
+  border: 1px solid var(--border);
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: #30343e;
+}
+
+.btn.primary:hover {
+  filter: brightness(1.12);
+}
+
+/* TABS */
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.tab {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  padding: 13px 15px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold);
+}
+
+/* SUBMISSIONS */
+
+.submission {
+  background: #191c23;
+  border: 1px solid #2b303a;
+  border-radius: 13px;
+  padding: 18px;
+  margin-bottom: 12px;
+  animation: appear .3s ease;
+  transition: .2s;
+}
+
+.submission:hover {
+  border-color: #92712f;
+  transform: translateY(-2px);
+}
+
+.submission-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.submission h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.tag {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.tag-bug {
+  background: #ff77771a;
+  color: #ff9999;
+}
+
+.tag-game {
+  background: #8880ff20;
+  color: #aaa5ff;
+}
+
+.tag-feedback {
+  background: #e5b94f20;
+  color: var(--gold-light);
+}
+
+.submission p {
+  color: #c8cbd2;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+
+.submission p strong {
+  color: white;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #30343e;
+  padding-top: 12px;
+  margin-top: 15px;
+  color: #858b98;
+  font-size: 10px;
+}
+
+.empty {
+  text-align: center;
+  padding: 55px 15px;
+  color: var(--muted);
+}
+
+.empty-icon {
+  font-size: 38px;
+}
+
+.empty h3 {
+  color: white;
+  font-size: 16px;
+}
+
+.empty p {
+  font-size: 11px;
+}
+
+.footer {
+  text-align: center;
+  padding: 25px;
+  color: #555b66;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+  .sidebar {
+    width: 72px;
+    padding: 20px 8px;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 5px 0 30px;
+  }
+
+  .brand-text,
+  .nav-label,
+  .nav-text,
+  .profile-info {
+    display: none;
+  }
+
+  .nav-button {
+    justify-content: center;
+    padding: 14px 5px;
+  }
+
+  .profile {
+    justify-content: center;
+  }
+
+  .content {
+    padding: 25px 18px;
+  }
+}
+
+@media(max-width:650px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .stat {
+    padding: 14px;
+  }
+
+  .stat strong {
+    font-size: 26px;
+  }
+
+  .content {
+    padding: 20px 12px;
+  }
+
+  .topbar h1 {
+    font-size: 20px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .toolbar button {
+    flex: 1;
+  }
+
+  .status {
+    font-size: 0;
+    padding: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<section id="login">
+  <div class="login-card">
+    <div class="logo">S</div>
+    <h1>SAVNAC</h1>
+    <p>ADMIN CONTROL CENTER<br>Sign in to manage your platform.</p>
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Enter admin password"
+      autocomplete="current-password"
+    >
+
+    <button class="primary login-button" onclick="login()">
+      ACCESS DASHBOARD →
+    </button>
+
+    <p id="error" class="error"></p>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard hidden" id="dashboard">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <div class="brand-text">
+        <h2>SAVNAC</h2>
+        <small>ADMIN PANEL</small>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <button class="nav-button active" data-tab="all" onclick="setTab('all')">
+      <span class="nav-icon">⌂</span>
+      <span class="nav-text">Overview</span>
+    </button>
+
+    <button class="nav-button" data-tab="bug" onclick="setTab('bug')">
+      <span class="nav-icon">⚠</span>
+      <span class="nav-text">Bug Reports</span>
+    </button>
+
+    <button class="nav-button" data-tab="game" onclick="setTab('game')">
+      <span class="nav-icon">🎮</span>
+      <span class="nav-text">Game Requests</span>
+    </button>
+
+    <button class="nav-button" data-tab="feedback" onclick="setTab('feedback')">
+      <span class="nav-icon">✦</span>
+      <span class="nav-text">Feedback</span>
+    </button>
+
+    <div class="sidebar-bottom">
+      <div class="profile">
+        <div class="avatar">A</div>
+        <div class="profile-info">
+          <strong>Administrator</strong>
+          <small>Dashboard Access</small>
+        </div>
+      </div>
+
+      <button class="nav-button" onclick="logout()">
+        <span class="nav-icon">↪</span>
+        <span class="nav-text">Logout</span>
+      </button>
+    </div>
+
+  </aside>
+
+  <main class="content">
+
+    <div class="topbar">
+      <div>
+        <h1>Dashboard Overview</h1>
+        <p>Welcome back. Here's what's happening with Savnac.</p>
+      </div>
+      <div class="status">● SYSTEM ONLINE</div>
+    </div>
+
+    <section class="stats">
+
+      <div class="stat">
+        <div class="stat-top">
+          <span class="stat-label">Total Submissions</span>
+          <span class="stat-icon">📊</span>
+        </div>
+        <strong id="total">0</strong>
+        <small>All received submissions</small>
+      </div>
+
+      <div class="stat">
+        <div class="stat-top">
+          <span class="stat-label">Bug Reports</span>
+          <span class="stat-icon">⚠️</span>
+        </div>
+        <strong id="bugs">0</strong>
+        <small>Reported problems</small>
+      </div>
+
+      <div class="stat">
+        <div class="stat-top">
+          <span class="stat-label">Game Requests</span>
+          <span class="stat-icon">🎮</span>
+        </div>
+        <strong id="games">0</strong>
+        <small>Requested games</small>
+      </div>
+
+      <div class="stat">
+        <div class="stat-top">
+          <span class="stat-label">Feedback</span>
+          <span class="stat-icon">✦</span>
+        </div>
+        <strong id="feedback">0</strong>
+        <small>User feedback received</small>
+      </div>
+
+    </section>
+
+    <section class="panel">
+
+      <div class="panel-heading">
+        <div>
+          <h2>Submission Center</h2>
+          <p>View and search all user submissions.</p>
+        </div>
+        <span class="live-tag">LIVE DATA</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <input
+            id="search"
+            placeholder="Search submissions..."
+            oninput="render()"
+          >
+        </div>
+
+        <button class="btn" onclick="refresh()">↻ Refresh</button>
+        <button class="btn primary" onclick="exportCSV()">↓ Export CSV</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="all" onclick="setTab('all')">All Submissions</button>
+        <button class="tab" data-tab="bug" onclick="setTab('bug')">Bug Reports</button>
+        <button class="tab" data-tab="game" onclick="setTab('game')">Game Requests</button>
+        <button class="tab" data-tab="feedback" onclick="setTab('feedback')">Feedback</button>
+      </div>
+
+      <div id="results"></div>
+
+    </section>
+
+    <div class="footer">
+      SAVNAC ADMIN CONTROL CENTER • BUILT FOR SAVNAC
+    </div>
+
+  </main>
+</div>
+
+<script>
+"use strict";
+
+/* CONFIGURATION */
+
+const ADMIN_PASSWORD = "SavnacAdmin123!";
+
+const STORAGE_KEYS = {
+  bug: "savnac_bug_reports_v1",
+  game: "savnac_game_requests_v1",
+  feedback: "savnac_feedback_v1"
+};
+
+let currentTab = "all";
+let submissions = [];
+
+/* LOGIN */
+
+function login() {
+  const password = document.getElementById("password").value;
+
+  if (password === ADMIN_PASSWORD) {
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    document.getElementById("error").textContent = "";
+    refresh();
+  } else {
+    document.getElementById("error").textContent =
+      "Incorrect password. Please try again.";
+  }
+}
+
+document.getElementById("password").addEventListener("keydown", event => {
+  if (event.key === "Enter") login();
+});
+
+function logout() {
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("password").value = "";
+}
+
+/* STORAGE */
+
+function readStorage(key) {
+  try {
+    const data = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error("Storage error:", error);
+    return [];
+  }
+}
+
+/* REFRESH */
+
+function refresh() {
+  submissions = [
+    ...readStorage(STORAGE_KEYS.bug).map(item => ({
+      ...item,
+      type: "bug"
+    })),
+    ...readStorage(STORAGE_KEYS.game).map(item => ({
+      ...item,
+      type: "game"
+    })),
+    ...readStorage(STORAGE_KEYS.feedback).map(item => ({
+      ...item,
+      type: "feedback"
+    }))
+  ];
+
+  submissions.sort((a, b) =>
+    new Date(b.submittedAt || 0) -
+    new Date(a.submittedAt || 0)
+  );
+
+  document.getElementById("total").textContent = submissions.length;
+  document.getElementById("bugs").textContent =
+    submissions.filter(item => item.type === "bug").length;
+  document.getElementById("games").textContent =
+    submissions.filter(item => item.type === "game").length;
+  document.getElementById("feedback").textContent =
+    submissions.filter(item => item.type === "feedback").length;
+
+  render();
+}
+
+/* TABS */
+
+function setTab(tab) {
+  currentTab = tab;
+
+  document.querySelectorAll("[data-tab]").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.tab === tab
+    );
+  });
+
+  render();
+}
+
+/* HTML ESCAPING */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+/* RENDER */
+
+function render() {
+  const results = document.getElementById("results");
+  const query = document.getElementById("search").value.toLowerCase().trim();
+
+  const filtered = submissions.filter(item => {
+    const matchesTab = currentTab === "all" || item.type === currentTab;
+    const searchable = JSON.stringify(item).toLowerCase();
+    return matchesTab && searchable.includes(query);
+  });
+
+  if (!filtered.length) {
+    results.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">📭</div>
+        <h3>No submissions found</h3>
+        <p>Try changing your search or selecting another category.</p>
+      </div>
+    `;
+    return;
+  }
+
+  results.innerHTML = filtered.map(item => {
+    let title = "";
+    let details = "";
+
+    if (item.type === "bug") {
+      title = "Bug Report";
+      details = `
+        <p><strong>Problem:</strong></p>
+        <p>${escapeHTML(item.problem || "No description provided.")}</p>
+      `;
+    }
+
+    if (item.type === "game") {
+      title = "Game Request";
+      details = `
+        <p><strong>Requested Game:</strong></p>
+        <p>${escapeHTML(item.gameName || "Not specified")}</p>
+      `;
+    }
+
+    if (item.type === "feedback") {
+      title = "User Feedback";
+      details = `
+        <p><strong>Name:</strong> ${escapeHTML(item.name || "Anonymous")}</p>
+        <p><strong>Category:</strong> ${escapeHTML(item.category || "Not specified")}</p>
+        <p><strong>Rating:</strong> ${escapeHTML(item.rating || "Not rated")}</p>
+        <p><strong>Message:</strong></p>
+        <p>${escapeHTML(item.message || "No message provided.")}</p>
+      `;
+    }
+
+    const date = item.submittedAt
+      ? new Date(item.submittedAt).toLocaleString()
+      : "Date unavailable";
+
+    return `
+      <article class="submission">
+        <div class="submission-top">
+          <span class="tag tag-${item.type}">
+            ${escapeHTML(item.type.toUpperCase())}
+          </span>
+          <h3>${title}</h3>
+        </div>
+
+        ${details}
+
+        <div class="meta">
+          <span>◷ ${escapeHTML(date)}</span>
+          <span>SAVNAC SUBMISSIONS</span>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+/* EXPORT CSV */
+
+function exportCSV() {
+  if (!submissions.length) {
+    alert("There are no submissions to export.");
+    return;
+  }
+
+  const rows = [
+    ["Type", "Name", "Category", "Rating", "Message", "Submitted At"]
+  ];
+
+  submissions.forEach(item => {
+    rows.push([
+      item.type,
+      item.name || item.gameName || "",
+      item.category || "",
+      item.rating || "",
+      item.problem || item.message || "",
+      item.submittedAt || ""
+    ]);
+  });
+
+  const csv = "\uFEFF" + rows.map(row =>
+    row.map(value =>
+      '"' + String(value ?? "").replace(/"/g, '""') + '"'
+    ).join(",")
+  ).join("\r\n");
+
+  const blob = new Blob([csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "savnac-submissions.csv";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* INITIALIZATION */
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("password").focus();
+});
+</script>
+
+</body>
+</html>
