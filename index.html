@@ -4,40 +4,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Canvas Arcade — Play Something Great</title>
+<title>Savnac Arcade — Play Something Great</title>
 <link id="favicon" rel="icon" href="https://www.wabash.edu/images2/technology/canvas.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
---bg:#070d1b;
---glass:rgba(13,24,47,.88);
---border:rgba(75,155,255,.17);
---card:rgba(255,255,255,.045);
---hover:rgba(0,140,255,.15);
---text:#f3f7ff;
---muted:#8ea6c7;
---accent:#168cff;
---accent2:#00d4ff;
---glow:rgba(0,145,255,.3);
---scroll:#168cff;
+--bg:#100c04;
+--glass:rgba(35,26,10,.90);
+--border:rgba(226,175,55,.25);
+--card:rgba(255,205,90,.07);
+--hover:rgba(255,190,40,.16);
+--text:#fff8e8;
+--muted:#c0aa7d;
+--accent:#d99b18;
+--accent2:#ffdc73;
+--glow:rgba(255,190,40,.32);
+--scroll:#dca629;
 }
 
 body.light-mode{
---bg:#edf5ff;
---glass:rgba(255,255,255,.93);
---border:rgba(15,90,170,.14);
---card:rgba(15,50,100,.045);
---hover:rgba(0,130,255,.1);
---text:#102440;
---muted:#66809e;
---accent:#0879dc;
---accent2:#00a9db;
---glow:rgba(0,130,255,.18);
---scroll:#168cff;
+--bg:#f8f1df;
+--glass:rgba(255,250,235,.94);
+--border:rgba(175,125,25,.23);
+--card:rgba(150,105,20,.07);
+--hover:rgba(220,165,35,.13);
+--text:#38280b;
+--muted:#927746;
+--accent:#b47a08;
+--accent2:#e2aa28;
+--glow:rgba(210,155,30,.2);
+--scroll:#c28b19;
 }
 
 *{box-sizing:border-box}
@@ -64,7 +63,7 @@ button,input,select{font:inherit}
 ::-webkit-scrollbar{width:7px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{
-background:var(--scroll);
+background:linear-gradient(180deg,#ffe18a,#b77a0b);
 border-radius:20px;
 }
 
@@ -73,13 +72,13 @@ position:fixed;
 inset:0;
 z-index:-3;
 background:
-radial-gradient(ellipse at 50% -10%,#123c72 0%,transparent 48%),
-radial-gradient(ellipse at 10% 50%,#09244b 0%,transparent 45%),
-linear-gradient(145deg,#060b17,#091529 65%,#071020);
+radial-gradient(ellipse at 50% -10%,#76500f 0%,transparent 48%),
+radial-gradient(ellipse at 10% 50%,#3b2808 0%,transparent 45%),
+linear-gradient(145deg,#090701,#1c1406 65%,#100c03);
 }
 
 body.light-mode #particles-js{
-background:radial-gradient(ellipse at 50% 0%,#c7e4ff,#edf5ff 75%);
+background:radial-gradient(ellipse at 50% 0%,#f6df9e,#f8f1df 75%);
 }
 
 .ambient{
@@ -88,16 +87,16 @@ width:450px;
 height:450px;
 border-radius:50%;
 filter:blur(130px);
-opacity:.18;
+opacity:.22;
 pointer-events:none;
 z-index:-2;
-background:#008cff;
+background:#e9a91e;
 top:150px;
 left:-220px;
 }
 
 .ambient.two{
-background:#00d4ff;
+background:#ffd76a;
 left:auto;
 right:-220px;
 top:500px;
@@ -119,7 +118,7 @@ background:var(--glass);
 backdrop-filter:blur(22px);
 border:1px solid var(--border);
 border-radius:17px;
-box-shadow:0 12px 40px rgba(0,0,0,.28);
+box-shadow:0 12px 40px rgba(0,0,0,.35),0 0 18px rgba(225,165,35,.08);
 z-index:9999;
 gap:8px;
 }
@@ -182,7 +181,7 @@ box-shadow:0 5px 20px var(--glow);
 .btn.active{
 color:var(--accent2);
 border-color:var(--accent);
-background:linear-gradient(135deg,rgba(0,140,255,.2),rgba(0,212,255,.12));
+background:linear-gradient(135deg,rgba(220,165,35,.25),rgba(255,215,100,.12));
 }
 
 #secret-button{
@@ -227,7 +226,7 @@ font-family:Orbitron,sans-serif;
 font-size:clamp(32px,5vw,55px);
 margin:13px 0 7px;
 letter-spacing:5px;
-background:linear-gradient(100deg,#168cff,#00d4ff,#8cbdff);
+background:linear-gradient(100deg,#a96d08,#ffe28a,#d49a1c,#fff0b0);
 background-clip:text;
 -webkit-background-clip:text;
 color:transparent;
@@ -248,7 +247,7 @@ width:100px;
 height:3px;
 margin-top:21px;
 border-radius:9px;
-background:linear-gradient(90deg,#168cff,#00d4ff);
+background:linear-gradient(90deg,#a96d08,#ffe28a,#d99b18);
 box-shadow:0 0 20px var(--glow);
 }
 
@@ -268,16 +267,16 @@ font-weight:800;
 }
 
 .hero-action.primary{
-background:linear-gradient(110deg,#087bff,#00c7f5);
-color:white;
+background:linear-gradient(110deg,#a96d08,#e5ae30,#ffdf83);
+color:#211503;
 border:0;
-box-shadow:0 6px 22px rgba(0,140,255,.25);
+box-shadow:0 6px 22px rgba(220,160,35,.3);
 }
 
 .hero-action.primary:hover{
-color:white;
+color:#211503;
 filter:brightness(1.15);
-box-shadow:0 8px 30px rgba(0,140,255,.4);
+box-shadow:0 8px 30px rgba(255,190,40,.45);
 }
 
 .dashboard{
@@ -389,9 +388,9 @@ transition:.2s;
 }
 
 .filter-pill:hover,.filter-pill.active{
-color:white;
-border-color:var(--accent);
-background:linear-gradient(110deg,#087bff,#087bdc);
+color:#211503;
+border-color:#e8b73e;
+background:linear-gradient(110deg,#a96d08,#f5c34d);
 box-shadow:0 4px 16px var(--glow);
 }
 
@@ -431,11 +430,11 @@ grid-template-columns:repeat(3,minmax(0,1fr));
 gap:13px;
 }
 
-/* GAME CARDS */
+/* GOLD GAME CARDS */
 
 #gamesList li{
---game-color:#168cff;
---game-color2:#00d4ff;
+--game-color:#dca629;
+--game-color2:#ffe18a;
 position:relative;
 min-width:0;
 min-height:91px;
@@ -443,13 +442,13 @@ display:flex;
 align-items:center;
 justify-content:space-between;
 overflow:hidden;
-border:1px solid color-mix(in srgb,var(--game-color) 32%,transparent);
+border:1px solid color-mix(in srgb,var(--game-color) 45%,transparent);
 border-radius:16px;
 background:
 linear-gradient(125deg,
-color-mix(in srgb,var(--game-color) 15%,transparent),
+color-mix(in srgb,var(--game-color) 19%,transparent),
 rgba(255,255,255,.025) 55%,
-color-mix(in srgb,var(--game-color2) 10%,transparent));
+color-mix(in srgb,var(--game-color2) 12%,transparent));
 box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 5px 18px rgba(0,0,0,.13);
 transition:transform .25s,border-color .25s,box-shadow .25s;
 isolation:isolate;
@@ -526,10 +525,10 @@ border-radius:14px;
 font-family:Orbitron,sans-serif;
 font-size:13px;
 font-weight:900;
-color:white;
-background:linear-gradient(135deg,var(--game-color),var(--game-color2));
-border:1px solid rgba(255,255,255,.23);
-box-shadow:0 5px 15px color-mix(in srgb,var(--game-color) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.3);
+color:#261803;
+background:linear-gradient(135deg,#b77a0b,#f5ce66,#ffe8a3);
+border:1px solid rgba(255,255,255,.35);
+box-shadow:0 5px 15px rgba(218,166,41,.3),inset 0 1px 0 rgba(255,255,255,.5);
 transition:transform .3s,box-shadow .3s;
 position:relative;
 overflow:hidden;
@@ -539,13 +538,13 @@ overflow:hidden;
 content:"";
 position:absolute;
 inset:0;
-background:linear-gradient(135deg,rgba(255,255,255,.3),transparent 55%);
+background:linear-gradient(135deg,rgba(255,255,255,.4),transparent 55%);
 pointer-events:none;
 }
 
 #gamesList li:hover .game-icon{
 transform:rotate(-6deg) scale(1.1);
-box-shadow:0 0 23px color-mix(in srgb,var(--game-color) 45%,transparent);
+box-shadow:0 0 23px rgba(255,205,90,.45);
 }
 
 .game-meta{
@@ -573,12 +572,12 @@ user-select:none;
 
 .star:hover{
 transform:scale(1.3) rotate(10deg);
-color:#facc15;
+color:#ffdf73;
 }
 
 .star.favorited{
-color:#facc15;
-text-shadow:0 0 12px rgba(250,204,21,.7);
+color:#ffdf73;
+text-shadow:0 0 12px rgba(255,210,75,.7);
 }
 
 #emptyMessage{
@@ -729,7 +728,7 @@ position:fixed;
 width:27px;
 height:27px;
 border:1px solid var(--accent);
-background:rgba(0,140,255,.08);
+background:rgba(220,165,35,.08);
 border-radius:50%;
 pointer-events:none;
 transform:translate(-50%,-50%);
@@ -740,22 +739,22 @@ transition:width .18s,height .18s,background .18s;
 .cursor.hovering{
 width:42px;
 height:42px;
-background:rgba(0,140,255,.15);
+background:rgba(255,200,65,.15);
 border-color:var(--accent2);
 }
 
-/* GAME COLORS */
+/* GOLD GAME COLORS */
 
-#gamesList li:nth-child(10n+1){--game-color:#00c8ff;--game-color2:#2563eb}
-#gamesList li:nth-child(10n+2){--game-color:#a78bfa;--game-color2:#7c3aed}
-#gamesList li:nth-child(10n+3){--game-color:#fb923c;--game-color2:#ef4444}
-#gamesList li:nth-child(10n+4){--game-color:#facc15;--game-color2:#f97316}
-#gamesList li:nth-child(10n+5){--game-color:#34d399;--game-color2:#059669}
-#gamesList li:nth-child(10n+6){--game-color:#f472b6;--game-color2:#db2777}
-#gamesList li:nth-child(10n+7){--game-color:#60a5fa;--game-color2:#4f46e5}
-#gamesList li:nth-child(10n+8){--game-color:#c084fc;--game-color2:#9333ea}
-#gamesList li:nth-child(10n+9){--game-color:#fb7185;--game-color2:#e11d48}
-#gamesList li:nth-child(10n){--game-color:#2dd4bf;--game-color2:#0e7490}
+#gamesList li:nth-child(10n+1){--game-color:#e5b13d;--game-color2:#ffe6a0}
+#gamesList li:nth-child(10n+2){--game-color:#bd8520;--game-color2:#f5d27b}
+#gamesList li:nth-child(10n+3){--game-color:#d99b18;--game-color2:#fff0b0}
+#gamesList li:nth-child(10n+4){--game-color:#facc65;--game-color2:#b77908}
+#gamesList li:nth-child(10n+5){--game-color:#c69a42;--game-color2:#fce4a0}
+#gamesList li:nth-child(10n+6){--game-color:#e8bd57;--game-color2:#a87920}
+#gamesList li:nth-child(10n+7){--game-color:#f5d77e;--game-color2:#c18a19}
+#gamesList li:nth-child(10n+8){--game-color:#d4a83d;--game-color2:#fff0b8}
+#gamesList li:nth-child(10n+9){--game-color:#b88625;--game-color2:#f5d27b}
+#gamesList li:nth-child(10n){--game-color:#e4b94f;--game-color2:#ad7918}
 
 @media(max-width:850px){
 #gamesList{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1267,7 +1266,7 @@ particlesDiv.style.background=bg==="particles"
 :`url("${bg}") center/cover no-repeat`;
 
 if(bg==="particles"){
-particlesDiv.style.background="radial-gradient(ellipse at 50% -10%,#123c72 0%,transparent 48%),linear-gradient(145deg,#060b17,#091529 65%,#071020)";
+particlesDiv.style.background="radial-gradient(ellipse at 50% -10%,#76500f 0%,transparent 48%),linear-gradient(145deg,#090701,#1c1406 65%,#100c03)";
 }
 
 currentBg=bg;
