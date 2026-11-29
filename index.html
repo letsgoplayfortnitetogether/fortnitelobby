@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,7 +40,6 @@ body.light-mode #particles-js{background:radial-gradient(ellipse at 50% 0%,#f6df
 .btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn:hover{transform:translateY(-3px);color:var(--accent2);border-color:var(--accent);background:var(--hover);box-shadow:0 5px 20px var(--glow)}
 .btn.active{color:var(--accent2);border-color:var(--accent);background:linear-gradient(135deg,rgba(220,165,35,.25),rgba(255,215,100,.12))}
-#secret-button{color:transparent;text-decoration:none;font-size:10px;cursor:default}
 .page-wrap{display:flex;justify-content:center;padding:35px 20px 60px}
 .content-wrapper{width:100%;max-width:1150px;text-align:center;position:relative}
 .hero-header{display:flex;flex-direction:column;align-items:center;margin-bottom:28px}
@@ -59,7 +57,7 @@ h1{font-family:Orbitron,sans-serif;font-size:clamp(32px,5vw,55px);margin:13px 0 
 .admin-portal-btn:hover:before{left:150%}
 .admin-portal-btn:hover{transform:translateY(-4px) scale(1.04);color:#fff4cb;border-color:#ffe18a;background:linear-gradient(120deg,#98620b,#d99b18,#ffdf83);box-shadow:0 0 12px #d99b18,0 0 30px rgba(255,190,40,.4)}
 .admin-portal-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;position:relative}
-.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:0 auto 25px}
+.dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:0 auto 25px}
 .stat-card{padding:17px;border:1px solid var(--border);border-radius:16px;background:var(--glass);text-align:left;backdrop-filter:blur(14px);box-shadow:0 7px 25px rgba(0,0,0,.1);transition:.25s;min-width:0}
 .stat-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 8px 25px var(--glow)}
 .stat-card strong{display:block;color:var(--accent2);font:800 23px Orbitron,sans-serif}
@@ -173,7 +171,7 @@ h1{font-size:27px;letter-spacing:3px}
 <a href="admin.html" class="btn" id="adminBtn" title="Admin" aria-label="Admin"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></a>
 <a href="ytu.html" class="btn" id="YouTubeUnblockerBtn" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/></svg></a>
 </div>
-<div class="top-center"><span id="dateTime"></span><a id="secret-button" href="realadmin.html">Visitors</a></div>
+<div class="top-center"><span id="dateTime"></span></div>
 <div class="top-right">
 <button class="btn" id="favBtn" title="Favorites" aria-label="Favorites"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
 <button class="btn" id="recentsBtn" title="Recently played" aria-label="Recently played"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></button>
@@ -190,6 +188,7 @@ h1{font-size:27px;letter-spacing:3px}
 <h1 id="siteTitle">SAVNAC ARCADE</h1>
 <div class="subtitle">YOUR NEXT FAVORITE GAME IS ONE CLICK AWAY.</div>
 </header>
+
 <div class="hero-actions">
 <button class="btn hero-action primary" id="randomGameBtn">✦ Surprise me</button>
 <button class="btn hero-action" id="clearFiltersBtn">↺ Reset library</button>
@@ -200,7 +199,6 @@ h1{font-size:27px;letter-spacing:3px}
 <div class="stat-card"><strong id="totalStat">0</strong><span>GAMES IN LIBRARY</span></div>
 <div class="stat-card"><strong id="favoritesStat">0</strong><span>YOUR FAVORITES</span></div>
 <div class="stat-card"><strong id="recentStat">0</strong><span>RECENTLY PLAYED</span></div>
-<div class="stat-card"><strong id="visitorCount">0</strong><span>TOTAL VISITORS</span></div>
 </div>
 
 <div class="search-box">
@@ -208,16 +206,20 @@ h1{font-size:27px;letter-spacing:3px}
 <input id="searchInput" type="search" placeholder="Search your next adventure..." autocomplete="off" aria-label="Search games">
 <span class="search-hint">/ to search</span>
 </div>
+
 <div class="filter-pills">
 <button class="filter-pill active" data-filter="all">All games</button>
 <button class="filter-pill" data-filter="favorites">★ Favorites</button>
 <button class="filter-pill" data-filter="recents">◷ Recent</button>
 </div>
+
 <div class="game-heading"><span id="filterTitle">ALL GAMES</span><span><span id="gameCount">0</span> GAMES</span></div>
+
 <section id="gamesContainer" aria-label="Games">
 <ul id="gamesList"></ul>
 <div id="emptyMessage">No games found. Try another search or reset your filters.</div>
 </section>
+
 <div id="randomText"><span>✦</span><span>Pick a game, chase a high score, and have fun.</span></div>
 </div>
 </main>
@@ -228,13 +230,19 @@ h1{font-size:27px;letter-spacing:3px}
 <h2 id="settingsHeading">SETTINGS</h2>
 <label for="tabPreset">TAB CLOAK PRESET</label>
 <select id="tabPreset" class="settings-input">
-<option value="canvas">Canvas</option><option value="google">Google</option><option value="drive">Google Drive</option><option value="classroom">Google Classroom</option><option value="newtab">New Tab</option><option value="custom">Custom URL...</option>
+<option value="canvas">Canvas</option>
+<option value="google">Google</option>
+<option value="drive">Google Drive</option>
+<option value="classroom">Google Classroom</option>
+<option value="newtab">New Tab</option>
+<option value="custom">Custom URL...</option>
 </select>
 <input id="customIconUrl" class="settings-input" placeholder="Custom icon image URL" style="display:none">
 <input id="customTabTitle" class="settings-input" placeholder="Custom tab title (optional)">
 <button class="btn" id="applyTabBtn">Apply Tab Logo</button>
 <div class="settings-note">Your tab title and favicon preferences are saved on this device.</div>
 </section>
+
 <div id="musicPlayer" style="display:none"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="cursor" id="cursor"></div>
@@ -255,45 +263,36 @@ function loadList(key){
 try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[]}
 catch{return[]}
 }
+
 let favorites=loadList("favorites");
 let recents=loadList("recents");
 let currentFilter="all";
 
-/* TOTAL UNIQUE VISITOR COUNTER */
-function updateVisitorCount(){
-const visitorCountKey="savnac_unique_visitor_count";
-const visitorIdKey="savnac_visitor_id";
-try{
-let visitorId=localStorage.getItem(visitorIdKey);
-let count=parseInt(localStorage.getItem(visitorCountKey)||"0",10);
-if(!Number.isFinite(count)||count<0)count=0;
-if(!visitorId){
-visitorId="visitor_"+Date.now()+"_"+Math.random().toString(36).slice(2);
-localStorage.setItem(visitorIdKey,visitorId);
-count++;
-localStorage.setItem(visitorCountKey,String(count));
-}
-$("visitorCount").textContent=localStorage.getItem(visitorCountKey)||"0";
-}catch(error){
-$("visitorCount").textContent="0";
-}
+function initials(name){
+return name.split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase()
 }
 
-function initials(name){return name.split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase()}
 function showToast(message){
-const t=$("toast");t.textContent=message;t.classList.add("show");
-clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),1900);
+const t=$("toast");
+t.textContent=message;
+t.classList.add("show");
+clearTimeout(showToast.timer);
+showToast.timer=setTimeout(()=>t.classList.remove("show"),1900);
 }
+
 function updateStats(){
 $("totalStat").textContent=games.length;
 $("favoritesStat").textContent=favorites.length;
 $("recentStat").textContent=recents.length;
 }
+
 function renderGames(){
 gamesList.replaceChildren();
 const search=searchInput.value.toLowerCase().trim();
+
 let filtered=games.filter(([name])=>name.toLowerCase().includes(search)&&
 (currentFilter==="all"||(currentFilter==="favorites"&&favorites.includes(name))||(currentFilter==="recents"&&recents.includes(name))));
+
 filtered.forEach(([name,href])=>{
 const li=document.createElement("li");
 const link=document.createElement("a");
@@ -301,75 +300,150 @@ const icon=document.createElement("div");
 const label=document.createElement("span");
 const star=document.createElement("button");
 const meta=document.createElement("small");
-link.href=href;link.title="Play "+name;
-icon.className="game-icon";icon.textContent=initials(name);
+
+link.href=href;
+link.title="Play "+name;
+icon.className="game-icon";
+icon.textContent=initials(name);
 label.textContent=name;
-meta.className="game-meta";meta.textContent=recents.includes(name)?"PLAY AGAIN":"READY TO PLAY";
-label.append(meta);link.append(icon,label);
+
+meta.className="game-meta";
+meta.textContent=recents.includes(name)?"PLAY AGAIN":"READY TO PLAY";
+label.append(meta);
+link.append(icon,label);
+
 link.addEventListener("click",()=>{
 recents=[name,...recents.filter(x=>x!==name)].slice(0,30);
 localStorage.setItem("recents",JSON.stringify(recents));
 });
-star.type="button";star.className="star"+(favorites.includes(name)?" favorited":"");
-star.textContent="★";star.title=favorites.includes(name)?"Remove from favorites":"Add to favorites";
+
+star.type="button";
+star.className="star"+(favorites.includes(name)?" favorited":"");
+star.textContent="★";
+star.title=favorites.includes(name)?"Remove from favorites":"Add to favorites";
 star.setAttribute("aria-label",star.title);
+
 star.addEventListener("click",()=>{
 favorites=favorites.includes(name)?favorites.filter(x=>x!==name):[...favorites,name];
 localStorage.setItem("favorites",JSON.stringify(favorites));
-renderGames();showToast(favorites.includes(name)?"Added to favorites":"Removed from favorites");
+renderGames();
+showToast(favorites.includes(name)?"Added to favorites":"Removed from favorites");
 });
-li.append(link,star);gamesList.append(li);
+
+li.append(link,star);
+gamesList.append(li);
 });
+
 gameCount.textContent=filtered.length;
 emptyMessage.style.display=filtered.length?"none":"block";
+
 $("filterTitle").textContent=currentFilter==="favorites"?"YOUR FAVORITES":currentFilter==="recents"?"RECENTLY PLAYED":search?"SEARCH RESULTS":"ALL GAMES";
+
 document.querySelectorAll(".filter-pill").forEach(b=>b.classList.toggle("active",b.dataset.filter===currentFilter));
 $("favBtn").classList.toggle("active",currentFilter==="favorites");
 $("recentsBtn").classList.toggle("active",currentFilter==="recents");
+
 updateStats();
 }
+
 searchInput.addEventListener("input",renderGames);
-$("favBtn").addEventListener("click",()=>{currentFilter=currentFilter==="favorites"?"all":"favorites";renderGames()});
-$("recentsBtn").addEventListener("click",()=>{currentFilter=currentFilter==="recents"?"all":"recents";renderGames()});
-document.querySelectorAll(".filter-pill").forEach(b=>b.addEventListener("click",()=>{currentFilter=b.dataset.filter;renderGames()}));
-$("clearFiltersBtn").addEventListener("click",()=>{currentFilter="all";searchInput.value="";renderGames();showToast("Library reset")});
+
+$("favBtn").addEventListener("click",()=>{
+currentFilter=currentFilter==="favorites"?"all":"favorites";
+renderGames();
+});
+
+$("recentsBtn").addEventListener("click",()=>{
+currentFilter=currentFilter==="recents"?"all":"recents";
+renderGames();
+});
+
+document.querySelectorAll(".filter-pill").forEach(b=>b.addEventListener("click",()=>{
+currentFilter=b.dataset.filter;
+renderGames();
+}));
+
+$("clearFiltersBtn").addEventListener("click",()=>{
+currentFilter="all";
+searchInput.value="";
+renderGames();
+showToast("Library reset");
+});
+
 $("randomGameBtn").addEventListener("click",()=>{
 const pool=games.filter(([n])=>currentFilter==="favorites"?favorites.includes(n):currentFilter==="recents"?recents.includes(n):true);
 if(!pool.length){showToast("Nothing here yet — try All games");return}
 const [name,href]=pool[Math.floor(Math.random()*pool.length)];
-showToast("Launching "+name+"…");setTimeout(()=>location.href=href,450);
+showToast("Launching "+name+"…");
+setTimeout(()=>location.href=href,450);
 });
+
 document.addEventListener("keydown",e=>{
-if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){e.preventDefault();searchInput.focus()}
-if(e.key.toLowerCase()==="r"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName))$("randomGameBtn").click();
+if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){
+e.preventDefault();
+searchInput.focus();
+}
+if(e.key.toLowerCase()==="r"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){
+$("randomGameBtn").click();
+}
 });
-function updateTime(){$("dateTime").textContent=new Date().toLocaleString()}
-updateTime();setInterval(updateTime,1000);
+
+function updateTime(){
+$("dateTime").textContent=new Date().toLocaleString();
+}
+updateTime();
+setInterval(updateTime,1000);
+
 if(localStorage.getItem("lightMode")==="true")document.body.classList.add("light-mode");
+
 function updateModeIcon(){
 $("modeToggle").innerHTML=document.body.classList.contains("light-mode")
 ?'<svg viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5z"/></svg>'
 :'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
 }
+
 updateModeIcon();
+
 $("modeToggle").addEventListener("click",()=>{
 document.body.classList.toggle("light-mode");
 localStorage.setItem("lightMode",document.body.classList.contains("light-mode"));
 updateModeIcon();
 });
-const texts=["welcome to the game zone.","loading fun... complete.","one more game can't hurt.","your next high score starts here.","find a new favorite and enjoy the game."];
+
+const texts=[
+"welcome to the game zone.",
+"loading fun... complete.",
+"one more game can't hurt.",
+"your next high score starts here.",
+"find a new favorite and enjoy the game."
+];
+
 $("randomText").textContent=texts[Math.floor(Math.random()*texts.length)];
+
 const settingsModal=$("settingsModal");
 const overlay=$("modalOverlay");
-function openSettings(){settingsModal.classList.add("show");overlay.classList.add("show")}
-function closeSettings(){settingsModal.classList.remove("show");overlay.classList.remove("show")}
+
+function openSettings(){
+settingsModal.classList.add("show");
+overlay.classList.add("show");
+}
+
+function closeSettings(){
+settingsModal.classList.remove("show");
+overlay.classList.remove("show");
+}
+
 $("settingsBtn").addEventListener("click",openSettings);
 $("closeSettingsBtn").addEventListener("click",closeSettings);
 overlay.addEventListener("click",closeSettings);
+
 document.addEventListener("keydown",e=>{
 if(e.key==="Escape")closeSettings();
-if(e.key.toLowerCase()==="q"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName))location.href="https://canvas.nebo.edu/";
+if(e.key.toLowerCase()==="q"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){
+location.href="https://canvas.nebo.edu/";
+}
 });
+
 const presets={
 canvas:{title:"Canvas",icon:"https://www.wabash.edu/images2/technology/canvas.png"},
 google:{title:"Google",icon:"googlelogo.png"},
@@ -377,59 +451,132 @@ drive:{title:"Home - Google Drive",icon:"googledrivelogo.png"},
 classroom:{title:"Home",icon:"google-classroom.png"},
 newtab:{title:"New Tab",icon:"newtablogo.png"}
 };
+
 const presetSelect=$("tabPreset");
 const customIcon=$("customIconUrl");
 const customTitle=$("customTabTitle");
-presetSelect.addEventListener("change",()=>{customIcon.style.display=presetSelect.value==="custom"?"block":"none"});
+
+presetSelect.addEventListener("change",()=>{
+customIcon.style.display=presetSelect.value==="custom"?"block":"none";
+});
+
 function setTabCloak(title,icon){
-if(title){document.title=title;localStorage.setItem("savedTabTitle",title)}
-if(icon){$("favicon").href=icon;localStorage.setItem("savedTabIcon",icon)}
+if(title){
+document.title=title;
+localStorage.setItem("savedTabTitle",title);
 }
+if(icon){
+$("favicon").href=icon;
+localStorage.setItem("savedTabIcon",icon);
+}
+}
+
 $("applyTabBtn").addEventListener("click",()=>{
-const choice=presetSelect.value;let title=customTitle.value.trim();let icon="";
+const choice=presetSelect.value;
+let title=customTitle.value.trim();
+let icon="";
+
 if(choice==="custom"){
 icon=customIcon.value.trim();
 if(!icon){alert("Please enter an image URL.");return}
-try{const u=new URL(icon);if(!["http:","https:"].includes(u.protocol))throw Error()}
-catch{alert("Enter a valid http or https image URL.");return}
+try{
+const u=new URL(icon);
+if(!["http:","https:"].includes(u.protocol))throw Error();
+}
+catch{
+alert("Enter a valid http or https image URL.");
+return;
+}
 title=title||"Canvas";
-}else{title=title||presets[choice].title;icon=presets[choice].icon}
-setTabCloak(title,icon);closeSettings();
+}else{
+title=title||presets[choice].title;
+icon=presets[choice].icon;
+}
+
+setTabCloak(title,icon);
+closeSettings();
 });
+
 const savedTitle=localStorage.getItem("savedTabTitle");
 const savedIcon=localStorage.getItem("savedTabIcon");
 if(savedTitle||savedIcon)setTabCloak(savedTitle,savedIcon);
+
 const backgrounds=["particles","images/background/bg1.jpg","images/background/bg2.jpg"];
 const particlesDiv=$("particles-js");
 let currentBg=localStorage.getItem("currentBg")||"particles";
+
 if(!backgrounds.includes(currentBg))currentBg="particles";
+
 function setBackground(bg){
 particlesDiv.style.background=bg==="particles"?"":`url("${bg}") center/cover no-repeat`;
-if(bg==="particles")particlesDiv.style.background="radial-gradient(ellipse at 50% -10%,#76500f 0%,transparent 48%),linear-gradient(145deg,#090701,#1c1406 65%,#100c03)";
-currentBg=bg;localStorage.setItem("currentBg",bg);
+
+if(bg==="particles"){
+particlesDiv.style.background="radial-gradient(ellipse at 50% -10%,#76500f 0%,transparent 48%),linear-gradient(145deg,#090701,#1c1406 65%,#100c03)";
 }
+
+currentBg=bg;
+localStorage.setItem("currentBg",bg);
+}
+
 setBackground(currentBg);
-$("bgToggleBtn").addEventListener("click",()=>setBackground(backgrounds[(backgrounds.indexOf(currentBg)+1)%backgrounds.length]));
-let musicPlayer;let musicIsPlaying=false;let youtubeReady=false;
-window.onYouTubeIframeAPIReady=function(){
-musicPlayer=new YT.Player("musicPlayer",{height:"0",width:"0",videoId:"V48HXBP41vs",playerVars:{autoplay:0,controls:0,loop:1,playlist:"V48HXBP41vs"},events:{onReady:()=>youtubeReady=true}});
-};
-const ytScript=document.createElement("script");
-ytScript.src="https://www.youtube.com/iframe_api";document.head.append(ytScript);
-$("musicToggleBtn").addEventListener("click",()=>{
-if(!youtubeReady||!musicPlayer){$("musicToggleBtn").title="Music player is loading. Try again shortly.";return}
-if(!musicIsPlaying){musicPlayer.playVideo();$("musicToggleBtn").classList.add("active");musicIsPlaying=true}
-else{musicPlayer.pauseVideo();$("musicToggleBtn").classList.remove("active");musicIsPlaying=false}
+
+$("bgToggleBtn").addEventListener("click",()=>{
+setBackground(backgrounds[(backgrounds.indexOf(currentBg)+1)%backgrounds.length]);
 });
-const cursor=$("cursor");const cursorDot=$("cursorDot");
+
+let musicPlayer;
+let musicIsPlaying=false;
+let youtubeReady=false;
+
+window.onYouTubeIframeAPIReady=function(){
+musicPlayer=new YT.Player("musicPlayer",{
+height:"0",
+width:"0",
+videoId:"V48HXBP41vs",
+playerVars:{autoplay:0,controls:0,loop:1,playlist:"V48HXBP41vs"},
+events:{onReady:()=>youtubeReady=true}
+});
+};
+
+const ytScript=document.createElement("script");
+ytScript.src="https://www.youtube.com/iframe_api";
+document.head.append(ytScript);
+
+$("musicToggleBtn").addEventListener("click",()=>{
+if(!youtubeReady||!musicPlayer){
+$("musicToggleBtn").title="Music player is loading. Try again shortly.";
+return;
+}
+
+if(!musicIsPlaying){
+musicPlayer.playVideo();
+$("musicToggleBtn").classList.add("active");
+musicIsPlaying=true;
+}else{
+musicPlayer.pauseVideo();
+$("musicToggleBtn").classList.remove("active");
+musicIsPlaying=false;
+}
+});
+
+const cursor=$("cursor");
+const cursorDot=$("cursorDot");
+
 document.addEventListener("mousemove",e=>{
 cursor.style.left=cursorDot.style.left=e.clientX+"px";
 cursor.style.top=cursorDot.style.top=e.clientY+"px";
 });
-document.addEventListener("mouseover",e=>{if(e.target.closest("a,button,.star"))cursor.classList.add("hovering")});
-document.addEventListener("mouseout",e=>{if(e.target.closest("a,button,.star"))cursor.classList.remove("hovering")});
+
+document.addEventListener("mouseover",e=>{
+if(e.target.closest("a,button,.star"))cursor.classList.add("hovering");
+});
+
+document.addEventListener("mouseout",e=>{
+if(e.target.closest("a,button,.star"))cursor.classList.remove("hovering");
+});
+
 if(location.pathname.endsWith("menu.html"))$("menuBtn").classList.add("active");
-updateVisitorCount();
+
 renderGames();
 </script>
 </body>
