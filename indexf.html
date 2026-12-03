@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10121d">
+<title>Nova Arcade</title>
+<style>
+:root{--bg:#0c0f19;--panel:#151a29;--panel2:#1c2335;--text:#f4f6ff;--muted:#9aa5bd;--accent:#8b5cf6;--accent2:#22d3ee;--line:#ffffff12;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit;border:0}
+.layout{display:flex;min-height:100vh}.sidebar{width:258px;background:#101522ed;border-right:1px solid var(--line);padding:22px 16px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column;gap:22px;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px;font-weight:900;font-size:19px;letter-spacing:.3px}.brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:19px;box-shadow:0 7px 24px color-mix(in srgb,var(--accent) 35%,transparent)}
+.nav-label{font-size:10px;color:#77839c;font-weight:800;letter-spacing:1.5px;padding:0 10px;margin-bottom:5px}.nav{display:grid;gap:5px}.nav button,.preset{background:transparent;text-align:left;padding:11px 12px;border-radius:12px;color:var(--muted);display:flex;gap:12px;align-items:center;transition:.18s}.nav button:hover,.preset:hover{background:var(--panel2);color:var(--text)}.nav button.active{background:color-mix(in srgb,var(--accent) 22%,var(--panel));color:white;box-shadow:inset 3px 0 var(--accent)}.nav .ico{width:19px;text-align:center;font-size:17px}.preset{width:100%;font-size:13px;padding:9px 12px}.side-bottom{margin-top:auto;display:grid;gap:10px}.side-note{font-size:11px;color:var(--muted);padding:12px;border:1px solid var(--line);border-radius:13px}
+main{margin-left:258px;width:calc(100% - 258px);padding:26px clamp(18px,4vw,54px) 60px;max-width:1600px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:35px}.crumb{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:9px}.icon-btn,.pill-btn{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px}.icon-btn:hover,.pill-btn:hover{border-color:var(--accent)}
+.hero{padding:35px clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 23%,#171c2c),#151a29 58%,color-mix(in srgb,var(--accent2) 13%,#151a29));position:relative;overflow:hidden;margin-bottom:28px}
+.hero:after{content:"✦";position:absolute;font-size:190px;right:5%;top:-52px;color:#ffffff0b;transform:rotate(12deg);pointer-events:none}.eyebrow{color:var(--accent2);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:12px 0 10px;letter-spacing:-2px}.hero p{color:#bac3d8;max-width:540px;margin:0 0 23px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.primary{background:linear-gradient(100deg,var(--accent),color-mix(in srgb,var(--accent2) 65%,var(--accent)));padding:12px 18px;border-radius:12px;font-weight:800;box-shadow:0 8px 25px color-mix(in srgb,var(--accent) 25%,transparent)}.secondary{background:#ffffff10;border:1px solid #ffffff20;padding:12px 17px;border-radius:12px;font-weight:700}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:28px 0 14px;gap:10px}.section-head h2{font-size:20px;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:3px 0 0}.search-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:25px}.search-row{display:flex;gap:9px}.search-row input{flex:1;min-width:0;background:#0d1220;border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--text);outline:none}.search-row input:focus{border-color:var(--accent)}select{background:#0d1220;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:0 12px;max-width:150px}.hint{color:var(--muted);font-size:11px;margin:9px 2px 0}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;text-align:left;transition:.2s;min-height:115px}.tile:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 70%,transparent);background:var(--panel2)}.tile .emoji{font-size:25px;display:block;margin-bottom:9px}.tile strong{display:block;font-size:14px}.tile small{color:var(--muted);font-size:11px}.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.game{border:1px solid var(--line);border-radius:17px;background:var(--panel);overflow:hidden;cursor:pointer;transition:.2s}.game:hover{transform:translateY(-3px);border-color:var(--accent)}.game-art{height:112px;display:grid;place-items:center;font-size:43px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 34%,#22283b),color-mix(in srgb,var(--accent2) 20%,#151a29))}.game-info{padding:12px 14px}.game-info strong{display:block}.game-info small{color:var(--muted)}.page{display:none}.page.active{display:block}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.setting-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px}.setting-card h3{margin:0 0 5px}.setting-card p{color:var(--muted);font-size:12px;margin:0 0 13px}.setting-card input[type=color]{width:100%;height:43px;border:0;background:transparent}.setting-card select,.setting-card input[type=text]{width:100%;height:42px;max-width:none;background:#0d1220;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:0 11px}.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.toggle-row:last-child{border:0}.toggle-row small{display:block;color:var(--muted)}input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+.modal{display:none;position:fixed;inset:0;background:#050711d9;z-index:10;place-items:center;padding:18px}.modal.show{display:grid}.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;width:min(780px,100%);height:min(78vh,650px);display:flex;flex-direction:column;overflow:hidden}.modal-head{padding:13px 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.modal-head strong{font-size:14px}.modal-body{flex:1;background:#080b13}.modal-body iframe{width:100%;height:100%;border:0;background:white}.modal-foot{padding:10px 15px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
+.mobile-menu{display:none}
+@media(max-width:1050px){.quick-grid{grid-template-columns:repeat(2,1fr)}.game-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{transform:translateX(-105%);transition:.25s;box-shadow:20px 0 60px #0008}.sidebar.open{transform:translateX(0)}main{margin:0;width:100%;padding:18px 16px 45px}.mobile-menu{display:inline-block}.topbar{margin-bottom:22px}.hero{padding:27px 22px}.settings-grid{grid-template-columns:1fr}}
+@media(max-width:430px){.game-grid{grid-template-columns:1fr 1fr;gap:9px}.game-art{height:85px}.game-info{padding:10px}.search-row{flex-wrap:wrap}.search-row select{height:43px;flex:1;max-width:none}.search-row button{flex:1}.quick-grid{gap:9px}.tile{padding:13px;min-height:105px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="brand-mark">✦</span> NOVA ARCADE</div>
+  <div><div class="nav-label">WORKSPACE</div><nav class="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span> Home</button>
+    <button data-page="games"><span class="ico">🎮</span> Games</button>
+    <button data-page="proxy"><span class="ico">◉</span> Proxy</button>
+    <button data-page="favorites"><span class="ico">★</span> Favorites</button>
+  </nav></div>
+  <div><div class="nav-label">TAB PRESETS</div>
+    <button class="preset" data-preset="school">📚 School mode</button>
+    <button class="preset" data-preset="focus">🎯 Focus mode</button>
+    <button class="preset" data-preset="arcade">🕹️ Arcade mode</button>
+    <button class="preset" data-preset="blank">✨ Clean start</button>
+  </div>
+  <div class="side-bottom">
+    <nav class="nav"><button data-page="settings"><span class="ico">⚙</span> Settings</button></nav>
+    <div class="side-note">Your mini arcade hub. Presets and appearance settings are saved on this device.</div>
+  </div>
+</aside>
+<main>
+  <div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><span class="crumb" id="crumb">Workspace / Home</span></div><div class="top-actions"><button class="icon-btn" id="randomBtn" title="Open a random game">🎲</button><button class="icon-btn" id="themeBtn" title="Toggle theme">☼</button></div></div>
+
+  <section class="page active" id="home">
+    <div class="hero"><div class="eyebrow">YOUR NEXT TAB STARTS HERE</div><h1>Play more.<br>Explore anything.</h1><p>A clean home base for browser games, quick searches, and your favorite shortcuts.</p><div class="hero-actions"><button class="primary" data-go="games">Explore games →</button><button class="secondary" data-go="proxy">Open proxy search ↗</button></div></div>
+    <div class="section-head"><div><h2>Quick search</h2><p>Search the web using your preferred search engine.</p></div></div>
+    <div class="search-panel"><div class="search-row"><input id="searchInput" placeholder="Search the web or enter a website..." autocomplete="off"><select id="engineSelect"><option value="https://www.google.com/search?q=">Google</option><option value="https://www.bing.com/search?q=">Bing</option><option value="https://duckduckgo.com/?q=">DuckDuckGo</option><option value="https://search.brave.com/search?q=">Brave</option></select><button class="primary" id="searchBtn">Search ↗</button></div><div class="hint">Tip: enter a website address to open it directly.</div></div>
+    <div class="section-head"><div><h2>Quick launch</h2><p>Useful shortcuts, one click away.</p></div></div>
+    <div class="quick-grid">
+      <button class="tile" data-url="https://www.coolmathgames.com/"><span class="emoji">🧠</span><strong>Coolmath Games</strong><small>Puzzles and casual games</small></button>
+      <button class="tile" data-url="https://www.chess.com/"><span class="emoji">♟️</span><strong>Chess</strong><small>Play a quick match</small></button>
+      <button class="tile" data-url="https://www.youtube.com/"><span class="emoji">▶️</span><strong>YouTube</strong><small>Videos and music</small></button>
+      <button class="tile" data-url="https://www.wikipedia.org/"><span class="emoji">🌐</span><strong>Wikipedia</strong><small>Explore and learn</small></button>
+    </div>
+    <div class="section-head"><div><h2>Featured games</h2><p>Jump straight into something fun.</p></div><button class="pill-btn" data-go="games">All games →</button></div>
+    <div class="game-grid" id="featuredGames"></div>
+  </section>
+
+  <section class="page" id="games"><div class="hero"><div class="eyebrow">THE ARCADE</div><h1>Pick your game.</h1><p>Choose a game below. Games open in a new tab where the site allows it.</p></div><div class="game-grid" id="allGames"></div></section>
+
+  <section class="page" id="proxy"><div class="hero"><div class="eyebrow">BROWSE & DISCOVER</div><h1>Proxy-style search.</h1><p>Search or enter a URL and launch it in a new tab. This is a browser launcher, not an anonymous network proxy.</p></div><div class="search-panel"><div class="search-row"><input id="proxyInput" placeholder="Search or enter a URL..."><select id="proxyEngine"><option value="https://www.google.com/search?q=">Google</option><option value="https://www.bing.com/search?q=">Bing</option><option value="https://duckduckgo.com/?q=">DuckDuckGo</option><option value="https://search.brave.com/search?q=">Brave</option></select><button class="primary" id="proxyGo">Go ↗</button></div><div class="hint">Some websites block being embedded or opened in restricted browsers. This page does not bypass school, workplace, or network restrictions.</div></div><div class="section-head"><div><h2>Popular destinations</h2><p>Fast links to explore.</p></div></div><div class="quick-grid">
+<button class="tile" data-url="https://itch.io/games"><span class="emoji">🎨</span><strong>itch.io</strong><small>Indie games</small></button><button class="tile" data-url="https://www.miniclip.com/"><span class="emoji">🏆</span><strong>Miniclip</strong><small>Arcade classics</small></button><button class="tile" data-url="https://www.kongregate.com/"><span class="emoji">👾</span><strong>Kongregate</strong><small>Browser games</small></button><button class="tile" data-url="https://www.poki.com/"><span class="emoji">🎯</span><strong>Poki</strong><small>Instant play</small></button>
+</div></section>
+
+  <section class="page" id="favorites"><div class="hero"><div class="eyebrow">YOUR COLLECTION</div><h1>Saved games.</h1><p>Tap the star on a game card to add or remove it from your favorites.</p></div><div class="game-grid" id="favoriteGames"></div></section>
+
+  <section class="page" id="settings"><div class="hero"><div class="eyebrow">MAKE IT YOURS</div><h1>Settings.</h1><p>Customize your arcade and choose how quick links behave.</p></div><div class="settings-grid">
+    <div class="setting-card"><h3>Accent color</h3><p>Change the main button and highlight color.</p><input type="color" id="accentPicker" value="#8b5cf6"></div>
+    <div class="setting-card"><h3>Search engine</h3><p>Default engine for the search boxes.</p><select id="defaultEngine"><option value="https://www.google.com/search?q=">Google</option><option value="https://www.bing.com/search?q=">Bing</option><option value="https://duckduckgo.com/?q=">DuckDuckGo</option><option value="https://search.brave.com/search?q=">Brave</option></select></div>
+    <div class="setting-card"><h3>Tab behavior</h3><p>Choose where quick links open.</p><div class="toggle-row"><div><strong>Open links in new tabs</strong><small>Keep your arcade page open</small></div><input type="checkbox" id="newTabs" checked></div><div class="toggle-row"><div><strong>Remember settings</strong><small>Save preferences on this device</small></div><input type="checkbox" id="remember" checked></div></div>
+    <div class="setting-card"><h3>Tab presets</h3><p>Presets update your quick links and search engine.</p><button class="pill-btn" data-preset="school">📚 Apply School mode</button> <button class="pill-btn" data-preset="arcade">🕹️ Apply Arcade mode</button></div>
+    <div class="setting-card"><h3>Reset appearance</h3><p>Restore the original Nova look.</p><button class="pill-btn" id="resetBtn">Reset settings</button></div>
+  </div></section>
+</main>
+</div>
+<div class="modal" id="gameModal"><div class="modal-box"><div class="modal-head"><strong id="modalTitle">Game</strong><button class="icon-btn" id="closeModal">✕</button></div><div class="modal-body"><iframe id="gameFrame" title="Game preview" allow="fullscreen; autoplay; gamepad" referrerpolicy="no-referrer"></iframe></div><div class="modal-foot">If the game does not load here, use the open-in-new-tab button.</div></div></div>
+<script>
+const games=[
+ {name:"2048",desc:"Slide, combine, and reach 2048.",emoji:"🔢",url:"https://play2048.co/"},
+ {name:"HexGL",desc:"A fast futuristic racing game.",emoji:"🏎️",url:"https://hexgl.bkcore.com/"},
+ {name:"Tetris",desc:"Stack blocks and clear lines.",emoji:"🧱",url:"https://tetris.com/play-tetris"},
+ {name:"Cookie Clicker",desc:"Build your cookie empire.",emoji:"🍪",url:"https://orteil.dashnet.org/cookieclicker/"},
+ {name:"Little Alchemy 2",desc:"Combine items to discover more.",emoji:"🧪",url:"https://littlealchemy2.com/"},
+ {name:"Slope",desc:"Roll fast and avoid obstacles.",emoji:"🔴",url:"https://slopegame.online/"},
+ {name:"Chess",desc:"Plan your next move.",emoji:"♟️",url:"https://www.chess.com/play/computer"},
+ {name:"Agar.io",desc:"Grow bigger and outplay others.",emoji:"🟣",url:"https://agar.io/"},
+ {name:"Pac-Man",desc:"A classic maze chase.",emoji:"🟡",url:"https://www.google.com/logos/2010/pacman10-i.html"}
+];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let favorites=JSON.parse(localStorage.getItem("novaFavorites")||"[]");
+function save(k,v){if($("#remember").checked) localStorage.setItem(k,JSON.stringify(v))}
+function openUrl(url){if($("#newTabs").checked)window.open(url,"_blank","noopener");else location.href=url}
+function card(g){let saved=favorites.includes(g.name);return `<article class="game"><div class="game-art" data-play="${g.name}">${g.emoji}</div><div class="game-info"><strong>${g.name}</strong><small>${g.desc}</small><div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px"><button class="pill-btn" data-play="${g.name}" style="padding:6px 10px;font-size:11px">Play ↗</button><button class="icon-btn" data-fav="${g.name}" title="Favorite" style="padding:5px 9px">${saved?"★":"☆"}</button></div></div></article>`}
+function render(){ $("#featuredGames").innerHTML=games.slice(0,3).map(card).join("");$("#allGames").innerHTML=games.map(card).join("");let fav=games.filter(g=>favorites.includes(g.name));$("#favoriteGames").innerHTML=fav.length?fav.map(card).join(""):'<p style="color:var(--muted)">No favorites yet. Star a game to save it here.</p>'}
+function navigate(page){$$(".page").forEach(p=>p.classList.toggle("active",p.id===page));$$(".nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#crumb").textContent="Workspace / "+page[0].toUpperCase()+page.slice(1);$("#sidebar").classList.remove("open");}
+function launchSearch(input,engine){let q=input.trim();if(!q)return;let url;if(/^https?:\/\//i.test(q))url=q;else if(/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(q)&&!q.includes(" "))url="https://"+q;else url=engine+encodeURIComponent(q);openUrl(url)}
+document.addEventListener("click",e=>{let nav=e.target.closest("[data-page]");if(nav)navigate(nav.dataset.page);let go=e.target.closest("[data-go]");if(go)navigate(go.dataset.go);let tile=e.target.closest("[data-url]");if(tile)openUrl(tile.dataset.url);let play=e.target.closest("[data-play]");if(play){let g=games.find(x=>x.name===play.dataset.play);if(g){$("#modalTitle").textContent=g.name;$("#gameFrame").src=g.url;$("#gameModal").classList.add("show")}}let fav=e.target.closest("[data-fav]");if(fav){let n=fav.dataset.fav;favorites=favorites.includes(n)?favorites.filter(x=>x!==n):[...favorites,n];save("novaFavorites",favorites);render()}});
+$("#searchBtn").onclick=()=>launchSearch($("#searchInput").value,$("#engineSelect").value);
+$("#searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#searchBtn").click()});
+$("#proxyGo").onclick=()=>launchSearch($("#proxyInput").value,$("#proxyEngine").value);
+$("#proxyInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#proxyGo").click()});
+$("#closeModal").onclick=()=>{$("#gameModal").classList.remove("show");$("#gameFrame").src="about:blank"};
+$("#gameModal").addEventListener("click",e=>{if(e.target.id==="gameModal")$("#closeModal").click()});
+$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
+$("#randomBtn").onclick=()=>openUrl(games[Math.floor(Math.random()*games.length)].url);
+$("#themeBtn").onclick=()=>{document.body.classList.toggle("light");if(document.body.classList.contains("light")){document.documentElement.style.setProperty("--bg","#eef1f8");document.documentElement.style.setProperty("--panel","#fff");document.documentElement.style.setProperty("--panel2","#e8ecf5");document.documentElement.style.setProperty("--text","#151a29");document.documentElement.style.setProperty("--muted","#65718a")}else{["--bg","--panel","--panel2","--text","--muted"].forEach((k,i)=>document.documentElement.style.removeProperty(k))}};
+function applyPreset(p){let engine="https://www.google.com/search?q=";if(p==="school"){engine="https://www.google.com/search?q=";navigate("home");$("#proxyInput").placeholder="Search for a topic..."}if(p==="focus"){engine="https://www.duckduckgo.com/?q=";navigate("proxy");$("#proxyInput").placeholder="Search quietly and stay focused..."}if(p==="arcade"){navigate("games");$("#proxyInput").placeholder="Find your next game..."}if(p==="blank"){navigate("home");$("#searchInput").value="";$("#proxyInput").value=""}$("#engineSelect").value=engine;$("#proxyEngine").value=engine;$("#defaultEngine").value=engine;save("novaPreset",p)}
+$$("[data-preset]").forEach(b=>b.addEventListener("click",()=>applyPreset(b.dataset.preset)));
+$("#accentPicker").oninput=e=>{document.documentElement.style.setProperty("--accent",e.target.value);save("novaAccent",e.target.value)};
+$("#defaultEngine").onchange=e=>{$("#engineSelect").value=e.target.value;$("#proxyEngine").value=e.target.value;save("novaEngine",e.target.value)};
+$("#engineSelect").onchange=e=>$("#proxyEngine").value=e.target.value;
+$("#newTabs").onchange=e=>save("novaNewTabs",e.target.checked);
+$("#remember").onchange=e=>{if(!e.target.checked){Object.keys(localStorage).filter(k=>k.startsWith("nova")).forEach(k=>localStorage.removeItem(k))}};
+$("#resetBtn").onclick=()=>{["novaAccent","novaEngine","novaNewTabs","novaFavorites","novaPreset"].forEach(k=>localStorage.removeItem(k));location.reload()};
+(function init(){let accent=localStorage.getItem("novaAccent"),engine=localStorage.getItem("novaEngine"),tabs=localStorage.getItem("novaNewTabs");if(accent){$("#accentPicker").value=accent;document.documentElement.style.setProperty("--accent",accent)}if(engine){$("#defaultEngine").value=engine;$("#engineSelect").value=engine;$("#proxyEngine").value=engine}if(tabs!==null)$("#newTabs").checked=JSON.parse(tabs);render()})();
+</script>
+</body></html>
