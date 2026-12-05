@@ -193,29 +193,6 @@ button:disabled{opacity:.5;cursor:wait}
   color:#f8df91;
 }
 
-.home-button{
-  display:block;
-  width:100%;
-  padding:14px;
-  margin:8px 0;
-  border-radius:11px;
-  border:1px solid rgba(212,175,55,.4);
-  background:linear-gradient(135deg,#38290e,#211707);
-  color:#f8df91;
-  font-size:15px;
-  font-weight:800;
-  font-family:inherit;
-  text-align:center;
-  text-decoration:none;
-  transition:.2s;
-}
-
-.home-button:hover{
-  transform:translateY(-2px);
-  filter:brightness(1.15);
-  box-shadow:0 7px 22px rgba(212,175,55,.3);
-}
-
 #adminBtn{
   background:rgba(212,175,55,.1);
   border:1px solid rgba(212,175,55,.5);
@@ -414,8 +391,7 @@ button:disabled{opacity:.5;cursor:wait}
 <input type="password" id="message" placeholder="Your Password" minlength="6" autocomplete="current-password" required>
 
 <button type="submit" id="submitBtn">Create Account</button>
-
-<a class="home-button" href="/" target="_top">Home</a>
+<button type="button" class="secondary" id="homeButton">Home</button>
 
 </form>
 
@@ -481,6 +457,14 @@ const notification = document.getElementById("notification");
 
 const totalAccounts = document.getElementById("totalAccounts");
 const signedInCount = document.getElementById("signedInCount");
+
+/* HOME BUTTON */
+document.getElementById("homeButton").addEventListener("click",function(){
+  window.parent.postMessage(
+    {type:"SAVNAC_GO_HOME"},
+    window.location.origin
+  );
+});
 
 function notify(message, success = true) {
   notification.textContent = message;
