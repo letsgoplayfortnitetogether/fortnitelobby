@@ -7,267 +7,109 @@
 <title>Savnac Browser</title>
 
 <style>
-:root {
-  --bg:#100c04;
-  --panel:#21190b;
-  --panel2:#30230d;
-  --gold:#e5ad35;
-  --text:#fff5df;
-  --muted:#b9a987;
-  --border:#59431c;
+/* SAVNAC BROWSER - PREMIUM TOP BUTTONS */
+
+.toolbar button {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 195, 65, 0.28);
+  border-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 205, 95, 0.13),
+    rgba(255, 255, 255, 0.035)
+  );
+  color: #f5d58b;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+  transition: all 0.2s ease;
 }
 
-body.light {
-  --bg:#f4eddf;
-  --panel:#fffaf0;
-  --panel2:#e9dcc2;
-  --gold:#9b6810;
-  --text:#241a0b;
-  --muted:#74664f;
-  --border:#cdb98e;
+.toolbar button:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 195, 65, 0.28),
+    rgba(255, 255, 255, 0.08)
+  );
+  border-color: #e9b94f;
+  color: #fff2c9;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(230, 173, 55, 0.2);
 }
 
-* {
-  box-sizing:border-box;
+.toolbar button:active {
+  transform: scale(0.96);
 }
 
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  min-height:100vh;
+.toolbar .go {
+  background: linear-gradient(135deg, #f6cf72, #c58b27);
+  border: 1px solid #ffdf91;
+  color: #171006;
+  font-weight: 900;
+  box-shadow: 0 4px 15px rgba(220, 164, 55, 0.25);
 }
 
-header {
-  padding:22px 12px;
-  text-align:center;
-  background:var(--panel);
-  border-bottom:1px solid var(--border);
+.toolbar .go:hover {
+  background: linear-gradient(135deg, #ffe6a1, #e6ad42);
+  color: #100b02;
+  box-shadow: 0 5px 22px rgba(255, 194, 72, 0.4);
 }
 
-.logo {
-  color:var(--gold);
-  font-size:30px;
-  font-weight:900;
-  letter-spacing:3px;
+#tabs .tab {
+  border: 1px solid rgba(255, 195, 65, 0.16);
+  border-radius: 12px 12px 5px 5px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #b9aa8b;
+  padding: 10px 15px;
+  transition: all 0.2s ease;
 }
 
-.subtitle {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:6px;
+#tabs .tab:hover {
+  background: rgba(255, 195, 65, 0.1);
+  color: #ffe4a3;
+  border-color: rgba(255, 195, 65, 0.4);
 }
 
-.toolbar {
-  display:flex;
-  gap:7px;
-  padding:12px;
-  background:var(--panel);
-  flex-wrap:wrap;
-  align-items:center;
+#tabs .tab.active {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 202, 91, 0.2),
+    rgba(255, 255, 255, 0.06)
+  );
+  border-color: #dcae4d;
+  color: #ffdc91;
+  box-shadow: 0 -2px 12px rgba(220, 174, 77, 0.12);
 }
 
-button {
-  background:var(--panel2);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:11px 13px;
-  font-size:15px;
-  cursor:pointer;
+#tabs .tab-close {
+  color: #d7b66f;
+  border-radius: 7px;
+  transition: 0.2s ease;
 }
 
-button:hover {
-  border-color:var(--gold);
+#tabs .tab-close:hover {
+  background: rgba(255, 90, 70, 0.2);
+  color: #ff8c78;
 }
 
-.address {
-  flex:1;
-  min-width:160px;
-  display:flex;
-  gap:6px;
+.toolbar button:focus-visible,
+#tabs .tab:focus-visible {
+  outline: 2px solid #ffd477;
+  outline-offset: 3px;
 }
 
-.address input {
-  width:100%;
-  min-width:0;
-  background:var(--bg);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:12px;
-  font-size:15px;
-  outline:none;
-}
-
-.go {
-  background:var(--gold);
-  color:#171006;
-  font-weight:bold;
-}
-
-.tabs {
-  display:flex;
-  gap:7px;
-  padding:10px;
-  overflow-x:auto;
-  background:var(--bg);
-}
-
-.tab-item {
-  display:flex;
-  align-items:center;
-  flex-shrink:0;
-  background:var(--panel2);
-  border:1px solid var(--border);
-  border-radius:9px;
-}
-
-.tab-item.active {
-  border-color:var(--gold);
-  background:var(--panel);
-}
-
-.tab-name {
-  border:0;
-  background:transparent;
-  max-width:170px;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-
-.tab-close {
-  border:0;
-  background:transparent;
-  padding:8px;
-}
-
-.bookmarks {
-  display:flex;
-  gap:7px;
-  padding:9px 12px;
-  overflow-x:auto;
-  border-bottom:1px solid var(--border);
-}
-
-.bookmarks button {
-  white-space:nowrap;
-}
-
-main {
-  padding:15px;
-}
-
-.home {
-  max-width:680px;
-  margin:65px auto;
-  text-align:center;
-}
-
-.home h1 {
-  color:var(--gold);
-  font-size:38px;
-  margin-bottom:8px;
-}
-
-.home p {
-  color:var(--muted);
-}
-
-.home-search {
-  display:flex;
-  gap:8px;
-  margin-top:25px;
-}
-
-.home-search input {
-  flex:1;
-  min-width:0;
-  padding:16px;
-  border-radius:12px;
-  border:1px solid var(--border);
-  background:var(--panel);
-  color:var(--text);
-  font-size:16px;
-}
-
-.home-search button {
-  padding:14px 20px;
-}
-
-.shortcuts {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin-top:25px;
-}
-
-.shortcut {
-  padding:18px;
-  text-align:center;
-  font-weight:bold;
-}
-
-.current-page {
-  display:none;
-  max-width:680px;
-  margin:55px auto;
-  padding:25px;
-  text-align:center;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;
-}
-
-.current-page h2 {
-  color:var(--gold);
-}
-
-.current-page p {
-  color:var(--muted);
-  overflow-wrap:anywhere;
-}
-
-.open-button {
-  background:var(--gold);
-  color:#171006;
-  font-weight:bold;
-  margin-top:12px;
-}
-
-footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  padding:25px;
-}
-
-@media(max-width:600px) {
-  .logo {
-    font-size:25px;
+@media (max-width: 600px) {
+  .toolbar button {
+    min-height: 39px;
+    padding: 8px 11px;
+    border-radius: 11px;
+    font-size: 12px;
   }
 
-  .toolbar {
-    gap:5px;
-  }
-
-  .address {
-    order:2;
-    flex-basis:100%;
-  }
-
-  .home {
-    margin:40px auto;
-  }
-
-  .home-search {
-    flex-direction:column;
-  }
-
-  .shortcuts {
-    grid-template-columns:1fr 1fr;
+  #tabs .tab {
+    padding: 8px 11px;
   }
 }
 </style>
