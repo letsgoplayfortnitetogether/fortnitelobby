@@ -27,8 +27,6 @@ body{
     #100d07;
 }
 
-/* GOLD GRID */
-
 body::before{
   content:"";
   position:fixed;
@@ -41,8 +39,6 @@ body::before{
   background-size:45px 45px;
   mask-image:linear-gradient(to bottom,black,transparent);
 }
-
-/* BACKGROUND GLOW */
 
 body::after{
   content:"";
@@ -92,8 +88,6 @@ body::after{
   to{opacity:1;transform:translateY(0)}
 }
 
-/* BRAND */
-
 .brand{
   text-align:center;
   font-size:22px;
@@ -104,11 +98,7 @@ body::after{
   margin-bottom:15px;
 }
 
-.brand span{
-  color:#fff0b0;
-}
-
-/* HEADING */
+.brand span{color:#fff0b0}
 
 h1{
   text-align:center;
@@ -141,8 +131,6 @@ h2{
   box-shadow:0 0 15px rgba(212,175,55,.5);
 }
 
-/* INPUTS */
-
 label{
   display:block;
   color:#d5c28e;
@@ -169,9 +157,7 @@ input,select{
   transition:.2s;
 }
 
-input::placeholder{
-  color:#9d8b5e;
-}
+input::placeholder{color:#9d8b5e}
 
 input:focus,select:focus{
   border-color:#e6bd4f;
@@ -182,9 +168,6 @@ select option{
   background:#171207;
   color:#f8e5ae;
 }
-
-/* BUTTONS */
-/* All original buttons and functionality preserved */
 
 button{
   border:1px solid #e6bd4f;
@@ -202,9 +185,7 @@ button:hover{
   box-shadow:0 7px 22px rgba(212,175,55,.3);
 }
 
-button:active{
-  transform:scale(.98);
-}
+button:active{transform:scale(.98)}
 
 button:disabled{
   opacity:.5;
@@ -228,7 +209,16 @@ button:disabled{
   color:#211707;
 }
 
-/* ADMIN PANEL */
+#adminLoginBox{
+  display:none;
+  margin-top:15px;
+  padding:18px;
+  border:1px solid rgba(212,175,55,.3);
+  border-radius:12px;
+  background:rgba(8,6,3,.6);
+}
+
+#adminLoginBox h2{font-size:19px}
 
 #adminPanel{
   display:none;
@@ -250,11 +240,7 @@ button:disabled{
   min-width:0;
 }
 
-.controls button{
-  width:110px;
-}
-
-/* FEEDBACK */
+.controls button{width:110px}
 
 .feedback-item{
   padding:15px;
@@ -265,9 +251,7 @@ button:disabled{
   overflow-wrap:anywhere;
 }
 
-.feedback-item strong{
-  color:#f5d77a;
-}
+.feedback-item strong{color:#f5d77a}
 
 .feedback-item p{
   white-space:pre-wrap;
@@ -275,17 +259,13 @@ button:disabled{
   color:#f1e4c0;
 }
 
-.feedback-item small{
-  color:#b49b60;
-}
+.feedback-item small{color:#b49b60}
 
 .empty{
   text-align:center;
   color:#b49b60;
   padding:25px;
 }
-
-/* NOTIFICATION */
 
 #notification{
   position:fixed;
@@ -308,8 +288,6 @@ button:disabled{
   background:linear-gradient(110deg,#c83c50,#812334);
   color:white;
 }
-
-/* FOOTER */
 
 .footer{
   text-align:center;
@@ -340,8 +318,8 @@ button:disabled{
 <div class="container">
 
 <div class="brand">SAVNAC<span>.</span></div>
-
 <div class="glow"></div>
+
 <h1>Account</h1>
 <p class="subtitle">Sign in or create your account to continue.</p>
 
@@ -349,8 +327,8 @@ button:disabled{
 
 <label>Sign in or if you don't have an account create one!</label>
 <select id="authMode">
-<option value="signup">Create Account</option>
-<option value="signin">Sign In</option>
+  <option value="signup">Create Account</option>
+  <option value="signin">Sign In</option>
 </select>
 
 <label>Email address</label>
@@ -359,24 +337,31 @@ button:disabled{
 <label>Password</label>
 <input type="password" id="message" placeholder="Your password" minlength="6" required>
 
-<button type="submit" id="submitBtn">Sign in / Sign up</button>
+<button type="submit" id="submitBtn">Create Account</button>
 <button type="button" class="secondary" onclick="location.href='index.html'">Home</button>
 
 </form>
 
-<button id="adminBtn">Admin Login</button>
+<button id="adminBtn" type="button">Admin Login</button>
+
+<div id="adminLoginBox">
+  <h2>Admin Login</h2>
+  <label>Admin Password</label>
+  <input type="password" id="adminPassword" placeholder="Enter admin password">
+  <button type="button" id="adminSubmit">Unlock Admin Panel</button>
+</div>
 
 <div id="adminPanel">
-<h2>Feedback Responses</h2>
+  <h2>Account Activity</h2>
 
-<div class="controls">
-<input type="text" id="search" placeholder="Search feedback...">
-<button id="refreshBtn" type="button">Refresh</button>
-</div>
+  <div class="controls">
+    <input type="text" id="search" placeholder="Search accounts...">
+    <button id="refreshBtn" type="button">Refresh</button>
+  </div>
 
-<div id="feedbackList">
-<div class="empty">Loading feedback...</div>
-</div>
+  <div id="feedbackList">
+    <div class="empty">No account activity yet.</div>
+  </div>
 </div>
 
 <div class="footer">SAVNAC ACCOUNT SYSTEM</div>
@@ -392,7 +377,12 @@ const nameInput = document.getElementById("name");
 const passwordInput = document.getElementById("message");
 const authMode = document.getElementById("authMode");
 const submitBtn = document.getElementById("submitBtn");
+
 const adminBtn = document.getElementById("adminBtn");
+const adminLoginBox = document.getElementById("adminLoginBox");
+const adminPassword = document.getElementById("adminPassword");
+const adminSubmit = document.getElementById("adminSubmit");
+
 const adminPanel = document.getElementById("adminPanel");
 const feedbackList = document.getElementById("feedbackList");
 const searchInput = document.getElementById("search");
@@ -401,14 +391,22 @@ const notification = document.getElementById("notification");
 
 function getData(key, fallback = []) {
   try {
-    return JSON.parse(localStorage.getItem(key)) || fallback;
-  } catch {
+    const stored = localStorage.getItem(key);
+    return stored ? JSON.parse(stored) : fallback;
+  } catch(error) {
+    notify("Browser storage is unavailable. Check Savnac's iframe settings.", false);
     return fallback;
   }
 }
 
 function saveData(key, data) {
-  localStorage.setItem(key, JSON.stringify(data));
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+    return true;
+  } catch(error) {
+    notify("Could not save data. Browser storage may be blocked.", false);
+    return false;
+  }
 }
 
 function notify(message, success = true) {
@@ -427,15 +425,19 @@ form.addEventListener("submit", function(e) {
   e.preventDefault();
 
   const email = nameInput.value.trim().toLowerCase();
-  const message = passwordInput.value.trim();
+  const password = passwordInput.value;
 
-  if (!email || !message) {
+  if (!email || !password) {
     notify("Please fill in all fields.", false);
     return;
   }
 
   const users = getData("canvas_users");
-  let success = false;
+
+  if (!Array.isArray(users)) {
+    notify("Could not read saved accounts.", false);
+    return;
+  }
 
   if (authMode.value === "signup") {
     if (users.some(user => user.email === email)) {
@@ -443,15 +445,15 @@ form.addEventListener("submit", function(e) {
       return;
     }
 
-    users.push({email, password: message});
-    saveData("canvas_users", users);
+    users.push({email, password});
+
+    if (!saveData("canvas_users", users)) return;
 
     notify("Account created successfully!");
-    success = true;
 
   } else {
     const user = users.find(
-      user => user.email === email && user.password === message
+      user => user.email === email && user.password === password
     );
 
     if (!user) {
@@ -459,62 +461,71 @@ form.addEventListener("submit", function(e) {
       return;
     }
 
-    sessionStorage.setItem("canvas_logged_in", email);
-    notify("Successfully signed in!");
-    success = true;
-  }
-
-  if (success) {
-    const feedback = getData("canvas_feedback");
-
-    feedback.push({
-      name: email,
-      message: message,
-      created_at: new Date().toISOString()
-    });
-
-    saveData("canvas_feedback", feedback);
-
-    passwordInput.value = "";
-
-    if (adminPanel.style.display === "block") {
-      loadFeedback();
+    try {
+      sessionStorage.setItem("canvas_logged_in", email);
+    } catch(error) {
+      notify("Could not save your sign-in session.", false);
+      return;
     }
+
+    notify("Successfully signed in!");
   }
+
+  passwordInput.value = "";
 });
 
+// UPDATE BUTTON TEXT
 authMode.addEventListener("change", () => {
   submitBtn.textContent =
-    authMode.value === "signup" ? "Create Account" : "Sign in";
+    authMode.value === "signup" ? "Create Account" : "Sign In";
 });
 
 // ADMIN LOGIN
 adminBtn.addEventListener("click", () => {
-  const password = prompt("Enter admin password:");
+  const isVisible = adminLoginBox.style.display === "block";
 
-  if (password === null) return;
+  adminLoginBox.style.display = isVisible ? "none" : "block";
 
-  if (password === ADMIN_PASSWORD) {
+  if (!isVisible) {
+    adminPassword.focus();
+  }
+});
+
+function checkAdminPassword() {
+  if (adminPassword.value === ADMIN_PASSWORD) {
     adminPanel.style.display = "block";
+    adminLoginBox.style.display = "none";
+    adminPassword.value = "";
+
     notify("Admin access granted!");
     loadFeedback();
   } else {
     notify("Wrong admin password!", false);
+    adminPassword.value = "";
+    adminPassword.focus();
+  }
+}
+
+adminSubmit.addEventListener("click", checkAdminPassword);
+
+adminPassword.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    checkAdminPassword();
   }
 });
 
-// FEEDBACK DISPLAY
+// ACCOUNT ACTIVITY DISPLAY
 function loadFeedback() {
   refreshBtn.disabled = true;
   refreshBtn.textContent = "Loading...";
 
   try {
-    const feedback = getData("canvas_feedback");
+    const users = getData("canvas_users");
     const query = searchInput.value.trim().toLowerCase();
 
-    const filtered = feedback.filter(item =>
-      String(item.name || "").toLowerCase().includes(query) ||
-      String(item.message || "").toLowerCase().includes(query)
+    const filtered = users.filter(user =>
+      String(user.email || "").toLowerCase().includes(query)
     );
 
     feedbackList.replaceChildren();
@@ -522,33 +533,27 @@ function loadFeedback() {
     if (filtered.length === 0) {
       const empty = document.createElement("div");
       empty.className = "empty";
-      empty.textContent = "No feedback found.";
+      empty.textContent = "No accounts found.";
       feedbackList.appendChild(empty);
       return;
     }
 
-    filtered.slice().reverse().forEach(item => {
+    filtered.slice().reverse().forEach(user => {
       const div = document.createElement("div");
       div.className = "feedback-item";
 
-      const name = document.createElement("strong");
-      name.textContent = "Email: " + (item.name || "Anonymous");
+      const email = document.createElement("strong");
+      email.textContent = "Account: " + user.email;
 
       const message = document.createElement("p");
-      message.textContent =
-        "Password: " + (item.message || "");
+      message.textContent = "Password: Not displayed for security.";
 
-      const date = document.createElement("small");
-      date.textContent = item.created_at
-        ? new Date(item.created_at).toLocaleString()
-        : "";
-
-      div.append(name, message, date);
+      div.append(email, message);
       feedbackList.appendChild(div);
     });
 
   } catch(error) {
-    feedbackList.textContent = "Could not load feedback.";
+    feedbackList.textContent = "Could not load accounts.";
     console.error(error);
   } finally {
     refreshBtn.disabled = false;
@@ -560,7 +565,7 @@ searchInput.addEventListener("input", loadFeedback);
 refreshBtn.addEventListener("click", loadFeedback);
 
 window.addEventListener("storage", event => {
-  if (event.key === "canvas_feedback") loadFeedback();
+  if (event.key === "canvas_users") loadFeedback();
 });
 </script>
 </body>
