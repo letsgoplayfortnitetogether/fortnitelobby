@@ -7,109 +7,336 @@
 <title>Savnac Browser</title>
 
 <style>
-
-.toolbar button {
-  min-height: 42px;
-  padding: 10px 16px;
-  border: 1px solid rgba(255, 195, 65, 0.28);
-  border-radius: 14px;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 205, 95, 0.13),
-    rgba(255, 255, 255, 0.035)
-  );
-  color: #f5d58b;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  cursor: pointer;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
-  transition: all 0.2s ease;
+:root {
+  --bg:#090a0d;
+  --panel:#14151a;
+  --panel2:#1c1d23;
+  --gold:#e7b84f;
+  --gold2:#ffdc83;
+  --text:#f7f3e9;
+  --muted:#99938a;
+  --border:rgba(231,184,79,.17);
+  --shadow:0 15px 45px rgba(0,0,0,.3);
 }
 
-.toolbar button:hover {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 195, 65, 0.28),
-    rgba(255, 255, 255, 0.08)
-  );
-  border-color: #e9b94f;
-  color: #fff2c9;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 18px rgba(230, 173, 55, 0.2);
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 50% -20%,rgba(231,184,79,.14),transparent 55%),
+    var(--bg);
+  transition:background .25s,color .25s;
 }
 
-.toolbar button:active {
-  transform: scale(0.96);
+header {
+  text-align:center;
+  padding:35px 15px 22px;
 }
 
-.toolbar .go {
-  background: linear-gradient(135deg, #f6cf72, #c58b27);
-  border: 1px solid #ffdf91;
-  color: #171006;
-  font-weight: 900;
-  box-shadow: 0 4px 15px rgba(220, 164, 55, 0.25);
+.logo {
+  font-size:30px;
+  font-weight:950;
+  letter-spacing:5px;
+  color:var(--gold2);
+  text-shadow:0 0 25px rgba(231,184,79,.25);
 }
 
-.toolbar .go:hover {
-  background: linear-gradient(135deg, #ffe6a1, #e6ad42);
-  color: #100b02;
-  box-shadow: 0 5px 22px rgba(255, 194, 72, 0.4);
+.subtitle {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:9px;
+  letter-spacing:1px;
 }
 
-#tabs .tab {
-  border: 1px solid rgba(255, 195, 65, 0.16);
-  border-radius: 12px 12px 5px 5px;
-  background: rgba(255, 255, 255, 0.035);
-  color: #b9aa8b;
-  padding: 10px 15px;
-  transition: all 0.2s ease;
+.toolbar {
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:13px;
+  margin:0 auto;
+  width:min(1150px,96%);
+  border:1px solid var(--border);
+  border-radius:19px;
+  background:rgba(20,21,26,.92);
+  backdrop-filter:blur(18px);
+  box-shadow:var(--shadow);
 }
 
-#tabs .tab:hover {
-  background: rgba(255, 195, 65, 0.1);
-  color: #ffe4a3;
-  border-color: rgba(255, 195, 65, 0.4);
+button {
+  font-family:inherit;
+  cursor:pointer;
+  transition:all .2s ease;
 }
 
-#tabs .tab.active {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 202, 91, 0.2),
-    rgba(255, 255, 255, 0.06)
-  );
-  border-color: #dcae4d;
-  color: #ffdc91;
-  box-shadow: 0 -2px 12px rgba(220, 174, 77, 0.12);
+.toolbar > button {
+  flex-shrink:0;
+  height:43px;
+  min-width:43px;
+  padding:0 13px;
+  color:var(--gold2);
+  font-size:17px;
+  font-weight:700;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:linear-gradient(145deg,#25221b,#17181d);
 }
 
-#tabs .tab-close {
-  color: #d7b66f;
-  border-radius: 7px;
-  transition: 0.2s ease;
+.toolbar > button:hover {
+  transform:translateY(-2px);
+  background:#342b1b;
+  border-color:var(--gold);
+  box-shadow:0 5px 18px rgba(231,184,79,.16);
 }
 
-#tabs .tab-close:hover {
-  background: rgba(255, 90, 70, 0.2);
-  color: #ff8c78;
+.address {
+  display:flex;
+  flex:1;
+  min-width:0;
+  gap:8px;
 }
 
-.toolbar button:focus-visible,
-#tabs .tab:focus-visible {
-  outline: 2px solid #ffd477;
-  outline-offset: 3px;
+input {
+  min-width:0;
+  width:100%;
+  padding:14px 17px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  outline:none;
+  color:var(--text);
+  background:#0d0e12;
+  font-size:14px;
 }
 
-@media (max-width: 600px) {
-  .toolbar button {
-    min-height: 39px;
-    padding: 8px 11px;
-    border-radius: 11px;
-    font-size: 12px;
-  }
+input:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(231,184,79,.1);
+}
 
-  #tabs .tab {
-    padding: 8px 11px;
-  }
+.go {
+  padding:0 22px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(135deg,#ffe39b,#c58b2d);
+  color:#211704;
+  font-weight:900;
+  box-shadow:0 4px 16px rgba(231,184,79,.17);
+}
+
+.go:hover {
+  transform:translateY(-2px);
+  box-shadow:0 7px 22px rgba(231,184,79,.3);
+}
+
+.tabs {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  overflow-x:auto;
+  padding:16px 3%;
+}
+
+.tab-item {
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--panel);
+}
+
+.tab-item.active {
+  background:linear-gradient(135deg,#3b301c,#1c1b18);
+  border-color:var(--gold);
+  box-shadow:0 0 16px rgba(231,184,79,.1);
+}
+
+.tab-name,.tab-close {
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:10px 13px;
+}
+
+.tab-item.active .tab-name { color:var(--gold2); }
+
+.tab-close:hover { color:#ff7777; }
+
+.new-tab {
+  width:39px;
+  height:39px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  color:var(--gold);
+  background:var(--panel);
+  font-size:20px;
+}
+
+.bookmarks {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  padding:0 3% 15px;
+}
+
+.bookmarks button {
+  padding:9px 13px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--panel);
+  color:var(--gold2);
+  font-size:12px;
+}
+
+.bookmarks button:hover {
+  background:#302719;
+  border-color:var(--gold);
+}
+
+main {
+  width:min(1050px,92%);
+  margin:35px auto;
+}
+
+.home {
+  padding:65px 20px;
+  text-align:center;
+  border:1px solid var(--border);
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at top,rgba(231,184,79,.09),transparent 65%),
+    var(--panel);
+  box-shadow:var(--shadow);
+}
+
+.home h1 {
+  margin:0;
+  font-size:clamp(34px,7vw,55px);
+  letter-spacing:-2px;
+}
+
+.home h1 span { color:var(--gold); }
+
+.home p {
+  color:var(--muted);
+  margin:15px 0 30px;
+}
+
+.home-search {
+  display:flex;
+  gap:10px;
+  width:min(650px,100%);
+  margin:auto;
+}
+
+.home-search input {
+  padding:17px 20px;
+  border-radius:15px;
+}
+
+.home-search .go { padding:0 27px; }
+
+.shortcuts {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin-top:35px;
+}
+
+.shortcut {
+  min-width:115px;
+  padding:15px 20px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(145deg,#202127,#14151a);
+  color:var(--text);
+  font-weight:700;
+}
+
+.shortcut:hover {
+  transform:translateY(-4px);
+  border-color:var(--gold);
+  color:var(--gold2);
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+.current-page {
+  display:none;
+  padding:35px;
+  border:1px solid var(--border);
+  border-radius:22px;
+  background:var(--panel);
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+
+.current-page h2 { color:var(--gold2); }
+
+.current-page p {
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+
+.open-button {
+  margin-top:15px;
+  padding:14px 22px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(135deg,#ffe39b,#c58b2d);
+  color:#211704;
+  font-weight:900;
+}
+
+footer {
+  text-align:center;
+  padding:30px 15px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+body.light {
+  --bg:#f2eee5;
+  --panel:#fffdf8;
+  --panel2:#eee8dc;
+  --text:#29251d;
+  --muted:#756d60;
+  --border:rgba(140,100,30,.2);
+}
+
+body.light .toolbar,
+body.light .tab-item,
+body.light .shortcut,
+body.light .bookmarks button,
+body.light .new-tab {
+  background:var(--panel);
+}
+
+body.light input {
+  background:#f7f2e8;
+  color:#29251d;
+}
+
+@media(max-width:650px) {
+  header { padding:25px 10px 18px; }
+  .logo { font-size:23px; letter-spacing:3px; }
+  .toolbar { width:96%; gap:6px; padding:9px; }
+  .toolbar > button { min-width:35px; height:39px; padding:0 9px; }
+  .address { gap:5px; }
+  .address input { padding:11px 9px; font-size:12px; }
+  .go { padding:0 13px; }
+  .home { padding:45px 15px; }
+  .home-search { flex-direction:column; }
+  .home-search .go { min-height:45px; }
+  .shortcut { min-width:42%; }
+  main { margin:22px auto; }
 }
 </style>
 </head>
@@ -122,99 +349,53 @@
 </header>
 
 <div class="toolbar">
-
   <button onclick="goBack()" title="Back">←</button>
   <button onclick="goForward()" title="Forward">→</button>
   <button onclick="goHome()" title="Home">⌂</button>
 
   <form class="address" id="addressForm">
-    <input
-      id="addressInput"
-      placeholder="Search or enter a website..."
-      autocomplete="off"
-    >
+    <input id="addressInput" placeholder="Search or enter a website..." autocomplete="off">
     <button class="go" type="submit">Go</button>
   </form>
 
   <button onclick="addBookmark()" title="Bookmark">☆</button>
   <button onclick="openCurrent()" title="Open website">↗</button>
   <button onclick="toggleTheme()" title="Change theme">☼</button>
-
 </div>
 
 <div class="tabs" id="tabs"></div>
-
 <div class="bookmarks" id="bookmarks"></div>
 
 <main>
-
   <div class="home" id="home">
-
-    <h1>Welcome to Savnac</h1>
-
+    <h1>Welcome to <span>Savnac</span></h1>
     <p>Your web starts here.</p>
 
     <form class="home-search" id="homeForm">
-      <input
-        id="homeInput"
-        placeholder="What are you looking for?"
-      >
+      <input id="homeInput" placeholder="What are you looking for?">
       <button class="go" type="submit">Search</button>
     </form>
 
     <div class="shortcuts">
-
-      <button class="shortcut"
-        onclick="navigate('https://www.google.com')">
-        Google
-      </button>
-
-      <button class="shortcut"
-        onclick="navigate('https://www.youtube.com')">
-        YouTube
-      </button>
-
-      <button class="shortcut"
-        onclick="navigate('https://www.wikipedia.org')">
-        Wikipedia
-      </button>
-
-      <button class="shortcut"
-        onclick="navigate('https://www.duckduckgo.com')">
-        DuckDuckGo
-      </button>
-
+      <button class="shortcut" onclick="navigate('https://www.google.com')">Google</button>
+      <button class="shortcut" onclick="navigate('https://www.youtube.com')">YouTube</button>
+      <button class="shortcut" onclick="navigate('https://www.wikipedia.org')">Wikipedia</button>
+      <button class="shortcut" onclick="navigate('https://www.duckduckgo.com')">DuckDuckGo</button>
     </div>
-
   </div>
 
   <div class="current-page" id="currentPage">
-
     <h2>Website ready</h2>
-
     <p id="currentUrl"></p>
-
-    <p>
-      This website was opened in a separate browser tab.
-      Return to Savnac to continue using your tabs and bookmarks.
-    </p>
-
-    <button class="open-button" onclick="openCurrent()">
-      Open Website ↗
-    </button>
-
+    <p>This website was opened in a separate browser tab. Return to Savnac to continue using your tabs and bookmarks.</p>
+    <button class="open-button" onclick="openCurrent()">Open Website ↗</button>
   </div>
-
 </main>
 
-<footer>
-  Savnac Browser · External websites remain subject to network rules.
-</footer>
+<footer>Savnac Browser · External websites remain subject to network rules.</footer>
 
 <script>
-
 const tabs = [];
-
 let activeTab = 0;
 let bookmarks = [];
 
@@ -224,358 +405,211 @@ const currentPage = document.getElementById("currentPage");
 const currentUrl = document.getElementById("currentUrl");
 
 function makeTab() {
-
-  tabs.push({
-    title:"New Tab",
-    url:"",
-    history:[],
-    position:-1
-  });
-
+  tabs.push({title:"New Tab",url:"",history:[],position:-1});
   activeTab = tabs.length - 1;
-
   renderTabs();
   showTab();
 }
 
 function renderTabs() {
-
   const area = document.getElementById("tabs");
-
   area.innerHTML = "";
 
   tabs.forEach((tab,index) => {
-
     const wrapper = document.createElement("div");
-
-    wrapper.className =
-      "tab-item" + (index === activeTab ? " active" : "");
+    wrapper.className = "tab-item" + (index === activeTab ? " active" : "");
 
     const name = document.createElement("button");
-
     name.className = "tab-name";
     name.textContent = tab.title;
-
     name.onclick = () => {
-
       activeTab = index;
-
       renderTabs();
       showTab();
-
     };
 
     const close = document.createElement("button");
-
     close.className = "tab-close";
     close.textContent = "×";
-
     close.onclick = () => closeTab(index);
 
     wrapper.appendChild(name);
     wrapper.appendChild(close);
-
     area.appendChild(wrapper);
-
   });
 
   const add = document.createElement("button");
-
+  add.className = "new-tab";
   add.textContent = "+";
   add.onclick = makeTab;
-
   area.appendChild(add);
 }
 
 function closeTab(index) {
-
   if (tabs.length === 1) {
-
-    tabs[0] = {
-      title:"New Tab",
-      url:"",
-      history:[],
-      position:-1
-    };
-
+    tabs[0] = {title:"New Tab",url:"",history:[],position:-1};
     activeTab = 0;
-
   } else {
-
     tabs.splice(index,1);
-
-    if (activeTab >= tabs.length) {
-      activeTab = tabs.length - 1;
-    } else if (index < activeTab) {
-      activeTab--;
-    }
-
+    if (activeTab >= tabs.length) activeTab = tabs.length - 1;
+    else if (index < activeTab) activeTab--;
   }
-
   renderTabs();
   showTab();
 }
 
 function showTab() {
-
   const tab = tabs[activeTab];
 
   if (!tab || !tab.url) {
-
     home.style.display = "block";
     currentPage.style.display = "none";
-
     address.value = "";
-
     return;
   }
 
   home.style.display = "none";
   currentPage.style.display = "block";
-
   address.value = tab.url;
   currentUrl.textContent = tab.url;
-
 }
 
 function navigate(value) {
-
   const query = value.trim();
-
   if (!query) return;
 
   let url;
 
   if (/^https?:\/\//i.test(query)) {
-
     url = query;
-
   } else if (query.includes(".") && !query.includes(" ")) {
-
     url = "https://" + query;
-
   } else {
-
-    url = "https://duckduckgo.com/?q=" +
-      encodeURIComponent(query);
-
+    url = "https://duckduckgo.com/?q=" + encodeURIComponent(query);
   }
 
   try {
-
     const parsed = new URL(url);
-
-    if (!["http:","https:"].includes(parsed.protocol)) {
-      return;
-    }
-
+    if (!["http:","https:"].includes(parsed.protocol)) return;
     url = parsed.href;
-
   } catch {
-
     alert("Please enter a valid website or search.");
     return;
-
   }
 
   const tab = tabs[activeTab];
-
   tab.history = tab.history.slice(0,tab.position + 1);
-
   tab.history.push(url);
-
   tab.position++;
-
   tab.url = url;
-
-  tab.title = "Search";
+  tab.title = new URL(url).hostname.replace(/^www\./,"");
 
   renderTabs();
   showTab();
 
   const opened = window.open(url,"_blank");
-
-  if (opened) {
-    opened.opener = null;
-  } else {
-    alert("Your browser blocked the new tab. Allow pop-ups for Savnac.");
-  }
-
+  if (opened) opened.opener = null;
+  else alert("Your browser blocked the new tab. Allow pop-ups for Savnac.");
 }
 
 function goBack() {
-
   const tab = tabs[activeTab];
-
   if (tab.position > 0) {
-
     tab.position--;
-
     tab.url = tab.history[tab.position];
-
     tab.title = "Previous Page";
-
     renderTabs();
     showTab();
-
     openCurrent();
-
   }
-
 }
 
 function goForward() {
-
   const tab = tabs[activeTab];
-
   if (tab.position < tab.history.length - 1) {
-
     tab.position++;
-
     tab.url = tab.history[tab.position];
-
     tab.title = "Next Page";
-
     renderTabs();
     showTab();
-
     openCurrent();
-
   }
-
 }
 
 function goHome() {
-
   const tab = tabs[activeTab];
-
   tab.url = "";
   tab.title = "New Tab";
   tab.history = [];
   tab.position = -1;
-
   renderTabs();
   showTab();
-
 }
 
 function openCurrent() {
-
   const url = tabs[activeTab].url;
-
   if (!url) return;
-
   const opened = window.open(url,"_blank");
-
-  if (opened) {
-    opened.opener = null;
-  }
-
+  if (opened) opened.opener = null;
 }
 
 function addBookmark() {
-
   const tab = tabs[activeTab];
-
   if (!tab.url) {
-
     alert("Open a website first.");
     return;
-
   }
 
   if (!bookmarks.some(item => item.url === tab.url)) {
-
-    bookmarks.push({
-      title:tab.title,
-      url:tab.url
-    });
-
-    localStorage.setItem(
-      "savnacBookmarks",
-      JSON.stringify(bookmarks)
-    );
-
+    bookmarks.push({title:tab.title,url:tab.url});
+    localStorage.setItem("savnacBookmarks",JSON.stringify(bookmarks));
     renderBookmarks();
-
   }
-
 }
 
 function renderBookmarks() {
-
   const area = document.getElementById("bookmarks");
-
   area.innerHTML = "";
 
   bookmarks.forEach(item => {
-
     const button = document.createElement("button");
-
     button.textContent = "☆ " + item.title;
-
     button.onclick = () => navigate(item.url);
-
     area.appendChild(button);
-
   });
-
 }
 
 function toggleTheme() {
-
   document.body.classList.toggle("light");
-
   localStorage.setItem(
     "savnacTheme",
-    document.body.classList.contains("light")
-      ? "light"
-      : "dark"
+    document.body.classList.contains("light") ? "light" : "dark"
   );
-
 }
 
-document.getElementById("addressForm")
-.addEventListener("submit",event => {
-
+document.getElementById("addressForm").addEventListener("submit",event => {
   event.preventDefault();
-
   navigate(address.value);
-
 });
 
-document.getElementById("homeForm")
-.addEventListener("submit",event => {
-
+document.getElementById("homeForm").addEventListener("submit",event => {
   event.preventDefault();
-
   navigate(document.getElementById("homeInput").value);
-
 });
 
 try {
-
-  bookmarks = JSON.parse(
-    localStorage.getItem("savnacBookmarks") || "[]"
-  );
-
+  bookmarks = JSON.parse(localStorage.getItem("savnacBookmarks") || "[]");
+  if (!Array.isArray(bookmarks)) bookmarks = [];
 } catch {
-
   bookmarks = [];
-
 }
 
 if (localStorage.getItem("savnacTheme") === "light") {
-
   document.body.classList.add("light");
-
 }
 
 renderBookmarks();
-
 makeTab();
-
 </script>
-
 </body>
 </html>
