@@ -109,10 +109,7 @@ h1{
   color:#f8e5ae;
 }
 
-h2{
-  margin-top:0;
-  color:#f5d77a;
-}
+h2{margin-top:0;color:#f5d77a}
 
 .subtitle{
   text-align:center;
@@ -140,7 +137,7 @@ label{
   letter-spacing:.3px;
 }
 
-input,select,button{
+input,select,textarea,button{
   width:100%;
   padding:14px;
   margin:8px 0;
@@ -149,7 +146,7 @@ input,select,button{
   font-family:inherit;
 }
 
-input,select{
+input,select,textarea{
   background:#171207;
   color:#f8e5ae;
   border:1px solid rgba(212,175,55,.25);
@@ -157,17 +154,19 @@ input,select{
   transition:.2s;
 }
 
-input::placeholder{color:#9d8b5e}
+textarea{
+  resize:vertical;
+  min-height:85px;
+}
 
-input:focus,select:focus{
+input::placeholder,textarea::placeholder{color:#9d8b5e}
+
+input:focus,select:focus,textarea:focus{
   border-color:#e6bd4f;
   box-shadow:0 0 0 3px rgba(212,175,55,.12);
 }
 
-select option{
-  background:#171207;
-  color:#f8e5ae;
-}
+select option{background:#171207;color:#f8e5ae}
 
 button{
   border:1px solid #e6bd4f;
@@ -186,11 +185,7 @@ button:hover{
 }
 
 button:active{transform:scale(.98)}
-
-button:disabled{
-  opacity:.5;
-  cursor:wait;
-}
+button:disabled{opacity:.5;cursor:wait}
 
 .secondary{
   background:linear-gradient(135deg,#38290e,#211707);
@@ -215,7 +210,7 @@ button:disabled{
   padding:18px;
   border:1px solid rgba(212,175,55,.3);
   border-radius:12px;
-  background:rgba(8,6,3,.6);
+  background:linear-gradient(145deg,rgba(48,37,17,.94),rgba(19,15,8,.97));
 }
 
 #adminLoginBox h2{font-size:19px}
@@ -223,42 +218,56 @@ button:disabled{
 #adminPanel{
   display:none;
   margin-top:25px;
-  padding:20px;
-  border-radius:15px;
-  background:rgba(8,6,3,.6);
-  border:1px solid rgba(212,175,55,.25);
-  box-shadow:inset 0 1px rgba(255,225,150,.05);
+  padding:22px;
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(48,37,17,.94),rgba(19,15,8,.97));
+  border:1px solid rgba(212,175,55,.35);
+  box-shadow:
+    0 12px 35px #0007,
+    0 0 25px rgba(212,175,55,.06),
+    inset 0 1px rgba(255,225,150,.08);
+}
+
+#adminPanel h2{
+  color:#f5d77a;
+  font-size:21px;
+  text-shadow:0 0 12px rgba(212,175,55,.18);
 }
 
 .stats{
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:12px;
-  margin-bottom:20px;
+  margin:18px 0 24px;
 }
 
 .stat-card{
-  padding:15px;
-  background:rgba(212,175,55,.07);
-  border:1px solid rgba(212,175,55,.2);
-  border-radius:12px;
+  padding:17px;
+  background:linear-gradient(145deg,rgba(212,175,55,.12),rgba(212,175,55,.035));
+  border:1px solid rgba(212,175,55,.28);
+  border-radius:13px;
+  box-shadow:inset 0 1px rgba(255,225,150,.06);
 }
 
 .stat-card span{
   display:block;
-  color:#b49b60;
+  color:#c9b77e;
   font-size:12px;
+  font-weight:700;
   margin-bottom:8px;
+  letter-spacing:.5px;
 }
 
 .stat-card strong{
-  color:#f5d77a;
-  font-size:25px;
+  color:#ffe39a;
+  font-size:27px;
+  text-shadow:0 0 14px rgba(212,175,55,.25);
 }
 
 .controls{
   display:flex;
   gap:10px;
+  margin:12px 0;
 }
 
 .controls input{
@@ -266,31 +275,49 @@ button:disabled{
   min-width:0;
 }
 
-.controls button{width:110px}
+.controls button{
+  width:110px;
+  flex-shrink:0;
+}
 
 .feedback-item{
-  padding:15px;
+  padding:16px;
   margin:12px 0;
-  background:rgba(212,175,55,.06);
-  border:1px solid rgba(212,175,55,.2);
+  background:linear-gradient(135deg,rgba(212,175,55,.10),rgba(212,175,55,.035));
+  border:1px solid rgba(212,175,55,.25);
   border-radius:12px;
   overflow-wrap:anywhere;
+  box-shadow:inset 0 1px rgba(255,225,150,.05);
+  transition:.2s;
 }
 
-.feedback-item strong{color:#f5d77a}
-
-.feedback-item p{
-  white-space:pre-wrap;
-  line-height:1.5;
-  color:#f1e4c0;
+.feedback-item:hover{
+  border-color:rgba(230,189,79,.55);
+  background:rgba(212,175,55,.12);
+  transform:translateY(-2px);
 }
 
-.feedback-item small{color:#b49b60}
+.feedback-item strong{
+  display:block;
+  color:#ffe39a;
+  font-size:14px;
+  letter-spacing:.2px;
+}
+
+.feedback-item small{
+  display:block;
+  color:#b49b60;
+  margin-top:7px;
+  font-size:11px;
+}
 
 .empty{
   text-align:center;
   color:#b49b60;
   padding:25px;
+  background:rgba(212,175,55,.04);
+  border:1px dashed rgba(212,175,55,.2);
+  border-radius:12px;
 }
 
 #notification{
@@ -351,17 +378,17 @@ button:disabled{
 
 <form id="feedbackForm">
 
-<label>Sign in or if you don't have an account create one!</label>
+<label>Create an account or sign in</label>
 <select id="authMode">
   <option value="signup">Create Account</option>
   <option value="signin">Sign In</option>
 </select>
 
 <label>Email address</label>
-<input type="email" id="name" placeholder="Your email" required>
+<input type="email" id="name" placeholder="Your email" autocomplete="email" required>
 
 <label>Password</label>
-<input type="password" id="message" placeholder="Your password" minlength="6" required>
+<input type="password" id="message" placeholder="Your Password" minlength="6" autocomplete="current-password" required>
 
 <button type="submit" id="submitBtn">Create Account</button>
 <button type="button" class="secondary" onclick="location.href='index.html'">Home</button>
@@ -386,20 +413,20 @@ button:disabled{
       <strong id="totalAccounts">0</strong>
     </div>
     <div class="stat-card">
-      <span>Nice Messages</span>
-      <strong id="totalMessages">0</strong>
+      <span>Current Session</span>
+      <strong id="signedInCount">0</strong>
     </div>
   </div>
 
-  <h2>Nice Things People Said</h2>
+  <h2>Registered Accounts</h2>
 
   <div class="controls">
-    <input type="text" id="search" placeholder="Search messages...">
+    <input type="text" id="search" placeholder="Search accounts...">
     <button id="refreshBtn" type="button">Refresh</button>
   </div>
 
   <div id="feedbackList">
-    <div class="empty">No messages yet.</div>
+    <div class="empty">No accounts yet.</div>
   </div>
 </div>
 
@@ -414,7 +441,6 @@ const ADMIN_PASSWORD = "savnacsigma";
 const form = document.getElementById("feedbackForm");
 const nameInput = document.getElementById("name");
 const passwordInput = document.getElementById("message");
-const niceThingInput = document.getElementById("niceThing");
 const authMode = document.getElementById("authMode");
 const submitBtn = document.getElementById("submitBtn");
 
@@ -430,27 +456,7 @@ const refreshBtn = document.getElementById("refreshBtn");
 const notification = document.getElementById("notification");
 
 const totalAccounts = document.getElementById("totalAccounts");
-const totalMessages = document.getElementById("totalMessages");
-
-function getData(key, fallback = []) {
-  try {
-    const stored = localStorage.getItem(key);
-    return stored ? JSON.parse(stored) : fallback;
-  } catch(error) {
-    notify("Browser storage is unavailable. Check Savnac's iframe settings.", false);
-    return fallback;
-  }
-}
-
-function saveData(key, data) {
-  try {
-    localStorage.setItem(key, JSON.stringify(data));
-    return true;
-  } catch(error) {
-    notify("Could not save data. Browser storage may be blocked.", false);
-    return false;
-  }
-}
+const signedInCount = document.getElementById("signedInCount");
 
 function notify(message, success = true) {
   notification.textContent = message;
@@ -463,25 +469,52 @@ function notify(message, success = true) {
   }, 3000);
 }
 
-// ACCOUNT SYSTEM
-form.addEventListener("submit", function(e) {
-  e.preventDefault();
+function getUsers() {
+  try {
+    const stored = localStorage.getItem("canvas_users");
+    const users = stored ? JSON.parse(stored) : [];
+
+    if (!Array.isArray(users)) {
+      throw new Error("Invalid account data");
+    }
+
+    return users;
+  } catch(error) {
+    notify("Could not access account storage. Check iframe settings.", false);
+    return null;
+  }
+}
+
+function saveUsers(users) {
+  try {
+    localStorage.setItem("canvas_users", JSON.stringify(users));
+    return true;
+  } catch(error) {
+    notify("Could not save account. Browser storage is blocked.", false);
+    return false;
+  }
+}
+
+// ACCOUNT CREATION AND SIGN IN
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
 
   const email = nameInput.value.trim().toLowerCase();
   const password = passwordInput.value;
-  const niceThing = niceThingInput.value.trim();
 
   if (!email || !password) {
-    notify("Please fill in your email and password.", false);
+    notify("Please enter your email and password.", false);
     return;
   }
 
-  const users = getData("canvas_users");
-
-  if (!Array.isArray(users)) {
-    notify("Could not read saved accounts.", false);
+  if (password.length < 6) {
+    notify("Password must be at least 6 characters.", false);
     return;
   }
+
+  const users = getUsers();
+
+  if (users === null) return;
 
   if (authMode.value === "signup") {
     if (users.some(user => user.email === email)) {
@@ -489,15 +522,25 @@ form.addEventListener("submit", function(e) {
       return;
     }
 
-    users.push({email, password});
+    users.push({
+      email: email,
+      password: password
+    });
 
-    if (!saveData("canvas_users", users)) return;
+    if (!saveUsers(users)) return;
+
+    try {
+      sessionStorage.setItem("canvas_logged_in", email);
+    } catch(error) {
+      notify("Account created, but session storage is blocked.", false);
+      return;
+    }
 
     notify("Account created successfully!");
 
   } else {
-    const user = users.find(
-      user => user.email === email && user.password === password
+    const user = users.find(user =>
+      user.email === email && user.password === password
     );
 
     if (!user) {
@@ -508,54 +551,35 @@ form.addEventListener("submit", function(e) {
     try {
       sessionStorage.setItem("canvas_logged_in", email);
     } catch(error) {
-      notify("Could not save your sign-in session.", false);
+      notify("Could not save your login session.", false);
       return;
     }
 
     notify("Successfully signed in!");
   }
 
-  // SAVE THE NICE MESSAGE, NEVER THE PASSWORD
-  if (niceThing) {
-    const feedback = getData("canvas_feedback");
-
-    if (!Array.isArray(feedback)) {
-      notify("Could not read saved messages.", false);
-      return;
-    }
-
-    feedback.push({
-      name: email,
-      message: niceThing,
-      created_at: new Date().toISOString()
-    });
-
-    if (!saveData("canvas_feedback", feedback)) return;
-  }
-
   passwordInput.value = "";
-  niceThingInput.value = "";
 
   if (adminPanel.style.display === "block") {
-    loadFeedback();
+    loadAccounts();
   }
 });
 
-// UPDATE BUTTON TEXT
-authMode.addEventListener("change", () => {
-  submitBtn.textContent =
-    authMode.value === "signup" ? "Create Account" : "Sign In";
+// CHANGE BUTTON TEXT
+authMode.addEventListener("change", function() {
+  const signingUp = authMode.value === "signup";
+
+  submitBtn.textContent = signingUp ? "Create Account" : "Sign In";
+  passwordInput.autocomplete = signingUp ? "new-password" : "current-password";
 });
 
 // ADMIN LOGIN
-adminBtn.addEventListener("click", () => {
-  const isVisible = adminLoginBox.style.display === "block";
+adminBtn.addEventListener("click", function() {
+  const visible = adminLoginBox.style.display === "block";
 
-  adminLoginBox.style.display = isVisible ? "none" : "block";
+  adminLoginBox.style.display = visible ? "none" : "block";
 
-  if (!isVisible) {
-    adminPassword.focus();
-  }
+  if (!visible) adminPassword.focus();
 });
 
 function checkAdminPassword() {
@@ -565,7 +589,7 @@ function checkAdminPassword() {
     adminPassword.value = "";
 
     notify("Admin access granted!");
-    loadFeedback();
+    loadAccounts();
   } else {
     notify("Wrong admin password!", false);
     adminPassword.value = "";
@@ -575,29 +599,36 @@ function checkAdminPassword() {
 
 adminSubmit.addEventListener("click", checkAdminPassword);
 
-adminPassword.addEventListener("keydown", event => {
+adminPassword.addEventListener("keydown", function(event) {
   if (event.key === "Enter") {
     event.preventDefault();
     checkAdminPassword();
   }
 });
 
-// ADMIN MESSAGE DISPLAY
-function loadFeedback() {
+// ADMIN ACCOUNT DISPLAY
+function loadAccounts() {
   refreshBtn.disabled = true;
   refreshBtn.textContent = "Loading...";
 
   try {
-    const feedback = getData("canvas_feedback");
-    const users = getData("canvas_users");
+    const users = getUsers();
+
+    if (users === null) return;
+
     const query = searchInput.value.trim().toLowerCase();
 
-    totalAccounts.textContent = Array.isArray(users) ? users.length : 0;
-    totalMessages.textContent = Array.isArray(feedback) ? feedback.length : 0;
+    totalAccounts.textContent = users.length;
 
-    const filtered = feedback.filter(item =>
-      String(item.name || "").toLowerCase().includes(query) ||
-      String(item.message || "").toLowerCase().includes(query)
+    let loggedInEmail = "";
+    try {
+      loggedInEmail = sessionStorage.getItem("canvas_logged_in") || "";
+    } catch(error) {}
+
+    signedInCount.textContent = loggedInEmail ? "1" : "0";
+
+    const filtered = users.filter(user =>
+      String(user.email || "").toLowerCase().includes(query)
     );
 
     feedbackList.replaceChildren();
@@ -605,32 +636,27 @@ function loadFeedback() {
     if (filtered.length === 0) {
       const empty = document.createElement("div");
       empty.className = "empty";
-      empty.textContent = "No nice messages found yet.";
+      empty.textContent = "No accounts found.";
       feedbackList.appendChild(empty);
       return;
     }
 
-    filtered.slice().reverse().forEach(item => {
+    filtered.slice().reverse().forEach(user => {
       const div = document.createElement("div");
       div.className = "feedback-item";
 
       const email = document.createElement("strong");
-      email.textContent = "From: " + (item.name || "Anonymous");
+      email.textContent = "Email: " + (user.email || "");
 
-      const message = document.createElement("p");
-      message.textContent = item.message || "";
+      const password = document.createElement("small");
+      password.textContent = "Password: " + (user.password || "");
 
-      const date = document.createElement("small");
-      date.textContent = item.created_at
-        ? new Date(item.created_at).toLocaleString()
-        : "";
-
-      div.append(email, message, date);
+      div.append(email, password);
       feedbackList.appendChild(div);
     });
 
   } catch(error) {
-    feedbackList.textContent = "Could not load messages.";
+    feedbackList.textContent = "Could not load accounts.";
     console.error(error);
   } finally {
     refreshBtn.disabled = false;
@@ -638,12 +664,13 @@ function loadFeedback() {
   }
 }
 
-searchInput.addEventListener("input", loadFeedback);
-refreshBtn.addEventListener("click", loadFeedback);
+searchInput.addEventListener("input", loadAccounts);
 
-window.addEventListener("storage", event => {
-  if (event.key === "canvas_feedback" || event.key === "canvas_users") {
-    loadFeedback();
+refreshBtn.addEventListener("click", loadAccounts);
+
+window.addEventListener("storage", function(event) {
+  if (event.key === "canvas_users") {
+    loadAccounts();
   }
 });
 </script>
