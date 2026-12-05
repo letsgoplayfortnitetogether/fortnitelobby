@@ -7,7 +7,7 @@ import * as cheerio from "cheerio";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(helmet());
+app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.static("public"));
 
 app.get("/api/health", (req, res) => {
