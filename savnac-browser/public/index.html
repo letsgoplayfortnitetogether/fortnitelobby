@@ -469,6 +469,16 @@ function showAccount(){
   loadInternalPage("sign-in.html","Account");
 }
 
+/* RECEIVE HOME REQUEST FROM INTERNAL PAGES */
+window.addEventListener("message",function(event){
+  if(event.origin!==window.location.origin)return;
+  if(event.source!==$("pageFrame").contentWindow)return;
+
+  if(event.data&&event.data.type==="SAVNAC_GO_HOME"){
+    goHome();
+  }
+});
+
 function loadInternalPage(path,title){
   const tab=currentTab();
   if(!tab)return;
