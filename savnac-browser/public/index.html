@@ -83,6 +83,27 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .small-button:hover{border-color:var(--purple);background:var(--panel2)}
 .viewer-notice{padding:11px;margin-bottom:10px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--muted);font-size:11px}
 .viewer-frame{display:none;width:100%;height:calc(100% - 90px);min-height:250px;border:1px solid var(--border);border-radius:10px;background:white}
+
+/* FULL-SIZE AI VIEW */
+#viewer.ai-view{
+  height:100%;
+  min-height:100%;
+  padding:0;
+  overflow:hidden;
+}
+#viewer.ai-view .page-heading,
+#viewer.ai-view .viewer-notice{
+  display:none;
+}
+#viewer.ai-view .viewer-frame{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:100%;
+  border:0;
+  border-radius:0;
+}
+
 .results-list{display:grid;gap:10px}
 .result-card{padding:16px;border:1px solid var(--border);border-radius:12px;background:#121218}
 .result-card h3{margin:0 0 7px;color:white;font-size:14px}
@@ -210,7 +231,7 @@ body.light .side-address input{color:#222}
     <button class="side-link" onclick="navigate('https://www.roblox.com')">
       <span class="side-icon">◆</span> Roblox
     </button>
-    <button class="side-link" id="accountNav" onclick="showAccount()">
+    <button class="side-link" id="accountNav" onclick="openSignIn()">
       <span class="side-icon">♙</span> Account
     </button>
     <button class="side-link" id="settingsNav" onclick="showSettings()">
@@ -320,8 +341,7 @@ const $=id=>document.getElementById(id);
 let tabs=[],activeTab=0,bookmarks=[],browsingHistory=[],accountMode="signin";
 function currentTab(){return tabs[activeTab]}
 
-/* Opens ai.html inside Savnac's existing viewer */
-
+/* Open AI inside the right side of Savnac */
 function openAI(){
   const tab=currentTab();
   if(!tab)return;
@@ -332,22 +352,21 @@ function openAI(){
 
   pushHistory(tab);
   renderTabs();
+  showTab();
+}
 
-  hidePages();
+/* Open sign-in.html inside the right side of Savnac */
+function openSignIn(){
+  const tab=currentTab();
+  if(!tab)return;
 
-  $("viewer").style.display="block";
-  $("viewer").style.height="100%";
-  $("viewer").style.padding="0";
-  $("pageTitle").parentElement.style.display="none";
-  $("viewerNotice").style.display="none";
+  tab.url=new URL("sign-in.html",window.location.href).href;
+  tab.title="Savnac Account";
+  tab.mode="page";
 
-  $("pageFrame").style.display="block";
-  $("pageFrame").style.width="100%";
-  $("pageFrame").style.height="100%";
-  $("pageFrame").style.minHeight="100%";
-  $("pageFrame").style.border="0";
-  $("pageFrame").style.borderRadius="0";
-  $("pageFrame").src=tab.url;
+  pushHistory(tab);
+  renderTabs();
+  showTab();
 }
 
 function saveData(){
@@ -383,6 +402,7 @@ function closeTab(index){
 }
 function hidePages(){
   ["home","viewer","results","historyPage","settingsPage","accountPage"].forEach(id=>$(id).style.display="none");
+  $("viewer").classList.remove("ai-view");
   document.querySelectorAll(".side-link").forEach(el=>el.classList.remove("selected"));
 }
 function showTab(){
@@ -391,9 +411,13 @@ function showTab(){
   if(tab.mode==="home"){
     $("home").style.display="flex";$("pageFrame").src="about:blank";
   }else if(tab.mode==="page"){
-    $("viewer").style.display="block";$("pageTitle").textContent=tab.title;
+    $("viewer").style.display="block";
+    const isAI=tab.url===new URL("ai.html",window.location.href).href;
+    $("viewer").classList.toggle("ai-view",isAI);
+    $("pageTitle").textContent=tab.title;
     $("pageAddress").textContent=tab.url;
-    $("viewerNotice").style.display="block";$("pageFrame").style.display="block";
+    $("viewerNotice").style.display=isAI?"none":"block";
+    $("pageFrame").style.display="block";
     $("pageFrame").src=tab.url;
   }else if(tab.mode==="results"){
     $("results").style.display="block";$("resultsHeading").textContent="Results for: "+tab.query;
