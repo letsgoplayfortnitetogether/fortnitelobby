@@ -343,7 +343,8 @@ body.light .side-address input{color:#222}
   <div class="side-bottom">
     <div class="side-label">Savnac</div>
 
-    <button class="side-link" onclick="openAI()">
+    <!-- AI BUTTON: OPENS ai.html -->
+    <button class="side-link" onclick="window.location.href='ai.html'">
       <span class="side-icon">✣</span> AI
     </button>
 
@@ -356,9 +357,12 @@ body.light .side-address input{color:#222}
     <button class="side-link" onclick="navigate('https://www.roblox.com')">
       <span class="side-icon">◆</span> Roblox
     </button>
-    <button class="side-link" id="accountNav" onclick="showAccount()">
+
+    <!-- ACCOUNT BUTTON: OPENS sign-in.html -->
+    <button class="side-link" id="accountNav" onclick="window.location.href='sign-in.html'">
       <span class="side-icon">♙</span> Account
     </button>
+
     <button class="side-link" id="settingsNav" onclick="showSettings()">
       <span class="side-icon">⚙</span> Settings
     </button>
@@ -519,28 +523,12 @@ function hidePages(){
   document.querySelectorAll(".side-link").forEach(el=>el.classList.remove("selected"));
 }
 
-/* Open the built-in AI page in the full right-side area */
 function openAI(){
-  const tab=currentTab();
-  if(!tab)return;
-  tab.url="savnac://ai";
-  tab.title="Savnac AI";
-  tab.mode="ai";
-  pushHistory(tab);
-  renderTabs();
-  showTab();
+  window.location.href="ai.html";
 }
 
-/* Open the built-in account page in the full right-side area */
 function showAccount(){
-  const tab=currentTab();
-  if(!tab)return;
-  tab.url="savnac://account";
-  tab.title="Savnac Account";
-  tab.mode="account";
-  pushHistory(tab);
-  renderTabs();
-  showTab();
+  window.location.href="sign-in.html";
 }
 
 function showTab(){
@@ -562,36 +550,10 @@ function showTab(){
     $("pageFrame").src=tab.url;
   }
   else if(tab.mode==="ai"){
-    $("viewer").style.display="flex";
-    $("viewer").classList.add("full-page");
-    $("pageFrame").style.display="none";
-    $("viewer").innerHTML=`
-      <div class="ai-screen">
-        <div class="ai-top">
-          <div class="ai-brand"><span>✣</span> Savnac AI</div>
-          <div class="ai-status">Your assistant</div>
-        </div>
-        <div class="ai-content">
-          <div class="ai-welcome">
-            <div class="ai-symbol">✣</div>
-            <h1>What can I help with?</h1>
-            <p>Ask a question and start exploring.</p>
-          </div>
-          <div class="ai-chat" id="aiChat"></div>
-          <form class="ai-form" id="aiForm">
-            <input id="aiInput" placeholder="Message Savnac AI..." autocomplete="off" required>
-            <button type="submit">↑</button>
-          </form>
-          <div class="ai-disclaimer">Savnac AI demo interface. Connect an AI service to generate real answers.</div>
-        </div>
-      </div>`;
-    document.getElementById("aiForm").addEventListener("submit",sendAIMessage);
+    window.location.href="ai.html";
   }
   else if(tab.mode==="account"){
-    $("accountPage").style.display="flex";
-    $("accountPage").classList.add("full-page");
-    $("accountNav").classList.add("selected");
-    $("accountMessage").textContent="";
+    window.location.href="sign-in.html";
   }
   else if(tab.mode==="results"){
     $("results").style.display="block";
