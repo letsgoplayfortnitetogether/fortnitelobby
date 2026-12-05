@@ -21,127 +21,251 @@ button{cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
 
 /* SIDEBAR */
-.sidebar{width:255px;min-width:255px;height:100dvh;display:flex;flex-direction:column;padding:12px 10px;background:var(--sidebar);border-right:1px solid var(--border);z-index:5}
+.sidebar{
+  width:255px;min-width:255px;height:100dvh;
+  display:flex;flex-direction:column;padding:12px 10px;
+  background:var(--sidebar);border-right:1px solid var(--border);
+  z-index:5;flex-shrink:0
+}
 .brand{display:flex;align-items:center;gap:10px;padding:9px 10px 17px}
-.brand-logo{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;color:white;font-size:19px;font-weight:900;background:linear-gradient(135deg,#a875ff,#6022cf);box-shadow:0 4px 18px #6e2ad344}
+.brand-logo{
+  display:grid;place-items:center;width:34px;height:34px;
+  border-radius:11px;color:white;font-size:19px;font-weight:900;
+  background:linear-gradient(135deg,#a875ff,#6022cf);
+  box-shadow:0 4px 18px #6e2ad344
+}
 .brand-name{font-size:17px;font-weight:850;letter-spacing:1px}
 .side-controls{display:flex;align-items:center;gap:5px;margin-bottom:10px}
-.side-controls button{width:32px;height:31px;border:0;border-radius:8px;background:transparent;color:#aaa9b5;font-size:17px}
+.side-controls button{
+  width:32px;height:31px;border:0;border-radius:8px;
+  background:transparent;color:#aaa9b5;font-size:17px
+}
 .side-controls button:hover{background:var(--panel2);color:white}
 .side-spacer{flex:1}
-.side-address{display:flex;align-items:center;gap:9px;height:39px;padding:0 11px;border-radius:11px;background:var(--panel);border:1px solid var(--border)}
+.side-address{
+  display:flex;align-items:center;gap:9px;height:39px;padding:0 11px;
+  border-radius:11px;background:var(--panel);border:1px solid var(--border)
+}
 .side-address span{color:var(--muted)}
-.side-address input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:11px}
+.side-address input{
+  width:100%;min-width:0;border:0;outline:0;background:transparent;
+  color:var(--text);font-size:11px
+}
 .side-address input::placeholder{color:var(--muted)}
 .side-address button{display:none}
 .side-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-.side-quick button{height:65px;border:1px solid var(--border);border-radius:13px;background:var(--panel);color:white;font-size:21px;transition:.2s}
+.side-quick button{
+  height:65px;border:1px solid var(--border);border-radius:13px;
+  background:var(--panel);color:white;font-size:21px;transition:.2s
+}
 .side-quick button:hover{background:var(--panel2);border-color:#8050ca;transform:translateY(-2px)}
 .side-divider{height:1px;background:var(--border);margin:2px 0 9px}
-.side-label{padding:10px 10px 5px;color:#6f6e7b;font-size:9px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
-.side-action,.side-link{display:flex;align-items:center;gap:11px;width:100%;height:35px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#aaa9b5;text-align:left;font-size:11px}
+.side-label{
+  padding:10px 10px 5px;color:#6f6e7b;font-size:9px;
+  font-weight:800;letter-spacing:1.4px;text-transform:uppercase
+}
+.side-action,.side-link{
+  display:flex;align-items:center;gap:11px;width:100%;height:35px;
+  padding:0 10px;border:0;border-radius:8px;background:transparent;
+  color:#aaa9b5;text-align:left;font-size:11px
+}
 .side-action:hover,.side-link:hover{background:var(--panel2);color:white}
 .side-action .side-icon,.side-link .side-icon{width:17px;text-align:center;font-size:15px}
 #tabs{display:flex;flex-direction:column;gap:4px;margin-top:5px;overflow:auto;max-height:150px}
-.tab{display:flex;align-items:center;gap:8px;width:100%;height:33px;padding:0 9px;border:1px solid transparent;border-radius:8px;background:transparent;color:#aaa9b5;font-size:11px}
+.tab{
+  display:flex;align-items:center;gap:8px;width:100%;height:33px;
+  padding:0 9px;border:1px solid transparent;border-radius:8px;
+  background:transparent;color:#aaa9b5;font-size:11px
+}
 .tab.active{background:#1a1821;color:white;border-color:#292331}
 .tab-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 .tab-close{border:0;background:transparent;color:#85838e}
-.add-tab{display:none}
 #bookmarks{display:flex;flex-direction:column;gap:3px;margin-top:5px;overflow:auto;max-height:130px}
-#bookmarks button{width:100%;padding:7px 10px;text-align:left;border:0;border-radius:7px;background:transparent;color:#aaa9b5;font-size:10px}
+#bookmarks button{
+  width:100%;padding:7px 10px;text-align:left;border:0;border-radius:7px;
+  background:transparent;color:#aaa9b5;font-size:10px
+}
 #bookmarks button:hover{background:var(--panel2);color:white}
 #bookmarks span{font-size:10px!important}
-.side-bottom{display:flex;flex-direction:column;gap:3px;margin-top:auto;padding-top:10px;border-top:1px solid var(--border)}
+.side-bottom{
+  display:flex;flex-direction:column;gap:3px;margin-top:auto;
+  padding-top:10px;border-top:1px solid var(--border)
+}
 .side-link.selected{background:#211a30;color:#c9aaff}
 
 /* MAIN AREA */
-.browser-shell{flex:1;min-width:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+.browser-shell{
+  flex:1;min-width:0;height:100dvh;display:flex;
+  flex-direction:column;background:var(--bg);overflow:hidden
+}
 .top-header,.navigation,.bookmark-bar,.status-bar,footer{display:none!important}
-.workspace{flex:1;min-height:0;overflow:auto;background:radial-gradient(ellipse 60% 43% at 32% 0%,#46128d66,transparent 75%),radial-gradient(ellipse 40% 30% at 75% 0%,#26064b44,transparent 80%),var(--bg)}
+.workspace{
+  flex:1;min-height:0;min-width:0;overflow:auto;
+  background:
+    radial-gradient(ellipse 60% 43% at 32% 0%,#46128d66,transparent 75%),
+    radial-gradient(ellipse 40% 30% at 75% 0%,#26064b44,transparent 80%),
+    var(--bg)
+}
 
 /* HOME */
-.home-page{min-height:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;text-align:center}
-.home-label{display:none}
-.home-page h1{margin:0 0 37px;font-size:clamp(48px,6vw,75px);line-height:1;letter-spacing:-4px;font-weight:550}
-.home-page h1 span{display:block;width:max-content;margin:9px auto 0;padding-bottom:13px;border-bottom:3px solid white}
-.home-description{display:none}
-.search-box{display:flex;align-items:center;width:min(760px,90%);height:59px;padding:0 17px;border:1px solid #777580;border-radius:16px;background:#15151b;box-shadow:0 0 0 2px #ffffff09,0 12px 40px #0004;transition:.2s}
+.home-page{
+  min-height:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:25px;text-align:center
+}
+.home-label,.home-description,.section-heading,.shortcuts{display:none}
+.home-page h1{
+  margin:0 0 37px;font-size:clamp(48px,6vw,75px);
+  line-height:1;letter-spacing:-4px;font-weight:550
+}
+.home-page h1 span{
+  display:block;width:max-content;margin:9px auto 0;
+  padding-bottom:13px;border-bottom:3px solid white
+}
+.search-box{
+  display:flex;align-items:center;width:min(760px,90%);height:59px;
+  padding:0 17px;border:1px solid #777580;border-radius:16px;
+  background:#15151b;box-shadow:0 0 0 2px #ffffff09,0 12px 40px #0004;
+  transition:.2s
+}
 .search-box:focus-within{border-color:#a77aff;box-shadow:0 0 0 3px #8b4dff25}
 .search-box:before{content:"⌕";font-size:23px;color:#aaa;margin-right:12px}
-.search-box input{flex:1;min-width:0;padding:10px 0;border:0;outline:0;background:transparent;color:white;font-size:14px}
+.search-box input{
+  flex:1;min-width:0;padding:10px 0;border:0;outline:0;
+  background:transparent;color:white;font-size:14px
+}
 .search-box input::placeholder{color:#888792}
 .search-box button{display:none}
-.section-heading,.shortcuts{display:none}
 
 /* GENERAL PAGES */
 .content-page{display:none;min-height:100%;padding:27px}
-.page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.page-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin-bottom:20px
+}
 .page-heading h2{margin:0;font-size:22px;font-weight:750}
 .page-heading p{margin:6px 0 0;color:var(--muted);font-size:12px}
-.small-button{padding:9px 13px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--text);font-size:11px}
+.small-button{
+  padding:9px 13px;border:1px solid var(--border);
+  border-radius:9px;background:var(--panel);color:var(--text);font-size:11px
+}
 .small-button:hover{border-color:var(--purple);background:var(--panel2)}
-.viewer-notice{padding:11px;margin-bottom:10px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--muted);font-size:11px}
-.viewer-frame{display:none;width:100%;height:calc(100% - 90px);min-height:250px;border:1px solid var(--border);border-radius:10px;background:white}
+.viewer-notice{
+  padding:11px;margin-bottom:10px;border:1px solid var(--border);
+  border-radius:9px;background:var(--panel);color:var(--muted);font-size:11px
+}
+.viewer-frame{
+  display:none;width:100%;height:calc(100% - 90px);
+  min-height:250px;border:1px solid var(--border);
+  border-radius:10px;background:white
+}
 
-/* FULL-SIZE AI VIEW */
-#viewer.ai-view{
+/* FULL RIGHT-SIDE PAGES */
+#viewer.full-page,
+#accountPage.full-page{
+  display:flex;
+  flex-direction:column;
+  width:100%;
   height:100%;
   min-height:100%;
   padding:0;
   overflow:hidden;
 }
-#viewer.ai-view .page-heading,
-#viewer.ai-view .viewer-notice{
-  display:none;
-}
-#viewer.ai-view .viewer-frame{
+#viewer.full-page .page-heading,
+#viewer.full-page .viewer-notice{display:none}
+#viewer.full-page .viewer-frame{
   display:block;
+  flex:1;
   width:100%;
   height:100%;
-  min-height:100%;
+  min-height:0;
   border:0;
   border-radius:0;
 }
-
+#accountPage.full-page{
+  align-items:center;
+  justify-content:center;
+  overflow:auto;
+  padding:25px;
+}
 .results-list{display:grid;gap:10px}
 .result-card{padding:16px;border:1px solid var(--border);border-radius:12px;background:#121218}
 .result-card h3{margin:0 0 7px;color:white;font-size:14px}
 .result-card p{color:#aaa;font-size:12px;line-height:1.5}
 .result-card a{color:#b995ff;font-size:11px;overflow-wrap:anywhere}
-.empty-state{padding:30px;color:var(--muted);text-align:center;border:1px dashed #383542;border-radius:12px}
+.empty-state{
+  padding:30px;color:var(--muted);text-align:center;
+  border:1px dashed #383542;border-radius:12px
+}
 
 /* SETTINGS */
-.settings-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:900px}
+.settings-layout{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;max-width:900px
+}
 .settings-card{padding:18px;border:1px solid var(--border);border-radius:13px;background:#121218}
 .settings-card h3{margin:0 0 7px;font-size:14px}
 .settings-card p{margin:0 0 15px;color:var(--muted);font-size:11px;line-height:1.5}
-.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--border);font-size:12px}
-.setting-row select{max-width:130px;padding:7px;border:1px solid var(--border);border-radius:8px;background:var(--panel2);color:white;font-size:11px}
+.setting-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:11px 0;border-top:1px solid var(--border);font-size:12px
+}
+.setting-row select{
+  max-width:130px;padding:7px;border:1px solid var(--border);
+  border-radius:8px;background:var(--panel2);color:white;font-size:11px
+}
 .toggle{width:40px;height:23px;border:0;border-radius:20px;background:#444;position:relative}
-.toggle:after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:white;transition:.2s}
+.toggle:after{
+  content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;
+  border-radius:50%;background:white;transition:.2s
+}
 .toggle.on{background:var(--purple)}
 .toggle.on:after{left:20px}
-.danger-button{padding:9px 12px;border:1px solid #8e424b;border-radius:8px;background:#3a171d;color:#ffb8c0;font-size:11px}
 
 /* ACCOUNT */
-.account-wrap{width:min(430px,100%);margin:30px auto}
-.account-card{padding:27px;border:1px solid var(--border);border-radius:17px;background:#121218;box-shadow:0 15px 45px #0005}
-.account-logo{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 15px;border-radius:14px;background:linear-gradient(135deg,#a875ff,#6022cf);font-size:22px;font-weight:900}
+.account-wrap{width:min(430px,100%);margin:0 auto}
+.account-card{
+  padding:27px;border:1px solid var(--border);border-radius:17px;
+  background:#121218;box-shadow:0 15px 45px #0005
+}
+.account-logo{
+  display:grid;place-items:center;width:46px;height:46px;margin:0 auto 15px;
+  border-radius:14px;background:linear-gradient(135deg,#a875ff,#6022cf);
+  font-size:22px;font-weight:900
+}
 .account-card h2{text-align:center;margin:0 0 7px;font-size:22px}
 .account-subtitle{text-align:center;color:var(--muted);font-size:11px;margin:0 0 23px}
 .account-card label{display:block;margin:13px 0 6px;color:#c5c2cf;font-size:11px;font-weight:650}
-.account-card input{width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:9px;background:#1a1a22;color:white;font-size:12px}
+.account-card input{
+  width:100%;height:42px;padding:0 12px;border:1px solid var(--border);
+  border-radius:9px;background:#1a1a22;color:white;font-size:12px
+}
 .account-card input::placeholder{color:#777580}
-.primary-button{width:100%;height:42px;margin-top:18px;border:0;border-radius:9px;background:linear-gradient(135deg,#a875ff,#6829d8);color:white;font-size:12px;font-weight:800}
+.primary-button{
+  width:100%;height:42px;margin-top:18px;border:0;border-radius:9px;
+  background:linear-gradient(135deg,#a875ff,#6829d8);
+  color:white;font-size:12px;font-weight:800
+}
 .primary-button:hover{filter:brightness(1.12)}
-.account-switch{display:block;margin:15px auto 0;border:0;background:transparent;color:#bd9aff;font-size:11px}
-.account-note{margin-top:16px;padding:11px;border:1px solid #624b89;border-radius:9px;background:#261b37;color:#c9b4eb;font-size:10px;line-height:1.5}
+.account-switch{
+  display:block;margin:15px auto 0;border:0;
+  background:transparent;color:#bd9aff;font-size:11px
+}
+.account-note{
+  margin-top:16px;padding:11px;border:1px solid #624b89;
+  border-radius:9px;background:#261b37;color:#c9b4eb;
+  font-size:10px;line-height:1.5
+}
 #accountMessage{margin-top:12px;color:#e5b9ff;font-size:11px;line-height:1.5}
 
 /* LIGHT THEME */
-body.light{--bg:#eeeaf5;--sidebar:#f7f5fa;--panel:#ffffff;--panel2:#e9e4f0;--text:#24202c;--muted:#777181;--border:rgba(50,35,75,.16)}
-body.light .workspace{background:radial-gradient(ellipse at 35% 0%,#d9c5ff,transparent 65%),var(--bg)}
+body.light{
+  --bg:#eeeaf5;--sidebar:#f7f5fa;--panel:#ffffff;
+  --panel2:#e9e4f0;--text:#24202c;--muted:#777181;
+  --border:rgba(50,35,75,.16)
+}
+body.light .workspace{
+  background:radial-gradient(ellipse at 35% 0%,#d9c5ff,transparent 65%),var(--bg)
+}
 body.light .home-page h1{color:#292033}
 body.light .home-page h1 span{border-color:#292033}
 body.light .search-box{background:white;border-color:#c9c1d4}
@@ -154,33 +278,34 @@ body.light .side-address input{color:#222}
 
 /* MOBILE */
 @media(max-width:700px){
-.sidebar{width:195px;min-width:195px;padding:8px 7px}
-.brand{padding:7px 6px 12px}
-.brand-name{font-size:15px}
-.side-quick button{height:54px}
-.home-page h1{font-size:48px;letter-spacing:-3px;margin-bottom:30px}
-.search-box{width:100%;height:52px}
-.search-box input{font-size:12px}
-.content-page{padding:15px}
-.settings-layout{grid-template-columns:1fr}
-.account-wrap{margin:10px auto}
+  .sidebar{width:195px;min-width:195px;padding:8px 7px}
+  .brand{padding:7px 6px 12px}
+  .brand-name{font-size:15px}
+  .side-quick button{height:54px}
+  .home-page h1{font-size:48px;letter-spacing:-3px;margin-bottom:30px}
+  .search-box{width:100%;height:52px}
+  .search-box input{font-size:12px}
+  .content-page{padding:15px}
+  .settings-layout{grid-template-columns:1fr}
+  #accountPage.full-page{padding:15px}
 }
 @media(max-width:430px){
-.sidebar{width:150px;min-width:150px;padding:6px 5px}
-.brand-logo{width:29px;height:29px}
-.brand-name{font-size:13px}
-.side-address{padding:0 6px}
-.side-address input{font-size:9px}
-.side-quick{gap:4px}
-.side-quick button{height:43px}
-.side-link,.side-action{font-size:10px;padding:0 6px;gap:7px}
-.home-page h1{font-size:38px}
-.account-card{padding:18px}
+  .sidebar{width:150px;min-width:150px;padding:6px 5px}
+  .brand-logo{width:29px;height:29px}
+  .brand-name{font-size:13px}
+  .side-address{padding:0 6px}
+  .side-address input{font-size:9px}
+  .side-quick{gap:4px}
+  .side-quick button{height:43px}
+  .side-link,.side-action{font-size:10px;padding:0 6px;gap:7px}
+  .home-page h1{font-size:38px}
+  .account-card{padding:18px}
 }
 </style>
 </head>
 
 <body>
+
 <aside class="sidebar">
   <div class="brand">
     <div class="brand-logo">S</div>
@@ -231,7 +356,7 @@ body.light .side-address input{color:#222}
     <button class="side-link" onclick="navigate('https://www.roblox.com')">
       <span class="side-icon">◆</span> Roblox
     </button>
-    <button class="side-link" id="accountNav" onclick="openSignIn()">
+    <button class="side-link" id="accountNav" onclick="showAccount()">
       <span class="side-icon">♙</span> Account
     </button>
     <button class="side-link" id="settingsNav" onclick="showSettings()">
@@ -258,7 +383,7 @@ body.light .side-address input{color:#222}
     <div><h2 id="pageTitle">Website</h2><p id="pageAddress"></p></div>
   </div>
   <div class="viewer-notice" id="viewerNotice">
-    Some websites do not allow embedding. If a page does not load, try opening it separately.
+    Some websites do not allow embedding. If a page does not load, try another website.
   </div>
   <iframe class="viewer-frame" id="pageFrame" title="Savnac website viewer"
     sandbox="allow-forms allow-scripts allow-popups allow-popups-to-escape-sandbox"
@@ -341,58 +466,42 @@ const $=id=>document.getElementById(id);
 let tabs=[],activeTab=0,bookmarks=[],browsingHistory=[],accountMode="signin";
 function currentTab(){return tabs[activeTab]}
 
-/* Open AI inside the right side of Savnac */
-function openAI(){
-  const tab=currentTab();
-  if(!tab)return;
-
-  tab.url=new URL("ai.html",window.location.href).href;
-  tab.title="Savnac AI";
-  tab.mode="page";
-
-  pushHistory(tab);
-  renderTabs();
-  showTab();
-}
-
-/* Open sign-in.html inside the right side of Savnac */
-function openSignIn(){
-  const tab=currentTab();
-  if(!tab)return;
-
-  tab.url=new URL("sign-in.html",window.location.href).href;
-  tab.title="Savnac Account";
-  tab.mode="page";
-
-  pushHistory(tab);
-  renderTabs();
-  showTab();
-}
-
 function saveData(){
   try{
     localStorage.setItem("savnacBookmarks",JSON.stringify(bookmarks));
     localStorage.setItem("savnacHistory",JSON.stringify(browsingHistory));
   }catch(error){console.warn(error)}
 }
+
 function makeTab(){
   tabs.push({title:"New Tab",url:"",mode:"home",history:[],position:-1,results:[],query:""});
-  activeTab=tabs.length-1;renderTabs();showTab();
+  activeTab=tabs.length-1;
+  renderTabs();
+  showTab();
 }
+
 function renderTabs(){
   const area=$("tabs");area.innerHTML="";
   tabs.forEach((tab,index)=>{
-    const wrapper=document.createElement("div");wrapper.className="tab"+(index===activeTab?" active":"");
-    const title=document.createElement("span");title.className="tab-title";title.textContent="✳  "+tab.title;
-    const close=document.createElement("button");close.className="tab-close";close.textContent="×";
+    const wrapper=document.createElement("div");
+    wrapper.className="tab"+(index===activeTab?" active":"");
+    const title=document.createElement("span");
+    title.className="tab-title";
+    title.textContent="✳  "+tab.title;
+    const close=document.createElement("button");
+    close.className="tab-close";
+    close.textContent="×";
     close.onclick=e=>{e.stopPropagation();closeTab(index)};
     wrapper.onclick=()=>{activeTab=index;renderTabs();showTab()};
-    wrapper.append(title,close);area.appendChild(wrapper);
+    wrapper.append(title,close);
+    area.appendChild(wrapper);
   });
 }
+
 function closeTab(index){
   if(tabs.length===1){
-    tabs[0]={title:"New Tab",url:"",mode:"home",history:[],position:-1,results:[],query:""};activeTab=0;
+    tabs[0]={title:"New Tab",url:"",mode:"home",history:[],position:-1,results:[],query:""};
+    activeTab=0;
   }else{
     tabs.splice(index,1);
     if(activeTab>index)activeTab--;
@@ -400,180 +509,349 @@ function closeTab(index){
   }
   renderTabs();showTab();
 }
+
 function hidePages(){
-  ["home","viewer","results","historyPage","settingsPage","accountPage"].forEach(id=>$(id).style.display="none");
-  $("viewer").classList.remove("ai-view");
+  ["home","viewer","results","historyPage","settingsPage","accountPage"].forEach(id=>{
+    $(id).style.display="none";
+  });
+  $("viewer").classList.remove("full-page");
+  $("accountPage").classList.remove("full-page");
   document.querySelectorAll(".side-link").forEach(el=>el.classList.remove("selected"));
 }
+
+/* Open the built-in AI page in the full right-side area */
+function openAI(){
+  const tab=currentTab();
+  if(!tab)return;
+  tab.url="savnac://ai";
+  tab.title="Savnac AI";
+  tab.mode="ai";
+  pushHistory(tab);
+  renderTabs();
+  showTab();
+}
+
+/* Open the built-in account page in the full right-side area */
+function showAccount(){
+  const tab=currentTab();
+  if(!tab)return;
+  tab.url="savnac://account";
+  tab.title="Savnac Account";
+  tab.mode="account";
+  pushHistory(tab);
+  renderTabs();
+  showTab();
+}
+
 function showTab(){
-  const tab=currentTab();if(!tab)return;
-  hidePages();$("addressInput").value=tab.url||"";
+  const tab=currentTab();
+  if(!tab)return;
+  hidePages();
+  $("addressInput").value=tab.url||"";
+
   if(tab.mode==="home"){
-    $("home").style.display="flex";$("pageFrame").src="about:blank";
-  }else if(tab.mode==="page"){
+    $("home").style.display="flex";
+    $("pageFrame").src="about:blank";
+  }
+  else if(tab.mode==="page"){
     $("viewer").style.display="block";
-    const isAI=tab.url===new URL("ai.html",window.location.href).href;
-    $("viewer").classList.toggle("ai-view",isAI);
     $("pageTitle").textContent=tab.title;
     $("pageAddress").textContent=tab.url;
-    $("viewerNotice").style.display=isAI?"none":"block";
+    $("viewerNotice").style.display="block";
     $("pageFrame").style.display="block";
     $("pageFrame").src=tab.url;
-  }else if(tab.mode==="results"){
-    $("results").style.display="block";$("resultsHeading").textContent="Results for: "+tab.query;
+  }
+  else if(tab.mode==="ai"){
+    $("viewer").style.display="flex";
+    $("viewer").classList.add("full-page");
+    $("pageFrame").style.display="none";
+    $("viewer").innerHTML=`
+      <div class="ai-screen">
+        <div class="ai-top">
+          <div class="ai-brand"><span>✣</span> Savnac AI</div>
+          <div class="ai-status">Your assistant</div>
+        </div>
+        <div class="ai-content">
+          <div class="ai-welcome">
+            <div class="ai-symbol">✣</div>
+            <h1>What can I help with?</h1>
+            <p>Ask a question and start exploring.</p>
+          </div>
+          <div class="ai-chat" id="aiChat"></div>
+          <form class="ai-form" id="aiForm">
+            <input id="aiInput" placeholder="Message Savnac AI..." autocomplete="off" required>
+            <button type="submit">↑</button>
+          </form>
+          <div class="ai-disclaimer">Savnac AI demo interface. Connect an AI service to generate real answers.</div>
+        </div>
+      </div>`;
+    document.getElementById("aiForm").addEventListener("submit",sendAIMessage);
+  }
+  else if(tab.mode==="account"){
+    $("accountPage").style.display="flex";
+    $("accountPage").classList.add("full-page");
+    $("accountNav").classList.add("selected");
+    $("accountMessage").textContent="";
+  }
+  else if(tab.mode==="results"){
+    $("results").style.display="block";
+    $("resultsHeading").textContent="Results for: "+tab.query;
     renderSearchResults(tab.results||[]);
   }
 }
-function saveHistoryEntry(tab){
-  browsingHistory.unshift({title:tab.title,url:tab.url,mode:tab.mode,query:tab.query||"",time:new Date().toLocaleString()});
-  browsingHistory=browsingHistory.slice(0,100);saveData();
+
+function sendAIMessage(event){
+  event.preventDefault();
+  const input=$("aiInput");
+  const question=input.value.trim();
+  if(!question)return;
+  const chat=$("aiChat");
+  const welcome=document.querySelector(".ai-welcome");
+  if(welcome)welcome.style.display="none";
+  const message=document.createElement("div");
+  message.className="ai-message";
+  message.textContent=question;
+  chat.appendChild(message);
+  const reply=document.createElement("div");
+  reply.className="ai-reply";
+  reply.textContent="The Savnac AI interface is working, but it needs an AI service connected to generate real answers.";
+  chat.appendChild(reply);
+  input.value="";
+  chat.scrollTop=chat.scrollHeight;
 }
+
+function saveHistoryEntry(tab){
+  browsingHistory.unshift({
+    title:tab.title,url:tab.url,mode:tab.mode,
+    query:tab.query||"",time:new Date().toLocaleString()
+  });
+  browsingHistory=browsingHistory.slice(0,100);
+  saveData();
+}
+
 function pushHistory(tab){
   tab.history=tab.history.slice(0,tab.position+1);
-  tab.history.push({url:tab.url,title:tab.title,mode:tab.mode,query:tab.query||""});
-  tab.position=tab.history.length-1;saveHistoryEntry(tab);
+  tab.history.push({
+    url:tab.url,title:tab.title,mode:tab.mode,query:tab.query||""
+  });
+  tab.position=tab.history.length-1;
+  saveHistoryEntry(tab);
 }
+
 function navigate(value){
-  const query=String(value||"").trim();if(!query)return;
+  const query=String(value||"").trim();
+  if(!query)return;
   if(/^https?:\/\//i.test(query))loadPage(query);
   else if(/^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?(\/.*)?$/i.test(query)&&!query.includes(" "))loadPage("https://"+query);
   else searchWeb(query);
 }
+
 function loadPage(value,addHistory=true){
   let url;
   try{
     const parsed=new URL(value);
-    if(!["http:","https:"].includes(parsed.protocol)){alert("Only HTTP and HTTPS websites are supported.");return}
+    if(!["http:","https:"].includes(parsed.protocol)){
+      alert("Only HTTP and HTTPS websites are supported.");
+      return;
+    }
     url=parsed.href;
-  }catch{alert("Please enter a valid website address.");return}
-  const tab=currentTab();if(!tab)return;
-  tab.url=url;tab.title=new URL(url).hostname.replace(/^www\./,"");tab.mode="page";
-  if(addHistory)pushHistory(tab);renderTabs();showTab();
+  }catch{
+    alert("Please enter a valid website address.");
+    return;
+  }
+  const tab=currentTab();
+  if(!tab)return;
+  tab.url=url;
+  tab.title=new URL(url).hostname.replace(/^www\./,"");
+  tab.mode="page";
+  if(addHistory)pushHistory(tab);
+  renderTabs();
+  showTab();
 }
+
 async function searchWeb(query,addHistory=true){
-  const tab=currentTab();if(!tab)return;
+  const tab=currentTab();
+  if(!tab)return;
   tab.query=query;tab.url="";tab.title="Search";tab.mode="results";tab.results=[];
-  hidePages();$("results").style.display="block";
+  hidePages();
+  $("results").style.display="block";
   $("resultsHeading").textContent="Searching for: "+query;
   $("resultsList").innerHTML='<div class="empty-state">Searching...</div>';
-  if(addHistory)pushHistory(tab);renderTabs();
+  if(addHistory)pushHistory(tab);
+  renderTabs();
   try{
-    const response=await fetch("/api/search?q="+encodeURIComponent(query),{headers:{"Accept":"application/json"}});
+    const response=await fetch("/api/search?q="+encodeURIComponent(query),{
+      headers:{"Accept":"application/json"}
+    });
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||"Search service unavailable.");
     if(tabs[activeTab]!==tab)return;
     tab.results=Array.isArray(data.results)?data.results:[];
-    $("resultsHeading").textContent="Results for: "+query;renderSearchResults(tab.results);
+    $("resultsHeading").textContent="Results for: "+query;
+    renderSearchResults(tab.results);
   }catch(error){
     if(tabs[activeTab]!==tab)return;
     $("resultsList").innerHTML="";
-    const message=document.createElement("div");message.className="empty-state";
+    const message=document.createElement("div");
+    message.className="empty-state";
     message.textContent=error.message||"Search is temporarily unavailable.";
     $("resultsList").appendChild(message);
   }
 }
+
 function renderSearchResults(results){
-  const area=$("resultsList");area.innerHTML="";
-  if(!results.length){area.innerHTML='<div class="empty-state">No results were returned. Try another search.</div>';return}
+  const area=$("resultsList");
+  area.innerHTML="";
+  if(!results.length){
+    area.innerHTML='<div class="empty-state">No results were returned. Try another search.</div>';
+    return;
+  }
   results.forEach(item=>{
-    let url;try{url=new URL(item.url);if(!["http:","https:"].includes(url.protocol))return}catch{return}
-    const card=document.createElement("article");card.className="result-card";
-    const heading=document.createElement("h3");heading.textContent=item.title||url.hostname;
-    const snippet=document.createElement("p");snippet.textContent=item.snippet||"";
-    const link=document.createElement("a");link.href=url.href;link.textContent=url.hostname+url.pathname;
-    link.target="_blank";link.rel="noopener noreferrer";
-    const visit=document.createElement("button");visit.className="small-button";visit.textContent="View inside Savnac";
-    visit.style.marginTop="12px";visit.onclick=()=>loadPage(url.href);
-    card.append(heading,snippet,link,document.createElement("br"),visit);area.appendChild(card);
+    let url;
+    try{
+      url=new URL(item.url);
+      if(!["http:","https:"].includes(url.protocol))return;
+    }catch{return}
+    const card=document.createElement("article");
+    card.className="result-card";
+    const heading=document.createElement("h3");
+    heading.textContent=item.title||url.hostname;
+    const snippet=document.createElement("p");
+    snippet.textContent=item.snippet||"";
+    const link=document.createElement("a");
+    link.href=url.href;
+    link.textContent=url.hostname+url.pathname;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    const visit=document.createElement("button");
+    visit.className="small-button";
+    visit.textContent="View inside Savnac";
+    visit.style.marginTop="12px";
+    visit.onclick=()=>loadPage(url.href);
+    card.append(heading,snippet,link,document.createElement("br"),visit);
+    area.appendChild(card);
   });
 }
+
 function goHome(){
-  const tab=currentTab();if(!tab)return;
+  const tab=currentTab();
+  if(!tab)return;
   tab.url="";tab.title="New Tab";tab.mode="home";tab.query="";tab.results=[];
   pushHistory(tab);renderTabs();showTab();
 }
+
 function goBack(){
-  const tab=currentTab();if(!tab||tab.position<=0)return;
-  tab.position--;restoreHistory(tab);
+  const tab=currentTab();
+  if(!tab||tab.position<=0)return;
+  tab.position--;
+  restoreHistory(tab);
 }
+
 function goForward(){
-  const tab=currentTab();if(!tab||tab.position>=tab.history.length-1)return;
-  tab.position++;restoreHistory(tab);
+  const tab=currentTab();
+  if(!tab||tab.position>=tab.history.length-1)return;
+  tab.position++;
+  restoreHistory(tab);
 }
+
 function restoreHistory(tab){
   const item=tab.history[tab.position];
-  tab.url=item.url;tab.title=item.title;tab.mode=item.mode;tab.query=item.query||"";tab.results=[];
-  renderTabs();if(item.mode==="results")searchWeb(tab.query,false);else showTab();
+  tab.url=item.url;tab.title=item.title;tab.mode=item.mode;
+  tab.query=item.query||"";tab.results=[];
+  renderTabs();
+  if(item.mode==="results")searchWeb(tab.query,false);
+  else showTab();
 }
+
 function reloadPage(){
-  const tab=currentTab();if(!tab)return;
+  const tab=currentTab();
+  if(!tab)return;
   if(tab.mode==="page")$("pageFrame").src=tab.url;
   else if(tab.mode==="results")searchWeb(tab.query,false);
 }
-function openCurrent(){
-  const tab=currentTab();if(!tab||!tab.url)return;
-  const opened=window.open(tab.url,"_blank","noopener,noreferrer");
-  if(!opened)alert("Your browser blocked the new tab.");
-}
-function addBookmark(){
-  const tab=currentTab();if(!tab||!tab.url){alert("Open a website before bookmarking it.");return}
-  if(bookmarks.some(item=>item.url===tab.url)){alert("This website is already bookmarked.");return}
-  bookmarks.push({title:tab.title,url:tab.url});saveData();renderBookmarks();
-}
+
 function renderBookmarks(){
-  const area=$("bookmarks");area.innerHTML="";
+  const area=$("bookmarks");
+  area.innerHTML="";
   bookmarks.forEach((item,index)=>{
-    const button=document.createElement("button");button.textContent="☆  "+item.title;
-    button.title="Open "+item.url;button.onclick=()=>loadPage(item.url);
+    const button=document.createElement("button");
+    button.textContent="☆  "+item.title;
+    button.title="Open "+item.url;
+    button.onclick=()=>loadPage(item.url);
     button.oncontextmenu=e=>{
       e.preventDefault();
-      if(confirm("Remove this bookmark?")){bookmarks.splice(index,1);saveData();renderBookmarks()}
+      if(confirm("Remove this bookmark?")){
+        bookmarks.splice(index,1);saveData();renderBookmarks();
+      }
     };
     area.appendChild(button);
   });
   if(!bookmarks.length){
-    const label=document.createElement("span");label.textContent="No bookmarks yet";
-    label.style.cssText="color:var(--muted);font-size:10px;padding:7px";area.appendChild(label);
+    const label=document.createElement("span");
+    label.textContent="No bookmarks yet";
+    label.style.cssText="color:var(--muted);font-size:10px;padding:7px";
+    area.appendChild(label);
   }
 }
+
 function showHistory(){
-  hidePages();$("historyPage").style.display="block";
-  const area=$("historyList");area.innerHTML="";
-  if(!browsingHistory.length){area.innerHTML='<div class="empty-state">No browsing history yet.</div>';return}
+  hidePages();
+  $("historyPage").style.display="block";
+  const area=$("historyList");
+  area.innerHTML="";
+  if(!browsingHistory.length){
+    area.innerHTML='<div class="empty-state">No browsing history yet.</div>';
+    return;
+  }
   browsingHistory.forEach(item=>{
-    const card=document.createElement("article");card.className="result-card";
-    const heading=document.createElement("h3");heading.textContent=item.title;
-    const detail=document.createElement("p");detail.textContent=item.url||("Search: "+item.query);
-    const time=document.createElement("p");time.textContent=item.time;
-    const open=document.createElement("button");open.className="small-button";open.textContent="Open again";
+    const card=document.createElement("article");
+    card.className="result-card";
+    const heading=document.createElement("h3");
+    heading.textContent=item.title;
+    const detail=document.createElement("p");
+    detail.textContent=item.url||("Search: "+item.query);
+    const time=document.createElement("p");
+    time.textContent=item.time;
+    const open=document.createElement("button");
+    open.className="small-button";
+    open.textContent="Open again";
     open.onclick=()=>item.url?loadPage(item.url):searchWeb(item.query);
-    card.append(heading,detail,time,open);area.appendChild(card);
+    card.append(heading,detail,time,open);
+    area.appendChild(card);
   });
 }
+
 function clearHistory(){
   if(!confirm("Clear your browsing history?"))return;
-  browsingHistory=[];saveData();showHistory();
+  browsingHistory=[];
+  saveData();
+  showHistory();
 }
+
 function clearBookmarks(){
   if(!confirm("Clear all bookmarks?"))return;
-  bookmarks=[];saveData();renderBookmarks();
+  bookmarks=[];
+  saveData();
+  renderBookmarks();
 }
+
 function showSettings(){
-  hidePages();$("settingsPage").style.display="block";
-  $("settingsNav").classList.add("selected");updateThemeToggle();
+  hidePages();
+  $("settingsPage").style.display="block";
+  $("settingsNav").classList.add("selected");
+  updateThemeToggle();
 }
-function showAccount(){
-  hidePages();$("accountPage").style.display="block";
-  $("accountNav").classList.add("selected");$("accountMessage").textContent="";
-}
+
 function updateThemeToggle(){
   $("themeToggle").classList.toggle("on",document.body.classList.contains("light"));
 }
+
 function toggleTheme(){
   document.body.classList.toggle("light");
   localStorage.setItem("savnacTheme",document.body.classList.contains("light")?"light":"dark");
   updateThemeToggle();
 }
+
 function switchAccountMode(){
   accountMode=accountMode==="signin"?"signup":"signin";
   const signup=accountMode==="signup";
@@ -584,32 +862,100 @@ function switchAccountMode(){
   $("accountPassword").autocomplete=signup?"new-password":"current-password";
   $("accountMessage").textContent="";
 }
+
 $("accountForm").addEventListener("submit",event=>{
   event.preventDefault();
-  $("accountMessage").textContent="Sign-in is not connected yet. A secure authentication backend must be added before accounts can be created or verified.";
+  $("accountMessage").textContent=
+    "Sign-in is not connected yet. A secure authentication backend must be added before accounts can be created or verified.";
 });
+
 $("addressForm").addEventListener("submit",event=>{
-  event.preventDefault();navigate($("addressInput").value);
+  event.preventDefault();
+  navigate($("addressInput").value);
 });
+
 $("homeForm").addEventListener("submit",event=>{
-  event.preventDefault();navigate($("homeInput").value);
+  event.preventDefault();
+  navigate($("homeInput").value);
 });
+
 document.addEventListener("keydown",event=>{
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="l"){
-    event.preventDefault();$("addressInput").focus();$("addressInput").select();
+    event.preventDefault();
+    $("addressInput").focus();
+    $("addressInput").select();
   }
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="t"){
-    event.preventDefault();makeTab();
+    event.preventDefault();
+    makeTab();
   }
 });
+
+const extraStyle=document.createElement("style");
+extraStyle.textContent=`
+.ai-screen{
+  width:100%;height:100%;min-height:0;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse 60% 45% at 50% 0%,#481a8060,transparent 75%),#0b0b11;
+  color:#f7f6fb;font-family:Inter,Arial,sans-serif;
+}
+.ai-top{
+  height:65px;min-height:65px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 28px;border-bottom:1px solid #ffffff12;
+}
+.ai-brand{font-size:17px;font-weight:800;letter-spacing:.4px}
+.ai-brand span{color:#b58aff;margin-right:8px}
+.ai-status{font-size:11px;color:#92919f}
+.ai-content{
+  width:min(850px,100%);margin:auto;flex:1;min-height:0;
+  display:flex;flex-direction:column;justify-content:center;padding:28px;
+}
+.ai-welcome{text-align:center;margin:auto auto 25px}
+.ai-symbol{
+  width:55px;height:55px;display:grid;place-items:center;margin:0 auto 20px;
+  border-radius:18px;background:linear-gradient(135deg,#a875ff,#6022cf);font-size:27px;
+  box-shadow:0 10px 35px #8b4dff30;
+}
+.ai-welcome h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.5px;margin:0 0 10px}
+.ai-welcome p{font-size:13px;color:#92919f;margin:0}
+.ai-chat{width:100%;max-height:45vh;overflow:auto;display:flex;flex-direction:column;gap:13px}
+.ai-message,.ai-reply{padding:15px 17px;border-radius:14px;max-width:85%;font-size:13px;line-height:1.6}
+.ai-message{align-self:flex-end;background:#35234f}
+.ai-reply{align-self:flex-start;background:#191923;border:1px solid #ffffff12;color:#d5d0df}
+.ai-form{
+  display:flex;gap:10px;width:100%;padding:8px;margin-top:20px;
+  border:1px solid #ffffff25;border-radius:16px;background:#171720;
+  box-shadow:0 12px 40px #0005;
+}
+.ai-form input{
+  flex:1;min-width:0;padding:12px;border:0;outline:0;
+  background:transparent;color:white;font-size:14px;
+}
+.ai-form button{
+  width:43px;height:43px;border:0;border-radius:12px;
+  background:linear-gradient(135deg,#a875ff,#6829d8);color:white;font-size:23px;
+}
+.ai-disclaimer{text-align:center;margin-top:12px;color:#777580;font-size:10px}
+@media(max-width:600px){
+  .ai-top{padding:0 16px}
+  .ai-content{padding:18px}
+  .ai-welcome h1{font-size:27px}
+}
+`;
+document.head.appendChild(extraStyle);
+
 try{
   bookmarks=JSON.parse(localStorage.getItem("savnacBookmarks")||"[]");
   browsingHistory=JSON.parse(localStorage.getItem("savnacHistory")||"[]");
   if(!Array.isArray(bookmarks))bookmarks=[];
   if(!Array.isArray(browsingHistory))browsingHistory=[];
-}catch{bookmarks=[];browsingHistory=[]}
+}catch{
+  bookmarks=[];browsingHistory=[];
+}
+
 if(localStorage.getItem("savnacTheme")==="light")document.body.classList.add("light");
-renderBookmarks();updateThemeToggle();makeTab();
+renderBookmarks();
+updateThemeToggle();
+makeTab();
 </script>
 </body>
 </html>
