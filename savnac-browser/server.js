@@ -86,7 +86,8 @@ app.get("/api/search", rateLimit({
     res.json({ query: q, results });
 
   } catch (error) {
-    console.error("DuckDuckGo Lite error:", error.message);
+    console.error("DuckDuckGo Lite error:", error);
+    console.error("Connection details:", error.cause);
 
     res.status(502).json({
       error: "DuckDuckGo Lite could not be reached. Please try again."
