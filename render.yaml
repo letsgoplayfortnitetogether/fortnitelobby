@@ -4,6 +4,7 @@ services:
     name: savnac-browser
     runtime: node
     plan: free
+    rootDir: savnac-browser
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
