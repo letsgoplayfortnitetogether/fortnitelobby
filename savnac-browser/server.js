@@ -1,25 +1,42 @@
 
 import express from "express";
+import http from "http";
+import { Server } from "socket.io";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import * as cheerio from "cheerio";
 
 const app = express();
+const server = http.createServer(app);
+const io = new Server(server);
+
 const PORT = process.env.PORT || 3000;
 
 app.set("trust proxy", 1);
 app.use(helmet({ contentSecurityPolicy: false }));
+
+// Serve Savnac's website files
 app.use(express.static("public"));
 
-const allowedHosts = new Set([
-  "floorheatingonline.com",
-  "www.floorheatingonline.com"
-]);
+// Visitor counter
+let onlineUsers = 0;
 
+io.on("connection", (socket) => {
+  onlineUsers++;
+  io.emit("userCount", onlineUsers);
+
+  socket.on("disconnect", () => {
+    onlineUsers = Math.max(0, onlineUsers - 1);
+    io.emit("userCount", onlineUsers);
+  });
+});
+
+// Health check for Render
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", name: "Savnac Browser" });
 });
 
+// Search
 app.get("/api/search", rateLimit({
   windowMs: 60000,
   limit: 30
@@ -27,7 +44,9 @@ app.get("/api/search", rateLimit({
   const q = String(req.query.q || "").trim().slice(0, 180);
 
   if (!q) {
-    return res.status(400).json({ error: "Enter something to search." });
+    return res.status(400).json({
+      error: "Enter something to search."
+    });
   }
 
   try {
@@ -71,14 +90,19 @@ app.get("/api/search", rateLimit({
     res.json({ query: q, results });
 
   } catch (error) {
-    console.error(error);
+    console.error("Search error:", error);
     res.status(502).json({
       error: "Search is temporarily unavailable."
     });
   }
 });
 
-// Restricted proxy for the approved website
+// Approved website proxy
+const allowedHosts = new Set([
+  "floorheatingonline.com",
+  "www.floorheatingonline.com"
+]);
+
 app.get(["/site", "/site/*"], rateLimit({
   windowMs: 60000,
   limit: 30
@@ -198,6 +222,7 @@ app.get(["/site", "/site/*"], rateLimit({
   }
 });
 
-app.listen(PORT, "0.0.0.0", () => {
+// Start server
+server.listen(PORT, "0.0.0.0", () => {
   console.log("Savnac Browser running on port " + PORT);
 });
