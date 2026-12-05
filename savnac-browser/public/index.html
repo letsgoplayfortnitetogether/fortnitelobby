@@ -4,271 +4,394 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050506">
-<title>Savnac Browser</title>
+<meta name="theme-color" content="#07070b">
+<title>Savnac</title>
 
 <style>
-*{box-sizing:border-box}
 :root{
-  --bg:#050506;
-  --panel:#101014;
-  --panel2:#18181e;
-  --text:#f5f5f7;
-  --muted:#888891;
-  --border:rgba(255,255,255,.13);
-  --purple:#762cff;
+  --bg:#07070b;
+  --sidebar:#09090d;
+  --panel:#14141b;
+  --panel2:#1c1c26;
+  --text:#f7f6fb;
+  --muted:#92919f;
+  --border:rgba(255,255,255,.10);
+  --purple:#8b4dff;
+  --purple2:#6525db;
 }
-html,body{
-  margin:0;width:100%;height:100%;
-  overflow:hidden;background:var(--bg);
-  color:var(--text);
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  display:flex;background:var(--bg);color:var(--text);
   font-family:Inter,Arial,sans-serif;
 }
-body{display:flex}
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible{
-  outline:2px solid #9b6aff;outline-offset:2px
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--purple);outline-offset:2px
 }
 
 /* SIDEBAR */
 .sidebar{
-  width:270px;min-width:270px;height:100vh;
+  width:255px;min-width:255px;height:100dvh;
   display:flex;flex-direction:column;
-  padding:12px 9px;background:#050506;
-  border-right:1px solid var(--border);z-index:5;
+  padding:12px 10px;
+  background:var(--sidebar);
+  border-right:1px solid var(--border);
+  z-index:5;
 }
-.side-controls{
-  display:flex;align-items:center;gap:5px;
-  height:30px;margin-bottom:9px;
+.brand{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px 17px;
 }
+.brand-logo{
+  display:grid;place-items:center;
+  width:34px;height:34px;border-radius:11px;
+  color:white;font-size:19px;font-weight:900;
+  background:linear-gradient(135deg,#a875ff,#6022cf);
+  box-shadow:0 4px 18px #6e2ad344;
+}
+.brand-name{font-size:17px;font-weight:850;letter-spacing:1px}
+.side-controls{display:flex;align-items:center;gap:5px;margin-bottom:10px}
 .side-controls button{
-  width:34px;height:30px;border:0;
-  border-radius:8px;background:transparent;
-  color:#a5a5ad;font-size:17px;
+  width:32px;height:31px;border:0;border-radius:8px;
+  background:transparent;color:#aaa9b5;font-size:17px;
 }
-.side-controls button:hover{background:#1b1b20;color:white}
+.side-controls button:hover{background:var(--panel2);color:white}
 .side-spacer{flex:1}
 .side-address{
   display:flex;align-items:center;gap:9px;
-  height:40px;padding:0 12px;
-  border-radius:12px;background:#17171c;
-  border:1px solid rgba(255,255,255,.05);
+  height:39px;padding:0 11px;
+  border-radius:11px;background:var(--panel);
+  border:1px solid var(--border);
 }
-.side-address span{color:#999;font-size:15px}
+.side-address span{color:var(--muted)}
 .side-address input{
   width:100%;min-width:0;border:0;outline:0;
-  background:transparent;color:white;font-size:12px;
+  background:transparent;color:var(--text);font-size:11px;
 }
-.side-address input::placeholder{color:#85858e}
+.side-address input::placeholder{color:var(--muted)}
 .side-address button{display:none}
 .side-quick{
   display:grid;grid-template-columns:repeat(3,1fr);
-  gap:8px;margin:9px 0 10px;
+  gap:8px;margin:10px 0;
 }
 .side-quick button{
-  height:76px;border:1px solid rgba(255,255,255,.05);
-  border-radius:17px;background:#141419;
-  color:white;font-size:22px;transition:.18s;
+  height:65px;border:1px solid var(--border);
+  border-radius:13px;background:var(--panel);
+  color:white;font-size:21px;transition:.2s;
 }
 .side-quick button:hover{
-  background:#22222a;border-color:#48404f;
+  background:var(--panel2);border-color:#8050ca;
   transform:translateY(-2px);
 }
-.side-divider{
-  height:1px;background:var(--border);margin:0 0 9px;
+.side-divider{height:1px;background:var(--border);margin:2px 0 9px}
+.side-label{
+  padding:10px 10px 5px;color:#6f6e7b;
+  font-size:9px;font-weight:800;letter-spacing:1.4px;
+  text-transform:uppercase;
 }
-.new-tab-row{
-  display:flex;align-items:center;gap:10px;
-  width:100%;height:34px;padding:0 10px;
-  border:0;border-radius:8px;color:#aaaab2;
-  background:transparent;text-align:left;font-size:12px;
+.side-action,.side-link{
+  display:flex;align-items:center;gap:11px;
+  width:100%;height:35px;padding:0 10px;
+  border:0;border-radius:8px;
+  background:transparent;color:#aaa9b5;
+  text-align:left;font-size:11px;
 }
-.new-tab-row:hover{background:#17171c;color:white}
+.side-action:hover,.side-link:hover{
+  background:var(--panel2);color:white;
+}
+.side-action .side-icon,.side-link .side-icon{
+  width:17px;text-align:center;font-size:15px;
+}
 #tabs{
   display:flex;flex-direction:column;gap:4px;
-  margin-top:5px;overflow-y:auto;max-height:230px;
-  scrollbar-width:thin;
+  margin-top:5px;overflow:auto;max-height:150px;
 }
 .tab{
-  display:flex;align-items:center;gap:9px;
-  width:100%;min-width:0;max-width:none;
-  height:34px;padding:0 10px;
-  border:1px solid transparent;border-radius:9px;
-  color:#b5b5bd;background:transparent;font-size:12px;
+  display:flex;align-items:center;gap:8px;
+  width:100%;height:33px;padding:0 9px;
+  border:1px solid transparent;border-radius:8px;
+  background:transparent;color:#aaa9b5;font-size:11px;
 }
-.tab.active{background:#19191f;color:white}
-.tab:hover{background:#202027}
+.tab.active{background:#1a1821;color:white;border-color:#292331}
 .tab-title{
   flex:1;min-width:0;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap;text-align:left;
 }
-.tab-close{
-  color:#888;border:0;background:transparent;font-size:16px;
-}
+.tab-close{border:0;background:transparent;color:#85838e}
 .add-tab{display:none}
 #bookmarks{
-  display:flex;flex-direction:column;gap:4px;
-  margin-top:8px;overflow-y:auto;
+  display:flex;flex-direction:column;gap:3px;
+  margin-top:5px;overflow:auto;max-height:130px;
 }
 #bookmarks button{
-  width:100%;text-align:left;padding:8px 10px;
-  border:0;border-radius:8px;color:#aaaab2;
-  background:transparent;font-size:11px;
+  width:100%;padding:7px 10px;text-align:left;
+  border:0;border-radius:7px;background:transparent;
+  color:#aaa9b5;font-size:10px;
 }
-#bookmarks button:hover{background:#19191f;color:white}
+#bookmarks button:hover{background:var(--panel2);color:white}
 #bookmarks span{font-size:10px!important}
-
-/* SIDEBAR LINKS */
 .side-bottom{
-  display:flex;flex-direction:column;gap:4px;
-  margin-top:auto;padding-top:12px;
+  display:flex;flex-direction:column;gap:3px;
+  margin-top:auto;padding-top:10px;
   border-top:1px solid var(--border);
 }
-.side-link{
-  display:flex;align-items:center;gap:12px;
-  width:100%;height:34px;padding:0 10px;
-  border:0;border-radius:8px;
-  background:transparent;color:#aaaab2;
-  text-align:left;font-size:12px;
-}
-.side-link:hover{background:#19191f;color:white}
-.side-icon{
-  width:17px;text-align:center;font-size:15px;color:#aaaab2;
-}
+.side-link.selected{background:#211a30;color:#c9aaff}
 
 /* MAIN AREA */
 .browser-shell{
-  flex:1;min-width:0;height:100vh;
+  flex:1;min-width:0;height:100dvh;
   display:flex;flex-direction:column;
-  border:0;border-radius:0;background:#050506;
-  box-shadow:none;overflow:hidden;
+  background:var(--bg);overflow:hidden;
 }
-.top-header,footer,.navigation,.bookmark-bar,.status-bar{
+.top-header,.navigation,.bookmark-bar,.status-bar,footer{
   display:none!important;
 }
 .workspace{
-  flex:1;min-height:0;position:relative;overflow:auto;
+  flex:1;min-height:0;overflow:auto;
   background:
-    radial-gradient(ellipse 55% 40% at 36% 0%,rgba(91,0,255,.42),transparent 75%),
-    radial-gradient(ellipse 38% 30% at 75% 0%,rgba(65,0,145,.18),transparent 80%),
-    #050506;
+    radial-gradient(ellipse 60% 43% at 32% 0%,#46128d66,transparent 75%),
+    radial-gradient(ellipse 40% 30% at 75% 0%,#26064b44,transparent 80%),
+    var(--bg);
 }
 
 /* HOME */
 .home-page{
   min-height:100%;height:100%;
   display:flex;flex-direction:column;
-  justify-content:center;align-items:center;
+  align-items:center;justify-content:center;
   padding:25px;text-align:center;
-  background:radial-gradient(
-    ellipse 55% 42% at 30% 0%,
-    rgba(91,0,255,.28),transparent 75%
-  );
 }
 .home-label{display:none}
 .home-page h1{
-  margin:0 0 39px;font-size:clamp(48px,6vw,76px);
-  line-height:1;letter-spacing:-4px;
-  font-weight:500;color:#f5f3fa;
+  margin:0 0 37px;font-size:clamp(48px,6vw,75px);
+  line-height:1;letter-spacing:-4px;font-weight:550;
 }
 .home-page h1 span{
-  display:block;width:max-content;
-  margin:8px auto 0;color:#f5f3fa;
-  border-bottom:3px solid white;
-  padding-bottom:13px;text-shadow:none;
+  display:block;width:max-content;margin:9px auto 0;
+  padding-bottom:13px;border-bottom:3px solid white;
 }
 .home-description{display:none}
 .search-box{
   display:flex;align-items:center;
-  width:min(770px,90%);height:60px;padding:0 17px;
-  border:1px solid #777780;border-radius:17px;
-  background:#151519;
-  box-shadow:0 0 0 2px rgba(255,255,255,.06);
+  width:min(760px,90%);height:59px;padding:0 17px;
+  border:1px solid #777580;border-radius:16px;
+  background:#15151b;
+  box-shadow:0 0 0 2px #ffffff09,0 12px 40px #0004;
+  transition:.2s;
+}
+.search-box:focus-within{
+  border-color:#a77aff;
+  box-shadow:0 0 0 3px #8b4dff25;
 }
 .search-box:before{
-  content:"⌕";font-size:23px;color:#999;margin-right:12px;
+  content:"⌕";font-size:23px;color:#aaa;margin-right:12px;
 }
 .search-box input{
   flex:1;min-width:0;padding:10px 0;
   border:0;outline:0;background:transparent;
   color:white;font-size:14px;
 }
-.search-box input::placeholder{color:#777780}
+.search-box input::placeholder{color:#888792}
 .search-box button{display:none}
 .section-heading,.shortcuts{display:none}
 
-/* VIEWER AND RESULTS */
-.content-page{display:none;padding:15px;height:100%;min-height:0}
+/* GENERAL PAGES */
+.content-page{
+  display:none;min-height:100%;padding:27px;
+}
 .page-heading{
   display:flex;justify-content:space-between;
-  align-items:center;gap:10px;margin-bottom:12px;
+  align-items:center;gap:12px;margin-bottom:20px;
 }
-.page-heading h2{margin:0;font-size:16px;color:white}
-.page-heading p{font-size:11px;color:#888;margin:5px 0 0}
+.page-heading h2{margin:0;font-size:22px;font-weight:750}
+.page-heading p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.small-button{
+  padding:9px 13px;border:1px solid var(--border);
+  border-radius:9px;background:var(--panel);
+  color:var(--text);font-size:11px;
+}
+.small-button:hover{border-color:var(--purple);background:var(--panel2)}
 .viewer-notice{
-  padding:10px;margin-bottom:8px;
+  padding:11px;margin-bottom:10px;
   border:1px solid var(--border);border-radius:9px;
-  background:#151519;color:#aaa;font-size:11px;
+  background:var(--panel);color:var(--muted);font-size:11px;
 }
 .viewer-frame{
-  display:none;width:100%;height:calc(100% - 85px);
-  min-height:250px;border:1px solid #292930;
+  display:none;width:100%;height:calc(100% - 90px);
+  min-height:250px;border:1px solid var(--border);
   border-radius:10px;background:white;
 }
-.small-button{
-  padding:8px 12px;border:1px solid #393941;
-  border-radius:8px;background:#19191f;
-  color:white;font-size:11px;
-}
-.small-button:hover{background:#292932}
 .results-list{display:grid;gap:10px}
 .result-card{
-  padding:15px;border:1px solid #292930;
-  border-radius:11px;background:#111115;
+  padding:16px;border:1px solid var(--border);
+  border-radius:12px;background:#121218;
 }
 .result-card h3{margin:0 0 7px;color:white;font-size:14px}
 .result-card p{color:#aaa;font-size:12px;line-height:1.5}
 .result-card a{color:#b995ff;font-size:11px;overflow-wrap:anywhere}
 .empty-state{
-  padding:30px;color:#999;text-align:center;
-  border:1px dashed #333;border-radius:12px;
+  padding:30px;color:var(--muted);text-align:center;
+  border:1px dashed #383542;border-radius:12px;
 }
+
+/* SETTINGS */
+.settings-layout{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;max-width:900px;
+}
+.settings-card{
+  padding:18px;border:1px solid var(--border);
+  border-radius:13px;background:#121218;
+}
+.settings-card h3{margin:0 0 7px;font-size:14px}
+.settings-card p{margin:0 0 15px;color:var(--muted);font-size:11px;line-height:1.5}
+.setting-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:11px 0;border-top:1px solid var(--border);
+  font-size:12px;
+}
+.setting-row select{
+  max-width:130px;padding:7px;
+  border:1px solid var(--border);border-radius:8px;
+  background:var(--panel2);color:white;font-size:11px;
+}
+.toggle{
+  width:40px;height:23px;border:0;border-radius:20px;
+  background:#444;position:relative;
+}
+.toggle:after{
+  content:"";position:absolute;top:3px;left:3px;
+  width:17px;height:17px;border-radius:50%;
+  background:white;transition:.2s;
+}
+.toggle.on{background:var(--purple)}
+.toggle.on:after{left:20px}
+.danger-button{
+  padding:9px 12px;border:1px solid #8e424b;
+  border-radius:8px;background:#3a171d;color:#ffb8c0;
+  font-size:11px;
+}
+
+/* ACCOUNT */
+.account-wrap{
+  width:min(430px,100%);margin:30px auto;
+}
+.account-card{
+  padding:27px;border:1px solid var(--border);
+  border-radius:17px;background:#121218;
+  box-shadow:0 15px 45px #0005;
+}
+.account-logo{
+  display:grid;place-items:center;
+  width:46px;height:46px;margin:0 auto 15px;
+  border-radius:14px;background:linear-gradient(135deg,#a875ff,#6022cf);
+  font-size:22px;font-weight:900;
+}
+.account-card h2{text-align:center;margin:0 0 7px;font-size:22px}
+.account-subtitle{text-align:center;color:var(--muted);font-size:11px;margin:0 0 23px}
+.account-card label{
+  display:block;margin:13px 0 6px;
+  color:#c5c2cf;font-size:11px;font-weight:650;
+}
+.account-card input{
+  width:100%;height:42px;padding:0 12px;
+  border:1px solid var(--border);border-radius:9px;
+  background:#1a1a22;color:white;font-size:12px;
+}
+.account-card input::placeholder{color:#777580}
+.primary-button{
+  width:100%;height:42px;margin-top:18px;
+  border:0;border-radius:9px;
+  background:linear-gradient(135deg,#a875ff,#6829d8);
+  color:white;font-size:12px;font-weight:800;
+}
+.primary-button:hover{filter:brightness(1.12)}
+.account-switch{
+  display:block;margin:15px auto 0;
+  border:0;background:transparent;color:#bd9aff;
+  font-size:11px;
+}
+.account-note{
+  margin-top:16px;padding:11px;
+  border:1px solid #624b89;border-radius:9px;
+  background:#261b37;color:#c9b4eb;
+  font-size:10px;line-height:1.5;
+}
+#accountMessage{
+  margin-top:12px;color:#e5b9ff;
+  font-size:11px;line-height:1.5;
+}
+
+/* LIGHT THEME */
+body.light{
+  --bg:#eeeaf5;
+  --sidebar:#f7f5fa;
+  --panel:#ffffff;
+  --panel2:#e9e4f0;
+  --text:#24202c;
+  --muted:#777181;
+  --border:rgba(50,35,75,.16);
+}
+body.light .workspace{
+  background:radial-gradient(ellipse at 35% 0%,#d9c5ff,transparent 65%),var(--bg);
+}
+body.light .home-page h1{color:#292033}
+body.light .home-page h1 span{border-color:#292033}
+body.light .search-box{background:white;border-color:#c9c1d4}
+body.light .search-box input{color:#222}
+body.light .settings-card,
+body.light .account-card,
+body.light .result-card{background:#fff;color:#24202c}
+body.light .result-card h3{color:#292033}
+body.light .account-card input,
+body.light .setting-row select{background:#f4f1f8;color:#222}
+body.light .side-address{background:white}
+body.light .side-address input{color:#222}
 
 /* MOBILE */
 @media(max-width:700px){
-  .sidebar{width:205px;min-width:205px;padding:9px 7px}
-  .side-quick button{height:60px}
-  .home-page{padding:15px}
+  .sidebar{width:195px;min-width:195px;padding:8px 7px}
+  .brand{padding:7px 6px 12px}
+  .brand-name{font-size:15px}
+  .side-quick button{height:54px}
   .home-page h1{font-size:48px;letter-spacing:-3px;margin-bottom:30px}
-  .search-box{width:100%;height:52px;border-radius:13px}
+  .search-box{width:100%;height:52px}
   .search-box input{font-size:12px}
-  .content-page{padding:10px}
+  .content-page{padding:15px}
+  .settings-layout{grid-template-columns:1fr}
+  .account-wrap{margin:10px auto}
 }
 @media(max-width:430px){
-  .sidebar{width:155px;min-width:155px;padding:7px 5px}
-  .side-address{padding:0 7px}
-  .side-address input{font-size:10px}
+  .sidebar{width:150px;min-width:150px;padding:6px 5px}
+  .brand-logo{width:29px;height:29px}
+  .brand-name{font-size:13px}
+  .side-address{padding:0 6px}
+  .side-address input{font-size:9px}
   .side-quick{gap:4px}
-  .side-quick button{height:49px;border-radius:12px}
-  .tab{font-size:10px;padding:0 6px}
-  .side-link{font-size:10px;padding:0 6px}
+  .side-quick button{height:43px}
+  .side-link,.side-action{font-size:10px;padding:0 6px;gap:7px}
   .home-page h1{font-size:38px}
+  .account-card{padding:18px}
 }
-body.light{background:#050506;color:white}
 </style>
 </head>
 
 <body>
 
 <aside class="sidebar">
+  <div class="brand">
+    <div class="brand-logo">S</div>
+    <div class="brand-name">SAVNAC</div>
+  </div>
 
   <div class="side-controls">
     <button onclick="goBack()" title="Back">‹</button>
     <button onclick="goForward()" title="Forward">›</button>
     <button onclick="reloadPage()" title="Reload">⟳</button>
     <span class="side-spacer"></span>
-    <button onclick="goHome()" title="Home">◫</button>
+    <button onclick="goHome()" title="Home">⌂</button>
   </div>
 
   <form class="side-address" id="addressForm">
@@ -285,14 +408,17 @@ body.light{background:#050506;color:white}
 
   <div class="side-divider"></div>
 
-  <button class="new-tab-row" onclick="makeTab()">
-    <span>＋</span> New tab
+  <div class="side-label">Workspace</div>
+  <button class="side-action" onclick="makeTab()">
+    <span class="side-icon">＋</span> New tab
   </button>
-
   <div id="tabs"></div>
+
+  <div class="side-label">Bookmarks</div>
   <div id="bookmarks"></div>
 
   <div class="side-bottom">
+    <div class="side-label">Savnac</div>
     <button class="side-link" onclick="navigate('https://chatgpt.com')">
       <span class="side-icon">✣</span> AI
     </button>
@@ -305,11 +431,11 @@ body.light{background:#050506;color:white}
     <button class="side-link" onclick="navigate('https://www.roblox.com')">
       <span class="side-icon">◆</span> Roblox
     </button>
-    <button class="side-link" onclick="showHistory()">
-      <span class="side-icon">♙</span> Account / History
+    <button class="side-link" id="accountNav" onclick="showAccount()">
+      <span class="side-icon">♙</span> Account
     </button>
-    <button class="side-link" onclick="toggleTheme()">
-      <span class="side-icon">⚙</span> Settings / Theme
+    <button class="side-link" id="settingsNav" onclick="showSettings()">
+      <span class="side-icon">⚙</span> Settings
     </button>
   </div>
 </aside>
@@ -318,57 +444,32 @@ body.light{background:#050506;color:white}
   <div class="workspace">
 
     <section class="home-page" id="home">
-      <div class="home-label">WELCOME TO SAVNAC</div>
-      <h1>SAVNAC<span>Browser</span></h1>
+      <div class="home-label">WELCOME</div>
+      <h1>Savnac<span>Explore more.</span></h1>
       <p class="home-description">Your browsing space.</p>
 
       <form class="search-box" id="homeForm">
         <input id="homeInput" placeholder="Search or enter URL" autocomplete="off">
         <button type="submit">SEARCH</button>
       </form>
-
-      <div class="section-heading">Quick access</div>
-      <div class="shortcuts">
-        <button class="shortcut" onclick="navigate('https://www.google.com')">
-          <span class="shortcut-icon">G</span>
-          <span><strong>Google</strong><small>Search the web</small></span>
-        </button>
-        <button class="shortcut" onclick="navigate('https://www.youtube.com')">
-          <span class="shortcut-icon">▶</span>
-          <span><strong>YouTube</strong><small>Videos</small></span>
-        </button>
-        <button class="shortcut" onclick="navigate('https://www.wikipedia.org')">
-          <span class="shortcut-icon">W</span>
-          <span><strong>Wikipedia</strong><small>Knowledge</small></span>
-        </button>
-        <button class="shortcut" onclick="navigate('https://github.com')">
-          <span class="shortcut-icon">⌘</span>
-          <span><strong>GitHub</strong><small>Projects</small></span>
-        </button>
-      </div>
     </section>
 
     <section class="content-page" id="viewer">
       <div class="page-heading">
         <div>
-          <h2 id="pageTitle">Website Viewer</h2>
+          <h2 id="pageTitle">Website</h2>
           <p id="pageAddress"></p>
         </div>
         <button class="small-button" onclick="openCurrent()">Open separately ↗</button>
       </div>
-
       <div class="viewer-notice" id="viewerNotice">
-        Some websites do not allow embedding. If the page does not load,
+        Some websites do not allow embedding. If a page does not load,
         try opening it separately.
       </div>
-
-      <iframe
-        class="viewer-frame"
-        id="pageFrame"
+      <iframe class="viewer-frame" id="pageFrame"
         title="Savnac website viewer"
         sandbox="allow-forms allow-scripts allow-popups allow-popups-to-escape-sandbox"
-        referrerpolicy="no-referrer">
-      </iframe>
+        referrerpolicy="no-referrer"></iframe>
     </section>
 
     <section class="content-page" id="results">
@@ -393,16 +494,116 @@ body.light{background:#050506;color:white}
       <div class="results-list" id="historyList"></div>
     </section>
 
+    <section class="content-page" id="settingsPage">
+      <div class="page-heading">
+        <div>
+          <h2>Settings</h2>
+          <p>Customize your Savnac experience</p>
+        </div>
+        <button class="small-button" onclick="goHome()">Home</button>
+      </div>
+
+      <div class="settings-layout">
+        <div class="settings-card">
+          <h3>Appearance</h3>
+          <p>Change how Savnac looks.</p>
+          <div class="setting-row">
+            <span>Light theme</span>
+            <button class="toggle" id="themeToggle" onclick="toggleTheme()"></button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Browsing</h3>
+          <p>Manage your browsing preferences.</p>
+          <div class="setting-row">
+            <span>Homepage</span>
+            <span style="color:var(--muted)">Savnac</span>
+          </div>
+          <div class="setting-row">
+            <span>Search service</span>
+            <span style="color:var(--muted)">Savnac Search</span>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Privacy and data</h3>
+          <p>Manage locally saved browser information.</p>
+          <div class="setting-row">
+            <span>Browsing history</span>
+            <button class="small-button" onclick="clearHistory()">Clear</button>
+          </div>
+          <div class="setting-row">
+            <span>Bookmarks</span>
+            <button class="small-button" onclick="clearBookmarks()">Clear</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>About Savnac</h3>
+          <p>Your personal browsing space.</p>
+          <div class="setting-row">
+            <span>Application</span>
+            <span style="color:var(--muted)">Savnac</span>
+          </div>
+          <div class="setting-row">
+            <span>Version</span>
+            <span style="color:var(--muted)">1.0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-page" id="accountPage">
+      <div class="account-wrap">
+        <div class="account-card">
+          <div class="account-logo">S</div>
+          <h2 id="accountHeading">Welcome to Savnac</h2>
+          <p class="account-subtitle" id="accountSubtitle">
+            Sign in to your Savnac account
+          </p>
+
+          <form id="accountForm">
+            <label for="accountEmail">Email address</label>
+            <input id="accountEmail" type="email"
+              placeholder="you@example.com" autocomplete="email" required>
+
+            <label for="accountPassword">Password</label>
+            <input id="accountPassword" type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password" required>
+
+            <button class="primary-button" type="submit" id="accountSubmit">
+              Sign in
+            </button>
+          </form>
+
+          <button class="account-switch" id="accountSwitch" onclick="switchAccountMode()">
+            Create an account
+          </button>
+
+          <div class="account-note">
+            Account authentication has not been connected yet.
+            Your password will not be saved or sent anywhere by this page.
+            A secure authentication service is needed to enable real accounts.
+          </div>
+
+          <div id="accountMessage"></div>
+        </div>
+      </div>
+    </section>
+
   </div>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-let tabs = [];
-let activeTab = 0;
-let bookmarks = [];
-let browsingHistory = [];
+let tabs=[];
+let activeTab=0;
+let bookmarks=[];
+let browsingHistory=[];
+let accountMode="signin";
 
 function currentTab(){return tabs[activeTab]}
 
@@ -410,7 +611,7 @@ function saveData(){
   try{
     localStorage.setItem("savnacBookmarks",JSON.stringify(bookmarks));
     localStorage.setItem("savnacHistory",JSON.stringify(browsingHistory));
-  }catch(error){console.warn("Could not save browser data.",error)}
+  }catch(error){console.warn(error)}
 }
 
 function makeTab(){
@@ -426,30 +627,24 @@ function makeTab(){
 function renderTabs(){
   const area=$("tabs");
   area.innerHTML="";
-
   tabs.forEach((tab,index)=>{
     const wrapper=document.createElement("div");
     wrapper.className="tab"+(index===activeTab?" active":"");
 
     const title=document.createElement("span");
     title.className="tab-title";
-    title.textContent=tab.title;
+    title.textContent="✳  "+tab.title;
 
     const close=document.createElement("button");
     close.className="tab-close";
     close.textContent="×";
-    close.title="Close tab";
-    close.onclick=event=>{
-      event.stopPropagation();
-      closeTab(index);
-    };
+    close.onclick=e=>{e.stopPropagation();closeTab(index)};
 
     wrapper.onclick=()=>{
       activeTab=index;
       renderTabs();
       showTab();
     };
-
     wrapper.append(title,close);
     area.appendChild(wrapper);
   });
@@ -472,16 +667,14 @@ function closeTab(index){
 }
 
 function hidePages(){
-  $("home").style.display="none";
-  $("viewer").style.display="none";
-  $("results").style.display="none";
-  $("historyPage").style.display="none";
+  ["home","viewer","results","historyPage","settingsPage","accountPage"]
+    .forEach(id=>$(id).style.display="none");
+  document.querySelectorAll(".side-link").forEach(el=>el.classList.remove("selected"));
 }
 
 function showTab(){
   const tab=currentTab();
   if(!tab)return;
-
   hidePages();
   $("addressInput").value=tab.url||"";
 
@@ -512,12 +705,11 @@ function saveHistoryEntry(tab){
 }
 
 function pushHistory(tab){
-  const item={
+  tab.history=tab.history.slice(0,tab.position+1);
+  tab.history.push({
     url:tab.url,title:tab.title,
     mode:tab.mode,query:tab.query||""
-  };
-  tab.history=tab.history.slice(0,tab.position+1);
-  tab.history.push(item);
+  });
   tab.position=tab.history.length-1;
   saveHistoryEntry(tab);
 }
@@ -525,7 +717,6 @@ function pushHistory(tab){
 function navigate(value){
   const query=String(value||"").trim();
   if(!query)return;
-
   if(/^https?:\/\//i.test(query)){
     loadPage(query);
   }else if(/^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?(\/.*)?$/i.test(query)&&!query.includes(" ")){
@@ -551,11 +742,9 @@ function loadPage(value,addHistory=true){
 
   const tab=currentTab();
   if(!tab)return;
-
   tab.url=url;
   tab.title=new URL(url).hostname.replace(/^www\./,"");
   tab.mode="page";
-
   if(addHistory)pushHistory(tab);
   renderTabs();
   showTab();
@@ -564,7 +753,6 @@ function loadPage(value,addHistory=true){
 async function searchWeb(query,addHistory=true){
   const tab=currentTab();
   if(!tab)return;
-
   tab.query=query;
   tab.url="";
   tab.title="Search";
@@ -584,10 +772,8 @@ async function searchWeb(query,addHistory=true){
       headers:{"Accept":"application/json"}
     });
     const data=await response.json();
-
     if(!response.ok)throw new Error(data.error||"Search service unavailable.");
     if(tabs[activeTab]!==tab)return;
-
     tab.results=Array.isArray(data.results)?data.results:[];
     $("resultsHeading").textContent="Results for: "+query;
     renderSearchResults(tab.results);
@@ -604,12 +790,8 @@ async function searchWeb(query,addHistory=true){
 function renderSearchResults(results){
   const area=$("resultsList");
   area.innerHTML="";
-
   if(!results.length){
-    const empty=document.createElement("div");
-    empty.className="empty-state";
-    empty.textContent="No results were returned. Try another search.";
-    area.appendChild(empty);
+    area.innerHTML='<div class="empty-state">No results were returned. Try another search.</div>';
     return;
   }
 
@@ -622,25 +804,20 @@ function renderSearchResults(results){
 
     const card=document.createElement("article");
     card.className="result-card";
-
     const heading=document.createElement("h3");
     heading.textContent=item.title||url.hostname;
-
     const snippet=document.createElement("p");
     snippet.textContent=item.snippet||"";
-
     const link=document.createElement("a");
     link.href=url.href;
     link.textContent=url.hostname+url.pathname;
     link.target="_blank";
     link.rel="noopener noreferrer";
-
     const visit=document.createElement("button");
     visit.className="small-button";
     visit.textContent="View inside Savnac";
     visit.style.marginTop="12px";
     visit.onclick=()=>loadPage(url.href);
-
     card.append(heading,snippet,link,document.createElement("br"),visit);
     area.appendChild(card);
   });
@@ -649,13 +826,11 @@ function renderSearchResults(results){
 function goHome(){
   const tab=currentTab();
   if(!tab)return;
-
   tab.url="";
   tab.title="New Tab";
   tab.mode="home";
   tab.query="";
   tab.results=[];
-
   pushHistory(tab);
   renderTabs();
   showTab();
@@ -682,47 +857,31 @@ function restoreHistory(tab){
   tab.mode=item.mode;
   tab.query=item.query||"";
   tab.results=[];
-
-  if(item.mode==="results"){
-    renderTabs();
-    searchWeb(tab.query,false);
-  }else{
-    renderTabs();
-    showTab();
-  }
+  renderTabs();
+  if(item.mode==="results")searchWeb(tab.query,false);
+  else showTab();
 }
 
 function reloadPage(){
   const tab=currentTab();
   if(!tab)return;
-
-  if(tab.mode==="page"){
-    $("pageFrame").src=tab.url;
-  }else if(tab.mode==="results"){
-    searchWeb(tab.query,false);
-  }
+  if(tab.mode==="page")$("pageFrame").src=tab.url;
+  else if(tab.mode==="results")searchWeb(tab.query,false);
 }
 
 function openCurrent(){
   const tab=currentTab();
   if(!tab||!tab.url)return;
-
   const opened=window.open(tab.url,"_blank","noopener,noreferrer");
   if(!opened)alert("Your browser blocked the new tab.");
 }
 
 function addBookmark(){
   const tab=currentTab();
-  if(!tab||!tab.url){
-    alert("Open a website before bookmarking it.");
-    return;
-  }
-
+  if(!tab||!tab.url){alert("Open a website before bookmarking it.");return}
   if(bookmarks.some(item=>item.url===tab.url)){
-    alert("This website is already bookmarked.");
-    return;
+    alert("This website is already bookmarked.");return;
   }
-
   bookmarks.push({title:tab.title,url:tab.url});
   saveData();
   renderBookmarks();
@@ -731,29 +890,25 @@ function addBookmark(){
 function renderBookmarks(){
   const area=$("bookmarks");
   area.innerHTML="";
-
   bookmarks.forEach((item,index)=>{
     const button=document.createElement("button");
-    button.textContent="☆ "+item.title;
+    button.textContent="☆  "+item.title;
     button.title="Open "+item.url;
     button.onclick=()=>loadPage(item.url);
-
-    button.oncontextmenu=event=>{
-      event.preventDefault();
+    button.oncontextmenu=e=>{
+      e.preventDefault();
       if(confirm("Remove this bookmark?")){
         bookmarks.splice(index,1);
         saveData();
         renderBookmarks();
       }
     };
-
     area.appendChild(button);
   });
-
   if(!bookmarks.length){
     const label=document.createElement("span");
-    label.textContent="Your bookmarks will appear here";
-    label.style.cssText="color:var(--muted);font-size:11px;padding:7px";
+    label.textContent="No bookmarks yet";
+    label.style.cssText="color:var(--muted);font-size:10px;padding:7px";
     area.appendChild(label);
   }
 }
@@ -761,36 +916,25 @@ function renderBookmarks(){
 function showHistory(){
   hidePages();
   $("historyPage").style.display="block";
-
   const area=$("historyList");
   area.innerHTML="";
-
   if(!browsingHistory.length){
     area.innerHTML='<div class="empty-state">No browsing history yet.</div>';
     return;
   }
-
   browsingHistory.forEach(item=>{
     const card=document.createElement("article");
     card.className="result-card";
-
     const heading=document.createElement("h3");
     heading.textContent=item.title;
-
     const detail=document.createElement("p");
     detail.textContent=item.url||("Search: "+item.query);
-
     const time=document.createElement("p");
     time.textContent=item.time;
-
     const open=document.createElement("button");
     open.className="small-button";
     open.textContent="Open again";
-    open.onclick=()=>{
-      if(item.url)loadPage(item.url);
-      else searchWeb(item.query);
-    };
-
+    open.onclick=()=>item.url?loadPage(item.url):searchWeb(item.query);
     card.append(heading,detail,time,open);
     area.appendChild(card);
   });
@@ -803,9 +947,56 @@ function clearHistory(){
   showHistory();
 }
 
-function toggleTheme(){
-  alert("The dark Savnac theme is currently active.");
+function clearBookmarks(){
+  if(!confirm("Clear all bookmarks?"))return;
+  bookmarks=[];
+  saveData();
+  renderBookmarks();
 }
+
+function showSettings(){
+  hidePages();
+  $("settingsPage").style.display="block";
+  $("settingsNav").classList.add("selected");
+  updateThemeToggle();
+}
+
+function showAccount(){
+  hidePages();
+  $("accountPage").style.display="block";
+  $("accountNav").classList.add("selected");
+  $("accountMessage").textContent="";
+}
+
+function updateThemeToggle(){
+  $("themeToggle").classList.toggle("on",document.body.classList.contains("light"));
+}
+
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  localStorage.setItem(
+    "savnacTheme",
+    document.body.classList.contains("light")?"light":"dark"
+  );
+  updateThemeToggle();
+}
+
+function switchAccountMode(){
+  accountMode=accountMode==="signin"?"signup":"signin";
+  const signup=accountMode==="signup";
+  $("accountHeading").textContent=signup?"Create your account":"Welcome to Savnac";
+  $("accountSubtitle").textContent=signup?"Create a Savnac account":"Sign in to your Savnac account";
+  $("accountSubmit").textContent=signup?"Create account":"Sign in";
+  $("accountSwitch").textContent=signup?"Already have an account? Sign in":"Create an account";
+  $("accountPassword").autocomplete=signup?"new-password":"current-password";
+  $("accountMessage").textContent="";
+}
+
+$("accountForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  $("accountMessage").textContent=
+    "Sign-in is not connected yet. A secure authentication backend must be added before accounts can be created or verified.";
+});
 
 $("addressForm").addEventListener("submit",event=>{
   event.preventDefault();
@@ -839,7 +1030,12 @@ try{
   browsingHistory=[];
 }
 
+if(localStorage.getItem("savnacTheme")==="light"){
+  document.body.classList.add("light");
+}
+
 renderBookmarks();
+updateThemeToggle();
 makeTab();
 </script>
 
