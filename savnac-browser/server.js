@@ -8,7 +8,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(helmet());
-app.use(express.static("savnac-browser/public"));
+app.use(express.static("public"));
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", name: "Savnac Browser" });
