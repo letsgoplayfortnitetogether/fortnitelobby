@@ -197,7 +197,6 @@ body.light .side-address input{color:#222}
   <div class="side-bottom">
     <div class="side-label">Savnac</div>
 
-    <!-- ONLY CHANGE: AI now opens ai.html inside the existing viewer -->
     <button class="side-link" onclick="openAI()">
       <span class="side-icon">✣</span> AI
     </button>
@@ -322,13 +321,15 @@ const $=id=>document.getElementById(id);
 let tabs=[],activeTab=0,bookmarks=[],browsingHistory=[],accountMode="signin";
 function currentTab(){return tabs[activeTab]}
 
-/* ADDED: Opens ai.html inside Savnac's existing page viewer */
+/* Opens ai.html inside Savnac's existing viewer */
 function openAI(){
   const tab=currentTab();
   if(!tab)return;
-  tab.url="ai.html";
+
+  tab.url=new URL("ai.html",window.location.href).href;
   tab.title="Savnac AI";
   tab.mode="page";
+
   pushHistory(tab);
   renderTabs();
   showTab();
