@@ -122,56 +122,24 @@ footer { text-align:center; color:var(--muted); padding:30px; font-size:13px; }
 
 <footer>Powered by Savnac Browser</footer>
 
+
 <script>
 const form = document.getElementById("searchForm");
 const input = document.getElementById("searchInput");
-const results = document.getElementById("results");
-const status = document.getElementById("status");
 
 document.getElementById("themeButton").onclick = () => {
   document.body.classList.toggle("light");
 };
 
-form.addEventListener("submit", async (event) => {
+form.addEventListener("submit", (event) => {
   event.preventDefault();
+
   const query = input.value.trim();
+
   if (!query) return;
 
-  results.replaceChildren();
-  status.textContent = "Searching the web...";
-
-  try {
-    const response = await fetch("/api/search?q=" + encodeURIComponent(query));
-    const data = await response.json();
-
-    if (!response.ok) throw new Error(data.error || "Search failed.");
-
-    if (!data.results || data.results.length === 0) {
-      status.textContent = "No results found. Try another search.";
-      return;
-    }
-
-    status.textContent = "Search results for: " + query;
-
-    data.results.forEach(item => {
-      const card = document.createElement("article");
-      card.className = "result";
-
-      const link = document.createElement("a");
-      link.href = item.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = item.title;
-
-      const description = document.createElement("p");
-      description.textContent = item.snippet || item.url;
-
-      card.append(link, description);
-      results.append(card);
-    });
-  } catch (error) {
-    status.textContent = error.message || "Something went wrong. Try again.";
-  }
+  window.location.href =
+    "https://duckduckgo.com/?q=" + encodeURIComponent(query);
 });
 </script>
 </body>
