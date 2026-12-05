@@ -8,139 +8,433 @@
 <style>
 :root {
   --bg:#100c04;
-  --panel:#211909;
-  --text:#fff4d6;
-  --muted:#b9a77e;
-  --gold:#e9b949;
-  --border:#493719;
+  --panel:#21190b;
+  --panel2:#30230d;
+  --gold:#e5ad35;
+  --text:#fff5df;
+  --muted:#b9a987;
+  --border:#59431c;
 }
 body.light {
-  --bg:#f5edda;
+  --bg:#f4eddf;
   --panel:#fffaf0;
-  --text:#2c2414;
-  --muted:#776b54;
-  --gold:#a87513;
-  --border:#dfd0ad;
+  --panel2:#e9dcc2;
+  --gold:#9b6810;
+  --text:#241a0b;
+  --muted:#74664f;
+  --border:#cdb98e;
 }
 * { box-sizing:border-box; }
 body {
   margin:0;
-  min-height:100vh;
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
-  transition:.2s;
+  min-height:100vh;
 }
 header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px 6%;
+  padding:18px;
+  text-align:center;
+  background:var(--panel);
   border-bottom:1px solid var(--border);
 }
-.logo { color:var(--gold); font-size:23px; font-weight:900; letter-spacing:2px; }
-button {
-  cursor:pointer;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:11px 16px;
-  background:var(--panel);
-  color:var(--text);
+.logo {
+  color:var(--gold);
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:3px;
 }
-main {
-  width:min(760px,92%);
-  margin:13vh auto 50px;
-  text-align:center;
+.subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
 }
-h1 { font-size:clamp(38px,8vw,66px); margin:0 0 10px; }
-h1 span { color:var(--gold); }
-.subtitle { color:var(--muted); margin-bottom:35px; }
-.search {
+.toolbar {
   display:flex;
-  gap:8px;
-  padding:8px;
-  border:1px solid var(--border);
+  gap:7px;
+  padding:12px;
   background:var(--panel);
-  border-radius:15px;
+  flex-wrap:wrap;
+  align-items:center;
 }
-input {
-  min-width:0;
-  flex:1;
-  padding:13px;
-  border:0;
-  outline:0;
-  background:transparent;
+button {
+  background:var(--panel2);
   color:var(--text);
-  font-size:16px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:11px 13px;
+  font-size:15px;
+  cursor:pointer;
 }
-.search button {
+button:hover {
+  border-color:var(--gold);
+}
+button:disabled { opacity:.4; }
+.address {
+  flex:1;
+  min-width:150px;
+  display:flex;
+  gap:6px;
+}
+.address input {
+  width:100%;
+  min-width:0;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:12px;
+  font-size:15px;
+  outline:none;
+}
+.go {
   background:var(--gold);
-  color:#211707;
-  border:0;
+  color:#171006;
   font-weight:bold;
 }
-#status { color:var(--muted); margin:25px 0; }
-.result {
-  text-align:left;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:17px;
-  margin:13px 0;
+.tabs {
+  display:flex;
+  gap:6px;
+  padding:9px;
+  overflow-x:auto;
+  background:var(--bg);
 }
-.result a { color:var(--gold); font-size:18px; font-weight:bold; text-decoration:none; }
-.result a:hover { text-decoration:underline; }
-.result p { color:var(--muted); line-height:1.5; overflow-wrap:anywhere; }
-footer { text-align:center; color:var(--muted); padding:30px; font-size:13px; }
-@media(max-width:500px) {
-  header { padding:15px 4%; }
-  .search { flex-wrap:wrap; }
-  .search button { width:100%; }
-  main { margin-top:10vh; }
+.tab {
+  white-space:nowrap;
+  max-width:190px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.tab.active {
+  border-color:var(--gold);
+  background:var(--panel);
+}
+.tab-close {
+  padding:3px 6px;
+  margin-left:5px;
+}
+.bookmarks {
+  display:flex;
+  gap:7px;
+  padding:8px 12px;
+  overflow-x:auto;
+  border-bottom:1px solid var(--border);
+}
+.bookmarks button { white-space:nowrap; }
+main {
+  padding:14px;
+}
+.home {
+  max-width:650px;
+  margin:65px auto;
+  text-align:center;
+}
+.home h1 {
+  color:var(--gold);
+  font-size:35px;
+}
+.home p { color:var(--muted); }
+.home input {
+  width:100%;
+  padding:16px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  font-size:16px;
+  margin:12px 0;
+}
+.frame-wrap {
+  display:none;
+  height:calc(100vh - 235px);
+  min-height:400px;
+  background:white;
+  border-radius:10px;
+  overflow:hidden;
+  position:relative;
+}
+iframe {
+  width:100%;
+  height:100%;
+  border:0;
+  background:white;
+}
+.frame-help {
+  padding:10px;
+  background:var(--panel);
+  color:var(--muted);
+  font-size:12px;
+}
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:20px;
+}
+@media(max-width:600px) {
+  .toolbar { gap:5px; }
+  button { padding:10px; }
+  .frame-wrap { height:calc(100vh - 255px); }
+  .home { margin:35px auto; }
 }
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">SAVNAC</div>
-  <button id="themeButton">☀️ / 🌙 Theme</button>
+  <div class="logo">SAVNAC BROWSER</div>
+  <div class="subtitle">A browser experience made by Savnac</div>
 </header>
 
-<main>
-  <h1>Savnac <span>Browser</span></h1>
-  <div class="subtitle">Explore the web. Discover something great.</div>
+<div class="toolbar">
+  <button onclick="goBack()" title="Back">←</button>
+  <button onclick="goForward()" title="Forward">→</button>
+  <button onclick="goHome()" title="Home">⌂</button>
 
-  <form class="search" id="searchForm">
-    <input id="searchInput" type="search"
-      placeholder="Search anything..." autocomplete="off" required>
-    <button type="submit">Search</button>
+  <form class="address" id="addressForm">
+    <input id="addressInput" placeholder="Search or enter a website address..." autocomplete="off">
+    <button class="go" type="submit">Go</button>
   </form>
 
-  <div id="status">Search the web with Savnac.</div>
-  <section id="results"></section>
+  <button onclick="addBookmark()">☆</button>
+  <button onclick="openCurrent()">↗</button>
+  <button onclick="toggleTheme()">☼</button>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div class="bookmarks" id="bookmarks"></div>
+
+<main>
+  <div class="home" id="home">
+    <h1>Welcome to Savnac</h1>
+    <p>Search the web or enter a website below.</p>
+    <form id="homeForm">
+      <input id="homeInput" placeholder="What are you looking for?">
+      <button class="go" type="submit">Search the Web</button>
+    </form>
+  </div>
+
+  <div class="frame-wrap" id="frameWrap">
+    <iframe id="browserFrame" title="Website viewer"></iframe>
+  </div>
+  <div class="frame-help" id="frameHelp" style="display:none">
+    Some websites do not allow themselves to be displayed inside Savnac.
+    If the page is blank, tap ↗ to open it in a new browser tab.
+  </div>
 </main>
 
-<footer>Powered by Savnac Browser</footer>
-
+<footer>
+  Savnac Browser · External websites remain subject to network and school rules.
+</footer>
 
 <script>
-const form = document.getElementById("searchForm");
-const input = document.getElementById("searchInput");
+const tabs = [];
+let activeTab = 0;
+let bookmarks = [];
 
-document.getElementById("themeButton").onclick = () => {
+const frame = document.getElementById("browserFrame");
+const address = document.getElementById("addressInput");
+const home = document.getElementById("home");
+const frameWrap = document.getElementById("frameWrap");
+const frameHelp = document.getElementById("frameHelp");
+
+function makeTab() {
+  tabs.push({
+    title:"New Tab",
+    url:"",
+    history:[],
+    position:-1
+  });
+  activeTab = tabs.length - 1;
+  renderTabs();
+  showTab();
+}
+
+function renderTabs() {
+  const area = document.getElementById("tabs");
+  area.innerHTML = "";
+
+  tabs.forEach((tab,index) => {
+    const button = document.createElement("button");
+    button.className = "tab" + (index === activeTab ? " active" : "");
+    button.textContent = tab.title;
+    button.onclick = () => {
+      activeTab = index;
+      renderTabs();
+      showTab();
+    };
+
+    const close = document.createElement("button");
+    close.className = "tab-close";
+    close.textContent = "×";
+    close.onclick = (event) => {
+      event.stopPropagation();
+      closeTab(index);
+    };
+
+    button.appendChild(close);
+    area.appendChild(button);
+  });
+
+  const add = document.createElement("button");
+  add.textContent = "+";
+  add.onclick = makeTab;
+  area.appendChild(add);
+}
+
+function closeTab(index) {
+  if (tabs.length === 1) {
+    tabs[0] = {
+      title:"New Tab",
+      url:"",
+      history:[],
+      position:-1
+    };
+    activeTab = 0;
+  } else {
+    tabs.splice(index,1);
+    if (activeTab >= tabs.length) activeTab = tabs.length - 1;
+    else if (index < activeTab) activeTab--;
+  }
+  renderTabs();
+  showTab();
+}
+
+function showTab() {
+  const tab = tabs[activeTab];
+  if (!tab || !tab.url) {
+    home.style.display = "block";
+    frameWrap.style.display = "none";
+    frameHelp.style.display = "none";
+    address.value = "";
+    return;
+  }
+
+  home.style.display = "none";
+  frameWrap.style.display = "block";
+  frameHelp.style.display = "block";
+  address.value = tab.url;
+  frame.src = tab.url;
+}
+
+function navigate(value) {
+  let url = value.trim();
+  if (!url) return;
+
+  if (!/^https?:\/\//i.test(url)) {
+    if (url.includes(".") && !url.includes(" ")) {
+      url = "https://" + url;
+    } else {
+      url = "https://duckduckgo.com/?q=" + encodeURIComponent(url);
+    }
+  }
+
+  try {
+    const parsed = new URL(url);
+    if (!["http:","https:"].includes(parsed.protocol)) return;
+    url = parsed.href;
+  } catch {
+    alert("Please enter a valid website or search.");
+    return;
+  }
+
+  const tab = tabs[activeTab];
+  tab.history = tab.history.slice(0,tab.position + 1);
+  tab.history.push(url);
+  tab.position++;
+  tab.url = url;
+  tab.title = new URL(url).hostname;
+  renderTabs();
+  showTab();
+}
+
+function goBack() {
+  const tab = tabs[activeTab];
+  if (tab.position > 0) {
+    tab.position--;
+    tab.url = tab.history[tab.position];
+    showTab();
+  }
+}
+
+function goForward() {
+  const tab = tabs[activeTab];
+  if (tab.position < tab.history.length - 1) {
+    tab.position++;
+    tab.url = tab.history[tab.position];
+    showTab();
+  }
+}
+
+function goHome() {
+  const tab = tabs[activeTab];
+  tab.url = "";
+  tab.title = "New Tab";
+  tab.history = [];
+  tab.position = -1;
+  renderTabs();
+  showTab();
+}
+
+function openCurrent() {
+  const url = tabs[activeTab].url;
+  if (url) window.open(url,"_blank","noopener");
+}
+
+function addBookmark() {
+  const tab = tabs[activeTab];
+  if (!tab.url) {
+    alert("Open a website first.");
+    return;
+  }
+  if (!bookmarks.some(item => item.url === tab.url)) {
+    bookmarks.push({title:tab.title,url:tab.url});
+    localStorage.setItem("savnacBookmarks",JSON.stringify(bookmarks));
+    renderBookmarks();
+  }
+}
+
+function renderBookmarks() {
+  const area = document.getElementById("bookmarks");
+  area.innerHTML = "";
+  bookmarks.forEach(item => {
+    const button = document.createElement("button");
+    button.textContent = "☆ " + item.title;
+    button.onclick = () => navigate(item.url);
+    area.appendChild(button);
+  });
+}
+
+function toggleTheme() {
   document.body.classList.toggle("light");
-};
+  localStorage.setItem(
+    "savnacTheme",
+    document.body.classList.contains("light") ? "light" : "dark"
+  );
+}
 
-form.addEventListener("submit", (event) => {
+document.getElementById("addressForm").addEventListener("submit",event => {
   event.preventDefault();
-
-  const query = input.value.trim();
-
-  if (!query) return;
-
-  window.location.href =
-    "https://duckduckgo.com/?q=" + encodeURIComponent(query);
+  navigate(address.value);
 });
+
+document.getElementById("homeForm").addEventListener("submit",event => {
+  event.preventDefault();
+  navigate(document.getElementById("homeInput").value);
+});
+
+try {
+  bookmarks = JSON.parse(localStorage.getItem("savnacBookmarks") || "[]");
+} catch {
+  bookmarks = [];
+}
+
+if (localStorage.getItem("savnacTheme") === "light") {
+  document.body.classList.add("light");
+}
+
+renderBookmarks();
+makeTab();
 </script>
 </body>
 </html>
