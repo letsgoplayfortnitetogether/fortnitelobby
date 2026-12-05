@@ -9,377 +9,157 @@
 
 <style>
 :root{
-  --bg:#07070b;
-  --sidebar:#09090d;
-  --panel:#14141b;
-  --panel2:#1c1c26;
-  --text:#f7f6fb;
-  --muted:#92919f;
-  --border:rgba(255,255,255,.10);
-  --purple:#8b4dff;
-  --purple2:#6525db;
+  --bg:#07070b;--sidebar:#09090d;--panel:#14141b;
+  --panel2:#1c1c26;--text:#f7f6fb;--muted:#92919f;
+  --border:rgba(255,255,255,.10);--purple:#8b4dff;--purple2:#6525db;
 }
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{
-  display:flex;background:var(--bg);color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-}
+body{display:flex;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{
-  outline:2px solid var(--purple);outline-offset:2px
-}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
 
 /* SIDEBAR */
-.sidebar{
-  width:255px;min-width:255px;height:100dvh;
-  display:flex;flex-direction:column;
-  padding:12px 10px;
-  background:var(--sidebar);
-  border-right:1px solid var(--border);
-  z-index:5;
-}
-.brand{
-  display:flex;align-items:center;gap:10px;
-  padding:9px 10px 17px;
-}
-.brand-logo{
-  display:grid;place-items:center;
-  width:34px;height:34px;border-radius:11px;
-  color:white;font-size:19px;font-weight:900;
-  background:linear-gradient(135deg,#a875ff,#6022cf);
-  box-shadow:0 4px 18px #6e2ad344;
-}
+.sidebar{width:255px;min-width:255px;height:100dvh;display:flex;flex-direction:column;padding:12px 10px;background:var(--sidebar);border-right:1px solid var(--border);z-index:5}
+.brand{display:flex;align-items:center;gap:10px;padding:9px 10px 17px}
+.brand-logo{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;color:white;font-size:19px;font-weight:900;background:linear-gradient(135deg,#a875ff,#6022cf);box-shadow:0 4px 18px #6e2ad344}
 .brand-name{font-size:17px;font-weight:850;letter-spacing:1px}
 .side-controls{display:flex;align-items:center;gap:5px;margin-bottom:10px}
-.side-controls button{
-  width:32px;height:31px;border:0;border-radius:8px;
-  background:transparent;color:#aaa9b5;font-size:17px;
-}
+.side-controls button{width:32px;height:31px;border:0;border-radius:8px;background:transparent;color:#aaa9b5;font-size:17px}
 .side-controls button:hover{background:var(--panel2);color:white}
 .side-spacer{flex:1}
-.side-address{
-  display:flex;align-items:center;gap:9px;
-  height:39px;padding:0 11px;
-  border-radius:11px;background:var(--panel);
-  border:1px solid var(--border);
-}
+.side-address{display:flex;align-items:center;gap:9px;height:39px;padding:0 11px;border-radius:11px;background:var(--panel);border:1px solid var(--border)}
 .side-address span{color:var(--muted)}
-.side-address input{
-  width:100%;min-width:0;border:0;outline:0;
-  background:transparent;color:var(--text);font-size:11px;
-}
+.side-address input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:11px}
 .side-address input::placeholder{color:var(--muted)}
 .side-address button{display:none}
-.side-quick{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:8px;margin:10px 0;
-}
-.side-quick button{
-  height:65px;border:1px solid var(--border);
-  border-radius:13px;background:var(--panel);
-  color:white;font-size:21px;transition:.2s;
-}
-.side-quick button:hover{
-  background:var(--panel2);border-color:#8050ca;
-  transform:translateY(-2px);
-}
+.side-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.side-quick button{height:65px;border:1px solid var(--border);border-radius:13px;background:var(--panel);color:white;font-size:21px;transition:.2s}
+.side-quick button:hover{background:var(--panel2);border-color:#8050ca;transform:translateY(-2px)}
 .side-divider{height:1px;background:var(--border);margin:2px 0 9px}
-.side-label{
-  padding:10px 10px 5px;color:#6f6e7b;
-  font-size:9px;font-weight:800;letter-spacing:1.4px;
-  text-transform:uppercase;
-}
-.side-action,.side-link{
-  display:flex;align-items:center;gap:11px;
-  width:100%;height:35px;padding:0 10px;
-  border:0;border-radius:8px;
-  background:transparent;color:#aaa9b5;
-  text-align:left;font-size:11px;
-}
-.side-action:hover,.side-link:hover{
-  background:var(--panel2);color:white;
-}
-.side-action .side-icon,.side-link .side-icon{
-  width:17px;text-align:center;font-size:15px;
-}
-#tabs{
-  display:flex;flex-direction:column;gap:4px;
-  margin-top:5px;overflow:auto;max-height:150px;
-}
-.tab{
-  display:flex;align-items:center;gap:8px;
-  width:100%;height:33px;padding:0 9px;
-  border:1px solid transparent;border-radius:8px;
-  background:transparent;color:#aaa9b5;font-size:11px;
-}
+.side-label{padding:10px 10px 5px;color:#6f6e7b;font-size:9px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.side-action,.side-link{display:flex;align-items:center;gap:11px;width:100%;height:35px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#aaa9b5;text-align:left;font-size:11px}
+.side-action:hover,.side-link:hover{background:var(--panel2);color:white}
+.side-action .side-icon,.side-link .side-icon{width:17px;text-align:center;font-size:15px}
+#tabs{display:flex;flex-direction:column;gap:4px;margin-top:5px;overflow:auto;max-height:150px}
+.tab{display:flex;align-items:center;gap:8px;width:100%;height:33px;padding:0 9px;border:1px solid transparent;border-radius:8px;background:transparent;color:#aaa9b5;font-size:11px}
 .tab.active{background:#1a1821;color:white;border-color:#292331}
-.tab-title{
-  flex:1;min-width:0;overflow:hidden;
-  text-overflow:ellipsis;white-space:nowrap;text-align:left;
-}
+.tab-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 .tab-close{border:0;background:transparent;color:#85838e}
 .add-tab{display:none}
-#bookmarks{
-  display:flex;flex-direction:column;gap:3px;
-  margin-top:5px;overflow:auto;max-height:130px;
-}
-#bookmarks button{
-  width:100%;padding:7px 10px;text-align:left;
-  border:0;border-radius:7px;background:transparent;
-  color:#aaa9b5;font-size:10px;
-}
+#bookmarks{display:flex;flex-direction:column;gap:3px;margin-top:5px;overflow:auto;max-height:130px}
+#bookmarks button{width:100%;padding:7px 10px;text-align:left;border:0;border-radius:7px;background:transparent;color:#aaa9b5;font-size:10px}
 #bookmarks button:hover{background:var(--panel2);color:white}
 #bookmarks span{font-size:10px!important}
-.side-bottom{
-  display:flex;flex-direction:column;gap:3px;
-  margin-top:auto;padding-top:10px;
-  border-top:1px solid var(--border);
-}
+.side-bottom{display:flex;flex-direction:column;gap:3px;margin-top:auto;padding-top:10px;border-top:1px solid var(--border)}
 .side-link.selected{background:#211a30;color:#c9aaff}
 
 /* MAIN AREA */
-.browser-shell{
-  flex:1;min-width:0;height:100dvh;
-  display:flex;flex-direction:column;
-  background:var(--bg);overflow:hidden;
-}
-.top-header,.navigation,.bookmark-bar,.status-bar,footer{
-  display:none!important;
-}
-.workspace{
-  flex:1;min-height:0;overflow:auto;
-  background:
-    radial-gradient(ellipse 60% 43% at 32% 0%,#46128d66,transparent 75%),
-    radial-gradient(ellipse 40% 30% at 75% 0%,#26064b44,transparent 80%),
-    var(--bg);
-}
+.browser-shell{flex:1;min-width:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+.top-header,.navigation,.bookmark-bar,.status-bar,footer{display:none!important}
+.workspace{flex:1;min-height:0;overflow:auto;background:radial-gradient(ellipse 60% 43% at 32% 0%,#46128d66,transparent 75%),radial-gradient(ellipse 40% 30% at 75% 0%,#26064b44,transparent 80%),var(--bg)}
 
 /* HOME */
-.home-page{
-  min-height:100%;height:100%;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  padding:25px;text-align:center;
-}
+.home-page{min-height:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;text-align:center}
 .home-label{display:none}
-.home-page h1{
-  margin:0 0 37px;font-size:clamp(48px,6vw,75px);
-  line-height:1;letter-spacing:-4px;font-weight:550;
-}
-.home-page h1 span{
-  display:block;width:max-content;margin:9px auto 0;
-  padding-bottom:13px;border-bottom:3px solid white;
-}
+.home-page h1{margin:0 0 37px;font-size:clamp(48px,6vw,75px);line-height:1;letter-spacing:-4px;font-weight:550}
+.home-page h1 span{display:block;width:max-content;margin:9px auto 0;padding-bottom:13px;border-bottom:3px solid white}
 .home-description{display:none}
-.search-box{
-  display:flex;align-items:center;
-  width:min(760px,90%);height:59px;padding:0 17px;
-  border:1px solid #777580;border-radius:16px;
-  background:#15151b;
-  box-shadow:0 0 0 2px #ffffff09,0 12px 40px #0004;
-  transition:.2s;
-}
-.search-box:focus-within{
-  border-color:#a77aff;
-  box-shadow:0 0 0 3px #8b4dff25;
-}
-.search-box:before{
-  content:"⌕";font-size:23px;color:#aaa;margin-right:12px;
-}
-.search-box input{
-  flex:1;min-width:0;padding:10px 0;
-  border:0;outline:0;background:transparent;
-  color:white;font-size:14px;
-}
+.search-box{display:flex;align-items:center;width:min(760px,90%);height:59px;padding:0 17px;border:1px solid #777580;border-radius:16px;background:#15151b;box-shadow:0 0 0 2px #ffffff09,0 12px 40px #0004;transition:.2s}
+.search-box:focus-within{border-color:#a77aff;box-shadow:0 0 0 3px #8b4dff25}
+.search-box:before{content:"⌕";font-size:23px;color:#aaa;margin-right:12px}
+.search-box input{flex:1;min-width:0;padding:10px 0;border:0;outline:0;background:transparent;color:white;font-size:14px}
 .search-box input::placeholder{color:#888792}
 .search-box button{display:none}
 .section-heading,.shortcuts{display:none}
 
 /* GENERAL PAGES */
-.content-page{
-  display:none;min-height:100%;padding:27px;
-}
-.page-heading{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;margin-bottom:20px;
-}
+.content-page{display:none;min-height:100%;padding:27px}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
 .page-heading h2{margin:0;font-size:22px;font-weight:750}
 .page-heading p{margin:6px 0 0;color:var(--muted);font-size:12px}
-.small-button{
-  padding:9px 13px;border:1px solid var(--border);
-  border-radius:9px;background:var(--panel);
-  color:var(--text);font-size:11px;
-}
+.small-button{padding:9px 13px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--text);font-size:11px}
 .small-button:hover{border-color:var(--purple);background:var(--panel2)}
-.viewer-notice{
-  padding:11px;margin-bottom:10px;
-  border:1px solid var(--border);border-radius:9px;
-  background:var(--panel);color:var(--muted);font-size:11px;
-}
-.viewer-frame{
-  display:none;width:100%;height:calc(100% - 90px);
-  min-height:250px;border:1px solid var(--border);
-  border-radius:10px;background:white;
-}
+.viewer-notice{padding:11px;margin-bottom:10px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--muted);font-size:11px}
+.viewer-frame{display:none;width:100%;height:calc(100% - 90px);min-height:250px;border:1px solid var(--border);border-radius:10px;background:white}
 .results-list{display:grid;gap:10px}
-.result-card{
-  padding:16px;border:1px solid var(--border);
-  border-radius:12px;background:#121218;
-}
+.result-card{padding:16px;border:1px solid var(--border);border-radius:12px;background:#121218}
 .result-card h3{margin:0 0 7px;color:white;font-size:14px}
 .result-card p{color:#aaa;font-size:12px;line-height:1.5}
 .result-card a{color:#b995ff;font-size:11px;overflow-wrap:anywhere}
-.empty-state{
-  padding:30px;color:var(--muted);text-align:center;
-  border:1px dashed #383542;border-radius:12px;
-}
+.empty-state{padding:30px;color:var(--muted);text-align:center;border:1px dashed #383542;border-radius:12px}
 
 /* SETTINGS */
-.settings-layout{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;max-width:900px;
-}
-.settings-card{
-  padding:18px;border:1px solid var(--border);
-  border-radius:13px;background:#121218;
-}
+.settings-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:900px}
+.settings-card{padding:18px;border:1px solid var(--border);border-radius:13px;background:#121218}
 .settings-card h3{margin:0 0 7px;font-size:14px}
 .settings-card p{margin:0 0 15px;color:var(--muted);font-size:11px;line-height:1.5}
-.setting-row{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;padding:11px 0;border-top:1px solid var(--border);
-  font-size:12px;
-}
-.setting-row select{
-  max-width:130px;padding:7px;
-  border:1px solid var(--border);border-radius:8px;
-  background:var(--panel2);color:white;font-size:11px;
-}
-.toggle{
-  width:40px;height:23px;border:0;border-radius:20px;
-  background:#444;position:relative;
-}
-.toggle:after{
-  content:"";position:absolute;top:3px;left:3px;
-  width:17px;height:17px;border-radius:50%;
-  background:white;transition:.2s;
-}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--border);font-size:12px}
+.setting-row select{max-width:130px;padding:7px;border:1px solid var(--border);border-radius:8px;background:var(--panel2);color:white;font-size:11px}
+.toggle{width:40px;height:23px;border:0;border-radius:20px;background:#444;position:relative}
+.toggle:after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:white;transition:.2s}
 .toggle.on{background:var(--purple)}
 .toggle.on:after{left:20px}
-.danger-button{
-  padding:9px 12px;border:1px solid #8e424b;
-  border-radius:8px;background:#3a171d;color:#ffb8c0;
-  font-size:11px;
-}
+.danger-button{padding:9px 12px;border:1px solid #8e424b;border-radius:8px;background:#3a171d;color:#ffb8c0;font-size:11px}
 
 /* ACCOUNT */
-.account-wrap{
-  width:min(430px,100%);margin:30px auto;
-}
-.account-card{
-  padding:27px;border:1px solid var(--border);
-  border-radius:17px;background:#121218;
-  box-shadow:0 15px 45px #0005;
-}
-.account-logo{
-  display:grid;place-items:center;
-  width:46px;height:46px;margin:0 auto 15px;
-  border-radius:14px;background:linear-gradient(135deg,#a875ff,#6022cf);
-  font-size:22px;font-weight:900;
-}
+.account-wrap{width:min(430px,100%);margin:30px auto}
+.account-card{padding:27px;border:1px solid var(--border);border-radius:17px;background:#121218;box-shadow:0 15px 45px #0005}
+.account-logo{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 15px;border-radius:14px;background:linear-gradient(135deg,#a875ff,#6022cf);font-size:22px;font-weight:900}
 .account-card h2{text-align:center;margin:0 0 7px;font-size:22px}
 .account-subtitle{text-align:center;color:var(--muted);font-size:11px;margin:0 0 23px}
-.account-card label{
-  display:block;margin:13px 0 6px;
-  color:#c5c2cf;font-size:11px;font-weight:650;
-}
-.account-card input{
-  width:100%;height:42px;padding:0 12px;
-  border:1px solid var(--border);border-radius:9px;
-  background:#1a1a22;color:white;font-size:12px;
-}
+.account-card label{display:block;margin:13px 0 6px;color:#c5c2cf;font-size:11px;font-weight:650}
+.account-card input{width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:9px;background:#1a1a22;color:white;font-size:12px}
 .account-card input::placeholder{color:#777580}
-.primary-button{
-  width:100%;height:42px;margin-top:18px;
-  border:0;border-radius:9px;
-  background:linear-gradient(135deg,#a875ff,#6829d8);
-  color:white;font-size:12px;font-weight:800;
-}
+.primary-button{width:100%;height:42px;margin-top:18px;border:0;border-radius:9px;background:linear-gradient(135deg,#a875ff,#6829d8);color:white;font-size:12px;font-weight:800}
 .primary-button:hover{filter:brightness(1.12)}
-.account-switch{
-  display:block;margin:15px auto 0;
-  border:0;background:transparent;color:#bd9aff;
-  font-size:11px;
-}
-.account-note{
-  margin-top:16px;padding:11px;
-  border:1px solid #624b89;border-radius:9px;
-  background:#261b37;color:#c9b4eb;
-  font-size:10px;line-height:1.5;
-}
-#accountMessage{
-  margin-top:12px;color:#e5b9ff;
-  font-size:11px;line-height:1.5;
-}
+.account-switch{display:block;margin:15px auto 0;border:0;background:transparent;color:#bd9aff;font-size:11px}
+.account-note{margin-top:16px;padding:11px;border:1px solid #624b89;border-radius:9px;background:#261b37;color:#c9b4eb;font-size:10px;line-height:1.5}
+#accountMessage{margin-top:12px;color:#e5b9ff;font-size:11px;line-height:1.5}
 
 /* LIGHT THEME */
-body.light{
-  --bg:#eeeaf5;
-  --sidebar:#f7f5fa;
-  --panel:#ffffff;
-  --panel2:#e9e4f0;
-  --text:#24202c;
-  --muted:#777181;
-  --border:rgba(50,35,75,.16);
-}
-body.light .workspace{
-  background:radial-gradient(ellipse at 35% 0%,#d9c5ff,transparent 65%),var(--bg);
-}
+body.light{--bg:#eeeaf5;--sidebar:#f7f5fa;--panel:#ffffff;--panel2:#e9e4f0;--text:#24202c;--muted:#777181;--border:rgba(50,35,75,.16)}
+body.light .workspace{background:radial-gradient(ellipse at 35% 0%,#d9c5ff,transparent 65%),var(--bg)}
 body.light .home-page h1{color:#292033}
 body.light .home-page h1 span{border-color:#292033}
 body.light .search-box{background:white;border-color:#c9c1d4}
 body.light .search-box input{color:#222}
-body.light .settings-card,
-body.light .account-card,
-body.light .result-card{background:#fff;color:#24202c}
+body.light .settings-card,body.light .account-card,body.light .result-card{background:#fff;color:#24202c}
 body.light .result-card h3{color:#292033}
-body.light .account-card input,
-body.light .setting-row select{background:#f4f1f8;color:#222}
+body.light .account-card input,body.light .setting-row select{background:#f4f1f8;color:#222}
 body.light .side-address{background:white}
 body.light .side-address input{color:#222}
 
 /* MOBILE */
 @media(max-width:700px){
-  .sidebar{width:195px;min-width:195px;padding:8px 7px}
-  .brand{padding:7px 6px 12px}
-  .brand-name{font-size:15px}
-  .side-quick button{height:54px}
-  .home-page h1{font-size:48px;letter-spacing:-3px;margin-bottom:30px}
-  .search-box{width:100%;height:52px}
-  .search-box input{font-size:12px}
-  .content-page{padding:15px}
-  .settings-layout{grid-template-columns:1fr}
-  .account-wrap{margin:10px auto}
+.sidebar{width:195px;min-width:195px;padding:8px 7px}
+.brand{padding:7px 6px 12px}
+.brand-name{font-size:15px}
+.side-quick button{height:54px}
+.home-page h1{font-size:48px;letter-spacing:-3px;margin-bottom:30px}
+.search-box{width:100%;height:52px}
+.search-box input{font-size:12px}
+.content-page{padding:15px}
+.settings-layout{grid-template-columns:1fr}
+.account-wrap{margin:10px auto}
 }
 @media(max-width:430px){
-  .sidebar{width:150px;min-width:150px;padding:6px 5px}
-  .brand-logo{width:29px;height:29px}
-  .brand-name{font-size:13px}
-  .side-address{padding:0 6px}
-  .side-address input{font-size:9px}
-  .side-quick{gap:4px}
-  .side-quick button{height:43px}
-  .side-link,.side-action{font-size:10px;padding:0 6px;gap:7px}
-  .home-page h1{font-size:38px}
-  .account-card{padding:18px}
+.sidebar{width:150px;min-width:150px;padding:6px 5px}
+.brand-logo{width:29px;height:29px}
+.brand-name{font-size:13px}
+.side-address{padding:0 6px}
+.side-address input{font-size:9px}
+.side-quick{gap:4px}
+.side-quick button{height:43px}
+.side-link,.side-action{font-size:10px;padding:0 6px;gap:7px}
+.home-page h1{font-size:38px}
+.account-card{padding:18px}
 }
 </style>
 </head>
 
 <body>
-
 <aside class="sidebar">
   <div class="brand">
     <div class="brand-logo">S</div>
@@ -407,11 +187,8 @@ body.light .side-address input{color:#222}
   </div>
 
   <div class="side-divider"></div>
-
   <div class="side-label">Workspace</div>
-  <button class="side-action" onclick="makeTab()">
-    <span class="side-icon">＋</span> New tab
-  </button>
+  <button class="side-action" onclick="makeTab()"><span class="side-icon">＋</span> New tab</button>
   <div id="tabs"></div>
 
   <div class="side-label">Bookmarks</div>
@@ -419,9 +196,12 @@ body.light .side-address input{color:#222}
 
   <div class="side-bottom">
     <div class="side-label">Savnac</div>
-    <button class="side-link" onclick="navigate('https://chatgpt.com')">
+
+    <!-- ONLY CHANGE: AI now opens ai.html inside the existing viewer -->
+    <button class="side-link" onclick="openAI()">
       <span class="side-icon">✣</span> AI
     </button>
+
     <button class="side-link" onclick="navigate('https://www.britannica.com')">
       <span class="side-icon">▣</span> Education
     </button>
@@ -441,171 +221,118 @@ body.light .side-address input{color:#222}
 </aside>
 
 <div class="browser-shell">
-  <div class="workspace">
+<div class="workspace">
 
-    <section class="home-page" id="home">
-      <div class="home-label">WELCOME</div>
-      <h1>Savnac<span>Explore more.</span></h1>
-      <p class="home-description">Your browsing space.</p>
+<section class="home-page" id="home">
+  <div class="home-label">WELCOME</div>
+  <h1>Savnac<span>Explore more.</span></h1>
+  <p class="home-description">Your browsing space.</p>
+  <form class="search-box" id="homeForm">
+    <input id="homeInput" placeholder="Search or enter URL" autocomplete="off">
+    <button type="submit">SEARCH</button>
+  </form>
+</section>
 
-      <form class="search-box" id="homeForm">
-        <input id="homeInput" placeholder="Search or enter URL" autocomplete="off">
-        <button type="submit">SEARCH</button>
-      </form>
-    </section>
-
-    <section class="content-page" id="viewer">
-      <div class="page-heading">
-        <div>
-          <h2 id="pageTitle">Website</h2>
-          <p id="pageAddress"></p>
-        </div>
-        <button class="small-button" onclick="openCurrent()">Open separately ↗</button>
-      </div>
-      <div class="viewer-notice" id="viewerNotice">
-        Some websites do not allow embedding. If a page does not load,
-        try opening it separately.
-      </div>
-      <iframe class="viewer-frame" id="pageFrame"
-        title="Savnac website viewer"
-        sandbox="allow-forms allow-scripts allow-popups allow-popups-to-escape-sandbox"
-        referrerpolicy="no-referrer"></iframe>
-    </section>
-
-    <section class="content-page" id="results">
-      <div class="page-heading">
-        <div>
-          <h2 id="resultsHeading">Search results</h2>
-          <p>Search results from Savnac</p>
-        </div>
-        <button class="small-button" onclick="goHome()">Home</button>
-      </div>
-      <div class="results-list" id="resultsList"></div>
-    </section>
-
-    <section class="content-page" id="historyPage">
-      <div class="page-heading">
-        <div>
-          <h2>Browsing history</h2>
-          <p>Your recent browsing activity</p>
-        </div>
-        <button class="small-button" onclick="clearHistory()">Clear history</button>
-      </div>
-      <div class="results-list" id="historyList"></div>
-    </section>
-
-    <section class="content-page" id="settingsPage">
-      <div class="page-heading">
-        <div>
-          <h2>Settings</h2>
-          <p>Customize your Savnac experience</p>
-        </div>
-        <button class="small-button" onclick="goHome()">Home</button>
-      </div>
-
-      <div class="settings-layout">
-        <div class="settings-card">
-          <h3>Appearance</h3>
-          <p>Change how Savnac looks.</p>
-          <div class="setting-row">
-            <span>Light theme</span>
-            <button class="toggle" id="themeToggle" onclick="toggleTheme()"></button>
-          </div>
-        </div>
-
-        <div class="settings-card">
-          <h3>Browsing</h3>
-          <p>Manage your browsing preferences.</p>
-          <div class="setting-row">
-            <span>Homepage</span>
-            <span style="color:var(--muted)">Savnac</span>
-          </div>
-          <div class="setting-row">
-            <span>Search service</span>
-            <span style="color:var(--muted)">Savnac Search</span>
-          </div>
-        </div>
-
-        <div class="settings-card">
-          <h3>Privacy and data</h3>
-          <p>Manage locally saved browser information.</p>
-          <div class="setting-row">
-            <span>Browsing history</span>
-            <button class="small-button" onclick="clearHistory()">Clear</button>
-          </div>
-          <div class="setting-row">
-            <span>Bookmarks</span>
-            <button class="small-button" onclick="clearBookmarks()">Clear</button>
-          </div>
-        </div>
-
-        <div class="settings-card">
-          <h3>About Savnac</h3>
-          <p>Your personal browsing space.</p>
-          <div class="setting-row">
-            <span>Application</span>
-            <span style="color:var(--muted)">Savnac</span>
-          </div>
-          <div class="setting-row">
-            <span>Version</span>
-            <span style="color:var(--muted)">1.0</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="content-page" id="accountPage">
-      <div class="account-wrap">
-        <div class="account-card">
-          <div class="account-logo">S</div>
-          <h2 id="accountHeading">Welcome to Savnac</h2>
-          <p class="account-subtitle" id="accountSubtitle">
-            Sign in to your Savnac account
-          </p>
-
-          <form id="accountForm">
-            <label for="accountEmail">Email address</label>
-            <input id="accountEmail" type="email"
-              placeholder="you@example.com" autocomplete="email" required>
-
-            <label for="accountPassword">Password</label>
-            <input id="accountPassword" type="password"
-              placeholder="Enter your password"
-              autocomplete="current-password" required>
-
-            <button class="primary-button" type="submit" id="accountSubmit">
-              Sign in
-            </button>
-          </form>
-
-          <button class="account-switch" id="accountSwitch" onclick="switchAccountMode()">
-            Create an account
-          </button>
-
-          <div class="account-note">
-            Account authentication has not been connected yet.
-            Your password will not be saved or sent anywhere by this page.
-            A secure authentication service is needed to enable real accounts.
-          </div>
-
-          <div id="accountMessage"></div>
-        </div>
-      </div>
-    </section>
-
+<section class="content-page" id="viewer">
+  <div class="page-heading">
+    <div><h2 id="pageTitle">Website</h2><p id="pageAddress"></p></div>
+    <button class="small-button" onclick="openCurrent()">Open separately ↗</button>
   </div>
+  <div class="viewer-notice" id="viewerNotice">
+    Some websites do not allow embedding. If a page does not load, try opening it separately.
+  </div>
+  <iframe class="viewer-frame" id="pageFrame" title="Savnac website viewer"
+    sandbox="allow-forms allow-scripts allow-popups allow-popups-to-escape-sandbox"
+    referrerpolicy="no-referrer"></iframe>
+</section>
+
+<section class="content-page" id="results">
+  <div class="page-heading">
+    <div><h2 id="resultsHeading">Search results</h2><p>Search results from Savnac</p></div>
+    <button class="small-button" onclick="goHome()">Home</button>
+  </div>
+  <div class="results-list" id="resultsList"></div>
+</section>
+
+<section class="content-page" id="historyPage">
+  <div class="page-heading">
+    <div><h2>Browsing history</h2><p>Your recent browsing activity</p></div>
+    <button class="small-button" onclick="clearHistory()">Clear history</button>
+  </div>
+  <div class="results-list" id="historyList"></div>
+</section>
+
+<section class="content-page" id="settingsPage">
+  <div class="page-heading">
+    <div><h2>Settings</h2><p>Customize your Savnac experience</p></div>
+    <button class="small-button" onclick="goHome()">Home</button>
+  </div>
+  <div class="settings-layout">
+    <div class="settings-card">
+      <h3>Appearance</h3><p>Change how Savnac looks.</p>
+      <div class="setting-row"><span>Light theme</span><button class="toggle" id="themeToggle" onclick="toggleTheme()"></button></div>
+    </div>
+    <div class="settings-card">
+      <h3>Browsing</h3><p>Manage your browsing preferences.</p>
+      <div class="setting-row"><span>Homepage</span><span style="color:var(--muted)">Savnac</span></div>
+      <div class="setting-row"><span>Search service</span><span style="color:var(--muted)">Savnac Search</span></div>
+    </div>
+    <div class="settings-card">
+      <h3>Privacy and data</h3><p>Manage locally saved browser information.</p>
+      <div class="setting-row"><span>Browsing history</span><button class="small-button" onclick="clearHistory()">Clear</button></div>
+      <div class="setting-row"><span>Bookmarks</span><button class="small-button" onclick="clearBookmarks()">Clear</button></div>
+    </div>
+    <div class="settings-card">
+      <h3>About Savnac</h3><p>Your personal browsing space.</p>
+      <div class="setting-row"><span>Application</span><span style="color:var(--muted)">Savnac</span></div>
+      <div class="setting-row"><span>Version</span><span style="color:var(--muted)">1.0</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="content-page" id="accountPage">
+  <div class="account-wrap">
+    <div class="account-card">
+      <div class="account-logo">S</div>
+      <h2 id="accountHeading">Welcome to Savnac</h2>
+      <p class="account-subtitle" id="accountSubtitle">Sign in to your Savnac account</p>
+      <form id="accountForm">
+        <label for="accountEmail">Email address</label>
+        <input id="accountEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <label for="accountPassword">Password</label>
+        <input id="accountPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        <button class="primary-button" type="submit" id="accountSubmit">Sign in</button>
+      </form>
+      <button class="account-switch" id="accountSwitch" onclick="switchAccountMode()">Create an account</button>
+      <div class="account-note">
+        Account authentication has not been connected yet.
+        Your password will not be saved or sent anywhere by this page.
+        A secure authentication service is needed to enable real accounts.
+      </div>
+      <div id="accountMessage"></div>
+    </div>
+  </div>
+</section>
+
+</div>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
-
-let tabs=[];
-let activeTab=0;
-let bookmarks=[];
-let browsingHistory=[];
-let accountMode="signin";
-
+let tabs=[],activeTab=0,bookmarks=[],browsingHistory=[],accountMode="signin";
 function currentTab(){return tabs[activeTab]}
+
+/* ADDED: Opens ai.html inside Savnac's existing page viewer */
+function openAI(){
+  const tab=currentTab();
+  if(!tab)return;
+  tab.url="ai.html";
+  tab.title="Savnac AI";
+  tab.mode="page";
+  pushHistory(tab);
+  renderTabs();
+  showTab();
+}
 
 function saveData(){
   try{
@@ -613,374 +340,200 @@ function saveData(){
     localStorage.setItem("savnacHistory",JSON.stringify(browsingHistory));
   }catch(error){console.warn(error)}
 }
-
 function makeTab(){
-  tabs.push({
-    title:"New Tab",url:"",mode:"home",
-    history:[],position:-1,results:[],query:""
-  });
-  activeTab=tabs.length-1;
-  renderTabs();
-  showTab();
+  tabs.push({title:"New Tab",url:"",mode:"home",history:[],position:-1,results:[],query:""});
+  activeTab=tabs.length-1;renderTabs();showTab();
 }
-
 function renderTabs(){
-  const area=$("tabs");
-  area.innerHTML="";
+  const area=$("tabs");area.innerHTML="";
   tabs.forEach((tab,index)=>{
-    const wrapper=document.createElement("div");
-    wrapper.className="tab"+(index===activeTab?" active":"");
-
-    const title=document.createElement("span");
-    title.className="tab-title";
-    title.textContent="✳  "+tab.title;
-
-    const close=document.createElement("button");
-    close.className="tab-close";
-    close.textContent="×";
+    const wrapper=document.createElement("div");wrapper.className="tab"+(index===activeTab?" active":"");
+    const title=document.createElement("span");title.className="tab-title";title.textContent="✳  "+tab.title;
+    const close=document.createElement("button");close.className="tab-close";close.textContent="×";
     close.onclick=e=>{e.stopPropagation();closeTab(index)};
-
-    wrapper.onclick=()=>{
-      activeTab=index;
-      renderTabs();
-      showTab();
-    };
-    wrapper.append(title,close);
-    area.appendChild(wrapper);
+    wrapper.onclick=()=>{activeTab=index;renderTabs();showTab()};
+    wrapper.append(title,close);area.appendChild(wrapper);
   });
 }
-
 function closeTab(index){
   if(tabs.length===1){
-    tabs[0]={
-      title:"New Tab",url:"",mode:"home",
-      history:[],position:-1,results:[],query:""
-    };
-    activeTab=0;
+    tabs[0]={title:"New Tab",url:"",mode:"home",history:[],position:-1,results:[],query:""};activeTab=0;
   }else{
     tabs.splice(index,1);
     if(activeTab>index)activeTab--;
     else if(activeTab>=tabs.length)activeTab=tabs.length-1;
   }
-  renderTabs();
-  showTab();
+  renderTabs();showTab();
 }
-
 function hidePages(){
-  ["home","viewer","results","historyPage","settingsPage","accountPage"]
-    .forEach(id=>$(id).style.display="none");
+  ["home","viewer","results","historyPage","settingsPage","accountPage"].forEach(id=>$(id).style.display="none");
   document.querySelectorAll(".side-link").forEach(el=>el.classList.remove("selected"));
 }
-
 function showTab(){
-  const tab=currentTab();
-  if(!tab)return;
-  hidePages();
-  $("addressInput").value=tab.url||"";
-
+  const tab=currentTab();if(!tab)return;
+  hidePages();$("addressInput").value=tab.url||"";
   if(tab.mode==="home"){
-    $("home").style.display="flex";
-    $("pageFrame").src="about:blank";
+    $("home").style.display="flex";$("pageFrame").src="about:blank";
   }else if(tab.mode==="page"){
-    $("viewer").style.display="block";
-    $("pageTitle").textContent=tab.title;
+    $("viewer").style.display="block";$("pageTitle").textContent=tab.title;
     $("pageAddress").textContent=tab.url;
-    $("viewerNotice").style.display="block";
-    $("pageFrame").style.display="block";
+    $("viewerNotice").style.display="block";$("pageFrame").style.display="block";
     $("pageFrame").src=tab.url;
   }else if(tab.mode==="results"){
-    $("results").style.display="block";
-    $("resultsHeading").textContent="Results for: "+tab.query;
+    $("results").style.display="block";$("resultsHeading").textContent="Results for: "+tab.query;
     renderSearchResults(tab.results||[]);
   }
 }
-
 function saveHistoryEntry(tab){
-  browsingHistory.unshift({
-    title:tab.title,url:tab.url,mode:tab.mode,
-    query:tab.query||"",time:new Date().toLocaleString()
-  });
-  browsingHistory=browsingHistory.slice(0,100);
-  saveData();
+  browsingHistory.unshift({title:tab.title,url:tab.url,mode:tab.mode,query:tab.query||"",time:new Date().toLocaleString()});
+  browsingHistory=browsingHistory.slice(0,100);saveData();
 }
-
 function pushHistory(tab){
   tab.history=tab.history.slice(0,tab.position+1);
-  tab.history.push({
-    url:tab.url,title:tab.title,
-    mode:tab.mode,query:tab.query||""
-  });
-  tab.position=tab.history.length-1;
-  saveHistoryEntry(tab);
+  tab.history.push({url:tab.url,title:tab.title,mode:tab.mode,query:tab.query||""});
+  tab.position=tab.history.length-1;saveHistoryEntry(tab);
 }
-
 function navigate(value){
-  const query=String(value||"").trim();
-  if(!query)return;
-  if(/^https?:\/\//i.test(query)){
-    loadPage(query);
-  }else if(/^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?(\/.*)?$/i.test(query)&&!query.includes(" ")){
-    loadPage("https://"+query);
-  }else{
-    searchWeb(query);
-  }
+  const query=String(value||"").trim();if(!query)return;
+  if(/^https?:\/\//i.test(query))loadPage(query);
+  else if(/^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?(\/.*)?$/i.test(query)&&!query.includes(" "))loadPage("https://"+query);
+  else searchWeb(query);
 }
-
 function loadPage(value,addHistory=true){
   let url;
   try{
     const parsed=new URL(value);
-    if(!["http:","https:"].includes(parsed.protocol)){
-      alert("Only HTTP and HTTPS websites are supported.");
-      return;
-    }
+    if(!["http:","https:"].includes(parsed.protocol)){alert("Only HTTP and HTTPS websites are supported.");return}
     url=parsed.href;
-  }catch{
-    alert("Please enter a valid website address.");
-    return;
-  }
-
-  const tab=currentTab();
-  if(!tab)return;
-  tab.url=url;
-  tab.title=new URL(url).hostname.replace(/^www\./,"");
-  tab.mode="page";
-  if(addHistory)pushHistory(tab);
-  renderTabs();
-  showTab();
+  }catch{alert("Please enter a valid website address.");return}
+  const tab=currentTab();if(!tab)return;
+  tab.url=url;tab.title=new URL(url).hostname.replace(/^www\./,"");tab.mode="page";
+  if(addHistory)pushHistory(tab);renderTabs();showTab();
 }
-
 async function searchWeb(query,addHistory=true){
-  const tab=currentTab();
-  if(!tab)return;
-  tab.query=query;
-  tab.url="";
-  tab.title="Search";
-  tab.mode="results";
-  tab.results=[];
-
-  hidePages();
-  $("results").style.display="block";
+  const tab=currentTab();if(!tab)return;
+  tab.query=query;tab.url="";tab.title="Search";tab.mode="results";tab.results=[];
+  hidePages();$("results").style.display="block";
   $("resultsHeading").textContent="Searching for: "+query;
   $("resultsList").innerHTML='<div class="empty-state">Searching...</div>';
-
-  if(addHistory)pushHistory(tab);
-  renderTabs();
-
+  if(addHistory)pushHistory(tab);renderTabs();
   try{
-    const response=await fetch("/api/search?q="+encodeURIComponent(query),{
-      headers:{"Accept":"application/json"}
-    });
+    const response=await fetch("/api/search?q="+encodeURIComponent(query),{headers:{"Accept":"application/json"}});
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||"Search service unavailable.");
     if(tabs[activeTab]!==tab)return;
     tab.results=Array.isArray(data.results)?data.results:[];
-    $("resultsHeading").textContent="Results for: "+query;
-    renderSearchResults(tab.results);
+    $("resultsHeading").textContent="Results for: "+query;renderSearchResults(tab.results);
   }catch(error){
     if(tabs[activeTab]!==tab)return;
     $("resultsList").innerHTML="";
-    const message=document.createElement("div");
-    message.className="empty-state";
+    const message=document.createElement("div");message.className="empty-state";
     message.textContent=error.message||"Search is temporarily unavailable.";
     $("resultsList").appendChild(message);
   }
 }
-
 function renderSearchResults(results){
-  const area=$("resultsList");
-  area.innerHTML="";
-  if(!results.length){
-    area.innerHTML='<div class="empty-state">No results were returned. Try another search.</div>';
-    return;
-  }
-
+  const area=$("resultsList");area.innerHTML="";
+  if(!results.length){area.innerHTML='<div class="empty-state">No results were returned. Try another search.</div>';return}
   results.forEach(item=>{
-    let url;
-    try{
-      url=new URL(item.url);
-      if(!["http:","https:"].includes(url.protocol))return;
-    }catch{return}
-
-    const card=document.createElement("article");
-    card.className="result-card";
-    const heading=document.createElement("h3");
-    heading.textContent=item.title||url.hostname;
-    const snippet=document.createElement("p");
-    snippet.textContent=item.snippet||"";
-    const link=document.createElement("a");
-    link.href=url.href;
-    link.textContent=url.hostname+url.pathname;
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-    const visit=document.createElement("button");
-    visit.className="small-button";
-    visit.textContent="View inside Savnac";
-    visit.style.marginTop="12px";
-    visit.onclick=()=>loadPage(url.href);
-    card.append(heading,snippet,link,document.createElement("br"),visit);
-    area.appendChild(card);
+    let url;try{url=new URL(item.url);if(!["http:","https:"].includes(url.protocol))return}catch{return}
+    const card=document.createElement("article");card.className="result-card";
+    const heading=document.createElement("h3");heading.textContent=item.title||url.hostname;
+    const snippet=document.createElement("p");snippet.textContent=item.snippet||"";
+    const link=document.createElement("a");link.href=url.href;link.textContent=url.hostname+url.pathname;
+    link.target="_blank";link.rel="noopener noreferrer";
+    const visit=document.createElement("button");visit.className="small-button";visit.textContent="View inside Savnac";
+    visit.style.marginTop="12px";visit.onclick=()=>loadPage(url.href);
+    card.append(heading,snippet,link,document.createElement("br"),visit);area.appendChild(card);
   });
 }
-
 function goHome(){
-  const tab=currentTab();
-  if(!tab)return;
-  tab.url="";
-  tab.title="New Tab";
-  tab.mode="home";
-  tab.query="";
-  tab.results=[];
-  pushHistory(tab);
-  renderTabs();
-  showTab();
+  const tab=currentTab();if(!tab)return;
+  tab.url="";tab.title="New Tab";tab.mode="home";tab.query="";tab.results=[];
+  pushHistory(tab);renderTabs();showTab();
 }
-
 function goBack(){
-  const tab=currentTab();
-  if(!tab||tab.position<=0)return;
-  tab.position--;
-  restoreHistory(tab);
+  const tab=currentTab();if(!tab||tab.position<=0)return;
+  tab.position--;restoreHistory(tab);
 }
-
 function goForward(){
-  const tab=currentTab();
-  if(!tab||tab.position>=tab.history.length-1)return;
-  tab.position++;
-  restoreHistory(tab);
+  const tab=currentTab();if(!tab||tab.position>=tab.history.length-1)return;
+  tab.position++;restoreHistory(tab);
 }
-
 function restoreHistory(tab){
   const item=tab.history[tab.position];
-  tab.url=item.url;
-  tab.title=item.title;
-  tab.mode=item.mode;
-  tab.query=item.query||"";
-  tab.results=[];
-  renderTabs();
-  if(item.mode==="results")searchWeb(tab.query,false);
-  else showTab();
+  tab.url=item.url;tab.title=item.title;tab.mode=item.mode;tab.query=item.query||"";tab.results=[];
+  renderTabs();if(item.mode==="results")searchWeb(tab.query,false);else showTab();
 }
-
 function reloadPage(){
-  const tab=currentTab();
-  if(!tab)return;
+  const tab=currentTab();if(!tab)return;
   if(tab.mode==="page")$("pageFrame").src=tab.url;
   else if(tab.mode==="results")searchWeb(tab.query,false);
 }
-
 function openCurrent(){
-  const tab=currentTab();
-  if(!tab||!tab.url)return;
+  const tab=currentTab();if(!tab||!tab.url)return;
   const opened=window.open(tab.url,"_blank","noopener,noreferrer");
   if(!opened)alert("Your browser blocked the new tab.");
 }
-
 function addBookmark(){
-  const tab=currentTab();
-  if(!tab||!tab.url){alert("Open a website before bookmarking it.");return}
-  if(bookmarks.some(item=>item.url===tab.url)){
-    alert("This website is already bookmarked.");return;
-  }
-  bookmarks.push({title:tab.title,url:tab.url});
-  saveData();
-  renderBookmarks();
+  const tab=currentTab();if(!tab||!tab.url){alert("Open a website before bookmarking it.");return}
+  if(bookmarks.some(item=>item.url===tab.url)){alert("This website is already bookmarked.");return}
+  bookmarks.push({title:tab.title,url:tab.url});saveData();renderBookmarks();
 }
-
 function renderBookmarks(){
-  const area=$("bookmarks");
-  area.innerHTML="";
+  const area=$("bookmarks");area.innerHTML="";
   bookmarks.forEach((item,index)=>{
-    const button=document.createElement("button");
-    button.textContent="☆  "+item.title;
-    button.title="Open "+item.url;
-    button.onclick=()=>loadPage(item.url);
+    const button=document.createElement("button");button.textContent="☆  "+item.title;
+    button.title="Open "+item.url;button.onclick=()=>loadPage(item.url);
     button.oncontextmenu=e=>{
       e.preventDefault();
-      if(confirm("Remove this bookmark?")){
-        bookmarks.splice(index,1);
-        saveData();
-        renderBookmarks();
-      }
+      if(confirm("Remove this bookmark?")){bookmarks.splice(index,1);saveData();renderBookmarks()}
     };
     area.appendChild(button);
   });
   if(!bookmarks.length){
-    const label=document.createElement("span");
-    label.textContent="No bookmarks yet";
-    label.style.cssText="color:var(--muted);font-size:10px;padding:7px";
-    area.appendChild(label);
+    const label=document.createElement("span");label.textContent="No bookmarks yet";
+    label.style.cssText="color:var(--muted);font-size:10px;padding:7px";area.appendChild(label);
   }
 }
-
 function showHistory(){
-  hidePages();
-  $("historyPage").style.display="block";
-  const area=$("historyList");
-  area.innerHTML="";
-  if(!browsingHistory.length){
-    area.innerHTML='<div class="empty-state">No browsing history yet.</div>';
-    return;
-  }
+  hidePages();$("historyPage").style.display="block";
+  const area=$("historyList");area.innerHTML="";
+  if(!browsingHistory.length){area.innerHTML='<div class="empty-state">No browsing history yet.</div>';return}
   browsingHistory.forEach(item=>{
-    const card=document.createElement("article");
-    card.className="result-card";
-    const heading=document.createElement("h3");
-    heading.textContent=item.title;
-    const detail=document.createElement("p");
-    detail.textContent=item.url||("Search: "+item.query);
-    const time=document.createElement("p");
-    time.textContent=item.time;
-    const open=document.createElement("button");
-    open.className="small-button";
-    open.textContent="Open again";
+    const card=document.createElement("article");card.className="result-card";
+    const heading=document.createElement("h3");heading.textContent=item.title;
+    const detail=document.createElement("p");detail.textContent=item.url||("Search: "+item.query);
+    const time=document.createElement("p");time.textContent=item.time;
+    const open=document.createElement("button");open.className="small-button";open.textContent="Open again";
     open.onclick=()=>item.url?loadPage(item.url):searchWeb(item.query);
-    card.append(heading,detail,time,open);
-    area.appendChild(card);
+    card.append(heading,detail,time,open);area.appendChild(card);
   });
 }
-
 function clearHistory(){
   if(!confirm("Clear your browsing history?"))return;
-  browsingHistory=[];
-  saveData();
-  showHistory();
+  browsingHistory=[];saveData();showHistory();
 }
-
 function clearBookmarks(){
   if(!confirm("Clear all bookmarks?"))return;
-  bookmarks=[];
-  saveData();
-  renderBookmarks();
+  bookmarks=[];saveData();renderBookmarks();
 }
-
 function showSettings(){
-  hidePages();
-  $("settingsPage").style.display="block";
-  $("settingsNav").classList.add("selected");
-  updateThemeToggle();
+  hidePages();$("settingsPage").style.display="block";
+  $("settingsNav").classList.add("selected");updateThemeToggle();
 }
-
 function showAccount(){
-  hidePages();
-  $("accountPage").style.display="block";
-  $("accountNav").classList.add("selected");
-  $("accountMessage").textContent="";
+  hidePages();$("accountPage").style.display="block";
+  $("accountNav").classList.add("selected");$("accountMessage").textContent="";
 }
-
 function updateThemeToggle(){
   $("themeToggle").classList.toggle("on",document.body.classList.contains("light"));
 }
-
 function toggleTheme(){
   document.body.classList.toggle("light");
-  localStorage.setItem(
-    "savnacTheme",
-    document.body.classList.contains("light")?"light":"dark"
-  );
+  localStorage.setItem("savnacTheme",document.body.classList.contains("light")?"light":"dark");
   updateThemeToggle();
 }
-
 function switchAccountMode(){
   accountMode=accountMode==="signin"?"signup":"signin";
   const signup=accountMode==="signup";
@@ -991,53 +544,32 @@ function switchAccountMode(){
   $("accountPassword").autocomplete=signup?"new-password":"current-password";
   $("accountMessage").textContent="";
 }
-
 $("accountForm").addEventListener("submit",event=>{
   event.preventDefault();
-  $("accountMessage").textContent=
-    "Sign-in is not connected yet. A secure authentication backend must be added before accounts can be created or verified.";
+  $("accountMessage").textContent="Sign-in is not connected yet. A secure authentication backend must be added before accounts can be created or verified.";
 });
-
 $("addressForm").addEventListener("submit",event=>{
-  event.preventDefault();
-  navigate($("addressInput").value);
+  event.preventDefault();navigate($("addressInput").value);
 });
-
 $("homeForm").addEventListener("submit",event=>{
-  event.preventDefault();
-  navigate($("homeInput").value);
+  event.preventDefault();navigate($("homeInput").value);
 });
-
 document.addEventListener("keydown",event=>{
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="l"){
-    event.preventDefault();
-    $("addressInput").focus();
-    $("addressInput").select();
+    event.preventDefault();$("addressInput").focus();$("addressInput").select();
   }
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="t"){
-    event.preventDefault();
-    makeTab();
+    event.preventDefault();makeTab();
   }
 });
-
 try{
   bookmarks=JSON.parse(localStorage.getItem("savnacBookmarks")||"[]");
   browsingHistory=JSON.parse(localStorage.getItem("savnacHistory")||"[]");
   if(!Array.isArray(bookmarks))bookmarks=[];
   if(!Array.isArray(browsingHistory))browsingHistory=[];
-}catch{
-  bookmarks=[];
-  browsingHistory=[];
-}
-
-if(localStorage.getItem("savnacTheme")==="light"){
-  document.body.classList.add("light");
-}
-
-renderBookmarks();
-updateThemeToggle();
-makeTab();
+}catch{bookmarks=[];browsingHistory=[]}
+if(localStorage.getItem("savnacTheme")==="light")document.body.classList.add("light");
+renderBookmarks();updateThemeToggle();makeTab();
 </script>
-
 </body>
 </html>
