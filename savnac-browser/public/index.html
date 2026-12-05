@@ -322,6 +322,7 @@ let tabs=[],activeTab=0,bookmarks=[],browsingHistory=[],accountMode="signin";
 function currentTab(){return tabs[activeTab]}
 
 /* Opens ai.html inside Savnac's existing viewer */
+
 function openAI(){
   const tab=currentTab();
   if(!tab)return;
@@ -332,7 +333,22 @@ function openAI(){
 
   pushHistory(tab);
   renderTabs();
-  showTab();
+
+  hidePages();
+
+  $("viewer").style.display="block";
+  $("viewer").style.height="100%";
+  $("viewer").style.padding="0";
+  $("pageTitle").parentElement.style.display="none";
+  $("viewerNotice").style.display="none";
+
+  $("pageFrame").style.display="block";
+  $("pageFrame").style.width="100%";
+  $("pageFrame").style.height="100%";
+  $("pageFrame").style.minHeight="100%";
+  $("pageFrame").style.border="0";
+  $("pageFrame").style.borderRadius="0";
+  $("pageFrame").src=tab.url;
 }
 
 function saveData(){
