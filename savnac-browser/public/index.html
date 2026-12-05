@@ -160,8 +160,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 }
 
 /* FULL RIGHT-SIDE PAGES */
-#viewer.full-page,
-#accountPage.full-page{
+#viewer.full-page{
   display:flex;
   flex-direction:column;
   width:100%;
@@ -181,12 +180,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   border:0;
   border-radius:0;
 }
-#accountPage.full-page{
-  align-items:center;
-  justify-content:center;
-  overflow:auto;
-  padding:25px;
-}
+
 .results-list{display:grid;gap:10px}
 .result-card{padding:16px;border:1px solid var(--border);border-radius:12px;background:#121218}
 .result-card h3{margin:0 0 7px;color:white;font-size:14px}
@@ -287,7 +281,6 @@ body.light .side-address input{color:#222}
   .search-box input{font-size:12px}
   .content-page{padding:15px}
   .settings-layout{grid-template-columns:1fr}
-  #accountPage.full-page{padding:15px}
 }
 @media(max-width:430px){
   .sidebar{width:150px;min-width:150px;padding:6px 5px}
@@ -343,8 +336,7 @@ body.light .side-address input{color:#222}
   <div class="side-bottom">
     <div class="side-label">Savnac</div>
 
-    <!-- AI BUTTON: OPENS ai.html -->
-    <button class="side-link" onclick="window.location.href='ai.html'">
+    <button class="side-link" id="aiNav" onclick="openAI()">
       <span class="side-icon">✣</span> AI
     </button>
 
@@ -358,8 +350,7 @@ body.light .side-address input{color:#222}
       <span class="side-icon">◆</span> Roblox
     </button>
 
-    <!-- ACCOUNT BUTTON: OPENS sign-in.html -->
-    <button class="side-link" id="accountNav" onclick="window.location.href='sign-in.html'">
+    <button class="side-link" id="accountNav" onclick="showAccount()">
       <span class="side-icon">♙</span> Account
     </button>
 
@@ -438,36 +429,13 @@ body.light .side-address input{color:#222}
   </div>
 </section>
 
-<section class="content-page" id="accountPage">
-  <div class="account-wrap">
-    <div class="account-card">
-      <div class="account-logo">S</div>
-      <h2 id="accountHeading">Welcome to Savnac</h2>
-      <p class="account-subtitle" id="accountSubtitle">Sign in to your Savnac account</p>
-      <form id="accountForm">
-        <label for="accountEmail">Email address</label>
-        <input id="accountEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
-        <label for="accountPassword">Password</label>
-        <input id="accountPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
-        <button class="primary-button" type="submit" id="accountSubmit">Sign in</button>
-      </form>
-      <button class="account-switch" id="accountSwitch" onclick="switchAccountMode()">Create an account</button>
-      <div class="account-note">
-        Account authentication has not been connected yet.
-        Your password will not be saved or sent anywhere by this page.
-        A secure authentication service is needed to enable real accounts.
-      </div>
-      <div id="accountMessage"></div>
-    </div>
-  </div>
-</section>
-
 </div>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
-let tabs=[],activeTab=0,bookmarks=[],browsingHistory=[],accountMode="signin";
+let tabs=[],activeTab=0,bookmarks=[],browsingHistory=[];
+
 function currentTab(){return tabs[activeTab]}
 
 function saveData(){
@@ -485,17 +453,21 @@ function makeTab(){
 }
 
 function renderTabs(){
-  const area=$("tabs");area.innerHTML="";
+  const area=$("tabs");
+  area.innerHTML="";
   tabs.forEach((tab,index)=>{
     const wrapper=document.createElement("div");
     wrapper.className="tab"+(index===activeTab?" active":"");
+
     const title=document.createElement("span");
     title.className="tab-title";
     title.textContent="✳  "+tab.title;
+
     const close=document.createElement("button");
     close.className="tab-close";
     close.textContent="×";
     close.onclick=e=>{e.stopPropagation();closeTab(index)};
+
     wrapper.onclick=()=>{activeTab=index;renderTabs();showTab()};
     wrapper.append(title,close);
     area.appendChild(wrapper);
@@ -511,29 +483,46 @@ function closeTab(index){
     if(activeTab>index)activeTab--;
     else if(activeTab>=tabs.length)activeTab=tabs.length-1;
   }
-  renderTabs();showTab();
+  renderTabs();
+  showTab();
 }
 
 function hidePages(){
-  ["home","viewer","results","historyPage","settingsPage","accountPage"].forEach(id=>{
+  ["home","viewer","results","historyPage","settingsPage"].forEach(id=>{
     $(id).style.display="none";
   });
+
   $("viewer").classList.remove("full-page");
-  $("accountPage").classList.remove("full-page");
+
   document.querySelectorAll(".side-link").forEach(el=>el.classList.remove("selected"));
 }
 
+/* OPEN AI AND ACCOUNT INSIDE THE RIGHT SIDE */
 function openAI(){
-  window.location.href="ai.html";
+  loadInternalPage("ai.html","Savnac AI");
 }
 
 function showAccount(){
-  window.location.href="sign-in.html";
+  loadInternalPage("sign-in.html","Account");
+}
+
+function loadInternalPage(path,title){
+  const tab=currentTab();
+  if(!tab)return;
+
+  tab.url=new URL(path,window.location.href).href;
+  tab.title=title;
+  tab.mode="page";
+
+  pushHistory(tab);
+  renderTabs();
+  showTab();
 }
 
 function showTab(){
   const tab=currentTab();
   if(!tab)return;
+
   hidePages();
   $("addressInput").value=tab.url||"";
 
@@ -542,44 +531,33 @@ function showTab(){
     $("pageFrame").src="about:blank";
   }
   else if(tab.mode==="page"){
-    $("viewer").style.display="block";
+    let pagePath="";
+
+    try{
+      pagePath=new URL(tab.url,window.location.href).pathname;
+    }catch(error){}
+
+    const internalPage=
+      pagePath.endsWith("/ai.html") ||
+      pagePath.endsWith("/sign-in.html");
+
+    $("viewer").style.display=internalPage?"flex":"block";
+
+    if(internalPage){
+      $("viewer").classList.add("full-page");
+    }
+
     $("pageTitle").textContent=tab.title;
     $("pageAddress").textContent=tab.url;
-    $("viewerNotice").style.display="block";
+    $("viewerNotice").style.display=internalPage?"none":"block";
     $("pageFrame").style.display="block";
     $("pageFrame").src=tab.url;
-  }
-  else if(tab.mode==="ai"){
-    window.location.href="ai.html";
-  }
-  else if(tab.mode==="account"){
-    window.location.href="sign-in.html";
   }
   else if(tab.mode==="results"){
     $("results").style.display="block";
     $("resultsHeading").textContent="Results for: "+tab.query;
     renderSearchResults(tab.results||[]);
   }
-}
-
-function sendAIMessage(event){
-  event.preventDefault();
-  const input=$("aiInput");
-  const question=input.value.trim();
-  if(!question)return;
-  const chat=$("aiChat");
-  const welcome=document.querySelector(".ai-welcome");
-  if(welcome)welcome.style.display="none";
-  const message=document.createElement("div");
-  message.className="ai-message";
-  message.textContent=question;
-  chat.appendChild(message);
-  const reply=document.createElement("div");
-  reply.className="ai-reply";
-  reply.textContent="The Savnac AI interface is working, but it needs an AI service connected to generate real answers.";
-  chat.appendChild(reply);
-  input.value="";
-  chat.scrollTop=chat.scrollHeight;
 }
 
 function saveHistoryEntry(tab){
@@ -603,6 +581,7 @@ function pushHistory(tab){
 function navigate(value){
   const query=String(value||"").trim();
   if(!query)return;
+
   if(/^https?:\/\//i.test(query))loadPage(query);
   else if(/^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?(\/.*)?$/i.test(query)&&!query.includes(" "))loadPage("https://"+query);
   else searchWeb(query);
@@ -610,6 +589,7 @@ function navigate(value){
 
 function loadPage(value,addHistory=true){
   let url;
+
   try{
     const parsed=new URL(value);
     if(!["http:","https:"].includes(parsed.protocol)){
@@ -621,12 +601,16 @@ function loadPage(value,addHistory=true){
     alert("Please enter a valid website address.");
     return;
   }
+
   const tab=currentTab();
   if(!tab)return;
+
   tab.url=url;
   tab.title=new URL(url).hostname.replace(/^www\./,"");
   tab.mode="page";
+
   if(addHistory)pushHistory(tab);
+
   renderTabs();
   showTab();
 }
@@ -634,25 +618,36 @@ function loadPage(value,addHistory=true){
 async function searchWeb(query,addHistory=true){
   const tab=currentTab();
   if(!tab)return;
-  tab.query=query;tab.url="";tab.title="Search";tab.mode="results";tab.results=[];
+
+  tab.query=query;
+  tab.url="";
+  tab.title="Search";
+  tab.mode="results";
+  tab.results=[];
+
   hidePages();
   $("results").style.display="block";
   $("resultsHeading").textContent="Searching for: "+query;
   $("resultsList").innerHTML='<div class="empty-state">Searching...</div>';
+
   if(addHistory)pushHistory(tab);
   renderTabs();
+
   try{
     const response=await fetch("/api/search?q="+encodeURIComponent(query),{
       headers:{"Accept":"application/json"}
     });
+
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||"Search service unavailable.");
     if(tabs[activeTab]!==tab)return;
+
     tab.results=Array.isArray(data.results)?data.results:[];
     $("resultsHeading").textContent="Results for: "+query;
     renderSearchResults(tab.results);
   }catch(error){
     if(tabs[activeTab]!==tab)return;
+
     $("resultsList").innerHTML="";
     const message=document.createElement("div");
     message.className="empty-state";
@@ -664,32 +659,40 @@ async function searchWeb(query,addHistory=true){
 function renderSearchResults(results){
   const area=$("resultsList");
   area.innerHTML="";
+
   if(!results.length){
     area.innerHTML='<div class="empty-state">No results were returned. Try another search.</div>';
     return;
   }
+
   results.forEach(item=>{
     let url;
     try{
       url=new URL(item.url);
       if(!["http:","https:"].includes(url.protocol))return;
     }catch{return}
+
     const card=document.createElement("article");
     card.className="result-card";
+
     const heading=document.createElement("h3");
     heading.textContent=item.title||url.hostname;
+
     const snippet=document.createElement("p");
     snippet.textContent=item.snippet||"";
+
     const link=document.createElement("a");
     link.href=url.href;
     link.textContent=url.hostname+url.pathname;
     link.target="_blank";
     link.rel="noopener noreferrer";
+
     const visit=document.createElement("button");
     visit.className="small-button";
     visit.textContent="View inside Savnac";
     visit.style.marginTop="12px";
     visit.onclick=()=>loadPage(url.href);
+
     card.append(heading,snippet,link,document.createElement("br"),visit);
     area.appendChild(card);
   });
@@ -698,13 +701,22 @@ function renderSearchResults(results){
 function goHome(){
   const tab=currentTab();
   if(!tab)return;
-  tab.url="";tab.title="New Tab";tab.mode="home";tab.query="";tab.results=[];
-  pushHistory(tab);renderTabs();showTab();
+
+  tab.url="";
+  tab.title="New Tab";
+  tab.mode="home";
+  tab.query="";
+  tab.results=[];
+
+  pushHistory(tab);
+  renderTabs();
+  showTab();
 }
 
 function goBack(){
   const tab=currentTab();
   if(!tab||tab.position<=0)return;
+
   tab.position--;
   restoreHistory(tab);
 }
@@ -712,15 +724,22 @@ function goBack(){
 function goForward(){
   const tab=currentTab();
   if(!tab||tab.position>=tab.history.length-1)return;
+
   tab.position++;
   restoreHistory(tab);
 }
 
 function restoreHistory(tab){
   const item=tab.history[tab.position];
-  tab.url=item.url;tab.title=item.title;tab.mode=item.mode;
-  tab.query=item.query||"";tab.results=[];
+
+  tab.url=item.url;
+  tab.title=item.title;
+  tab.mode=item.mode;
+  tab.query=item.query||"";
+  tab.results=[];
+
   renderTabs();
+
   if(item.mode==="results")searchWeb(tab.query,false);
   else showTab();
 }
@@ -728,6 +747,7 @@ function restoreHistory(tab){
 function reloadPage(){
   const tab=currentTab();
   if(!tab)return;
+
   if(tab.mode==="page")$("pageFrame").src=tab.url;
   else if(tab.mode==="results")searchWeb(tab.query,false);
 }
@@ -735,19 +755,25 @@ function reloadPage(){
 function renderBookmarks(){
   const area=$("bookmarks");
   area.innerHTML="";
+
   bookmarks.forEach((item,index)=>{
     const button=document.createElement("button");
     button.textContent="☆  "+item.title;
     button.title="Open "+item.url;
     button.onclick=()=>loadPage(item.url);
+
     button.oncontextmenu=e=>{
       e.preventDefault();
       if(confirm("Remove this bookmark?")){
-        bookmarks.splice(index,1);saveData();renderBookmarks();
+        bookmarks.splice(index,1);
+        saveData();
+        renderBookmarks();
       }
     };
+
     area.appendChild(button);
   });
+
   if(!bookmarks.length){
     const label=document.createElement("span");
     label.textContent="No bookmarks yet";
@@ -759,25 +785,33 @@ function renderBookmarks(){
 function showHistory(){
   hidePages();
   $("historyPage").style.display="block";
+
   const area=$("historyList");
   area.innerHTML="";
+
   if(!browsingHistory.length){
     area.innerHTML='<div class="empty-state">No browsing history yet.</div>';
     return;
   }
+
   browsingHistory.forEach(item=>{
     const card=document.createElement("article");
     card.className="result-card";
+
     const heading=document.createElement("h3");
     heading.textContent=item.title;
+
     const detail=document.createElement("p");
     detail.textContent=item.url||("Search: "+item.query);
+
     const time=document.createElement("p");
     time.textContent=item.time;
+
     const open=document.createElement("button");
     open.className="small-button";
     open.textContent="Open again";
     open.onclick=()=>item.url?loadPage(item.url):searchWeb(item.query);
+
     card.append(heading,detail,time,open);
     area.appendChild(card);
   });
@@ -814,23 +848,6 @@ function toggleTheme(){
   updateThemeToggle();
 }
 
-function switchAccountMode(){
-  accountMode=accountMode==="signin"?"signup":"signin";
-  const signup=accountMode==="signup";
-  $("accountHeading").textContent=signup?"Create your account":"Welcome to Savnac";
-  $("accountSubtitle").textContent=signup?"Create a Savnac account":"Sign in to your Savnac account";
-  $("accountSubmit").textContent=signup?"Create account":"Sign in";
-  $("accountSwitch").textContent=signup?"Already have an account? Sign in":"Create an account";
-  $("accountPassword").autocomplete=signup?"new-password":"current-password";
-  $("accountMessage").textContent="";
-}
-
-$("accountForm").addEventListener("submit",event=>{
-  event.preventDefault();
-  $("accountMessage").textContent=
-    "Sign-in is not connected yet. A secure authentication backend must be added before accounts can be created or verified.";
-});
-
 $("addressForm").addEventListener("submit",event=>{
   event.preventDefault();
   navigate($("addressInput").value);
@@ -847,74 +864,28 @@ document.addEventListener("keydown",event=>{
     $("addressInput").focus();
     $("addressInput").select();
   }
+
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="t"){
     event.preventDefault();
     makeTab();
   }
 });
 
-const extraStyle=document.createElement("style");
-extraStyle.textContent=`
-.ai-screen{
-  width:100%;height:100%;min-height:0;display:flex;flex-direction:column;
-  background:radial-gradient(ellipse 60% 45% at 50% 0%,#481a8060,transparent 75%),#0b0b11;
-  color:#f7f6fb;font-family:Inter,Arial,sans-serif;
-}
-.ai-top{
-  height:65px;min-height:65px;display:flex;align-items:center;
-  justify-content:space-between;padding:0 28px;border-bottom:1px solid #ffffff12;
-}
-.ai-brand{font-size:17px;font-weight:800;letter-spacing:.4px}
-.ai-brand span{color:#b58aff;margin-right:8px}
-.ai-status{font-size:11px;color:#92919f}
-.ai-content{
-  width:min(850px,100%);margin:auto;flex:1;min-height:0;
-  display:flex;flex-direction:column;justify-content:center;padding:28px;
-}
-.ai-welcome{text-align:center;margin:auto auto 25px}
-.ai-symbol{
-  width:55px;height:55px;display:grid;place-items:center;margin:0 auto 20px;
-  border-radius:18px;background:linear-gradient(135deg,#a875ff,#6022cf);font-size:27px;
-  box-shadow:0 10px 35px #8b4dff30;
-}
-.ai-welcome h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.5px;margin:0 0 10px}
-.ai-welcome p{font-size:13px;color:#92919f;margin:0}
-.ai-chat{width:100%;max-height:45vh;overflow:auto;display:flex;flex-direction:column;gap:13px}
-.ai-message,.ai-reply{padding:15px 17px;border-radius:14px;max-width:85%;font-size:13px;line-height:1.6}
-.ai-message{align-self:flex-end;background:#35234f}
-.ai-reply{align-self:flex-start;background:#191923;border:1px solid #ffffff12;color:#d5d0df}
-.ai-form{
-  display:flex;gap:10px;width:100%;padding:8px;margin-top:20px;
-  border:1px solid #ffffff25;border-radius:16px;background:#171720;
-  box-shadow:0 12px 40px #0005;
-}
-.ai-form input{
-  flex:1;min-width:0;padding:12px;border:0;outline:0;
-  background:transparent;color:white;font-size:14px;
-}
-.ai-form button{
-  width:43px;height:43px;border:0;border-radius:12px;
-  background:linear-gradient(135deg,#a875ff,#6829d8);color:white;font-size:23px;
-}
-.ai-disclaimer{text-align:center;margin-top:12px;color:#777580;font-size:10px}
-@media(max-width:600px){
-  .ai-top{padding:0 16px}
-  .ai-content{padding:18px}
-  .ai-welcome h1{font-size:27px}
-}
-`;
-document.head.appendChild(extraStyle);
-
 try{
   bookmarks=JSON.parse(localStorage.getItem("savnacBookmarks")||"[]");
   browsingHistory=JSON.parse(localStorage.getItem("savnacHistory")||"[]");
+
   if(!Array.isArray(bookmarks))bookmarks=[];
   if(!Array.isArray(browsingHistory))browsingHistory=[];
 }catch{
-  bookmarks=[];browsingHistory=[];
+  bookmarks=[];
+  browsingHistory=[];
 }
 
-if(localStorage.getItem("savnacTheme")==="light")document.body.classList.add("light");
+if(localStorage.getItem("savnacTheme")==="light"){
+  document.body.classList.add("light");
+}
+
 renderBookmarks();
 updateThemeToggle();
 makeTab();
