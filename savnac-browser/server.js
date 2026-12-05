@@ -7,31 +7,48 @@ import * as cheerio from "cheerio";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(helmet({ contentSecurityPolicy: false }));
+// Render runs behind a proxy
+app.set("trust proxy", 1);
+
+app.use(helmet({
+  contentSecurityPolicy: false
+}));
+
 app.use(express.static("public"));
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", name: "Savnac Browser" });
 });
 
-app.get("/api/search", rateLimit({
+const searchLimiter = rateLimit({
   windowMs: 60 * 1000,
   limit: 30
-}), async (req, res) => {
+});
+
+app.get("/api/search", searchLimiter, async (req, res) => {
   const q = String(req.query.q || "").trim().slice(0, 180);
 
   if (!q) {
-    return res.status(400).json({ error: "Enter something to search." });
+    return res.status(400).json({
+      error: "Enter something to search."
+    });
   }
 
   try {
     const response = await fetch(
-      "https://html.duckduckgo.com/html/?q=" + encodeURIComponent(q),
-      { headers: { "User-Agent": "Mozilla/5.0 SavnacBrowser/1.0" },
-        signal: AbortSignal.timeout(10000) }
+      "https://html.duckduckgo.com/html/?q=" +
+      encodeURIComponent(q),
+      {
+        headers: {
+          "User-Agent": "Mozilla/5.0"
+        },
+        signal: AbortSignal.timeout(25000)
+      }
     );
 
-    if (!response.ok) throw new Error("Search provider unavailable");
+    if (!response.ok) {
+      throw new Error("Search provider returned an error");
+    }
 
     const html = await response.text();
     const $ = cheerio.load(html);
@@ -40,19 +57,30 @@ app.get("/api/search", rateLimit({
     $(".result").each((i, el) => {
       if (results.length >= 10) return;
 
-      const title = $(el).find(".result__a").text().trim();
-      const url = $(el).find(".result__a").attr("href");
-      const snippet = $(el).find(".result__snippet").text().trim();
+      const link = $(el).find(".result__a");
+      const title = link.text().trim();
+      const url = link.attr("href");
+      const snippet = $(el)
+        .find(".result__snippet")
+        .text()
+        .trim();
 
       if (title && url && /^https?:\/\//i.test(url)) {
         results.push({ title, url, snippet });
       }
     });
 
-    res.json({ query: q, results });
+    res.json({
+      query: q,
+      results
+    });
+
   } catch (error) {
     console.error("Search error:", error.message);
-    res.status(502).json({ error: "Search is temporarily unavailable. Try again." });
+
+    res.status(502).json({
+      error: "Search provider is not responding. Please try again."
+    });
   }
 });
 
