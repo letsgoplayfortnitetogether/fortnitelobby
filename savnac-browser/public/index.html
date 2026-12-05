@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savnac Browser</title>
+<style>
+:root {
+  --bg:#100c04;
+  --panel:#211909;
+  --text:#fff4d6;
+  --muted:#b9a77e;
+  --gold:#e9b949;
+  --border:#493719;
+}
+body.light {
+  --bg:#f5edda;
+  --panel:#fffaf0;
+  --text:#2c2414;
+  --muted:#776b54;
+  --gold:#a87513;
+  --border:#dfd0ad;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  transition:.2s;
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 6%;
+  border-bottom:1px solid var(--border);
+}
+.logo { color:var(--gold); font-size:23px; font-weight:900; letter-spacing:2px; }
+button {
+  cursor:pointer;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:11px 16px;
+  background:var(--panel);
+  color:var(--text);
+}
+main {
+  width:min(760px,92%);
+  margin:13vh auto 50px;
+  text-align:center;
+}
+h1 { font-size:clamp(38px,8vw,66px); margin:0 0 10px; }
+h1 span { color:var(--gold); }
+.subtitle { color:var(--muted); margin-bottom:35px; }
+.search {
+  display:flex;
+  gap:8px;
+  padding:8px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:15px;
+}
+input {
+  min-width:0;
+  flex:1;
+  padding:13px;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--text);
+  font-size:16px;
+}
+.search button {
+  background:var(--gold);
+  color:#211707;
+  border:0;
+  font-weight:bold;
+}
+#status { color:var(--muted); margin:25px 0; }
+.result {
+  text-align:left;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  margin:13px 0;
+}
+.result a { color:var(--gold); font-size:18px; font-weight:bold; text-decoration:none; }
+.result a:hover { text-decoration:underline; }
+.result p { color:var(--muted); line-height:1.5; overflow-wrap:anywhere; }
+footer { text-align:center; color:var(--muted); padding:30px; font-size:13px; }
+@media(max-width:500px) {
+  header { padding:15px 4%; }
+  .search { flex-wrap:wrap; }
+  .search button { width:100%; }
+  main { margin-top:10vh; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SAVNAC</div>
+  <button id="themeButton">☀️ / 🌙 Theme</button>
+</header>
+
+<main>
+  <h1>Savnac <span>Browser</span></h1>
+  <div class="subtitle">Explore the web. Discover something great.</div>
+
+  <form class="search" id="searchForm">
+    <input id="searchInput" type="search"
+      placeholder="Search anything..." autocomplete="off" required>
+    <button type="submit">Search</button>
+  </form>
+
+  <div id="status">Search the web with Savnac.</div>
+  <section id="results"></section>
+</main>
+
+<footer>Powered by Savnac Browser</footer>
+
+<script>
+const form = document.getElementById("searchForm");
+const input = document.getElementById("searchInput");
+const results = document.getElementById("results");
+const status = document.getElementById("status");
+
+document.getElementById("themeButton").onclick = () => {
+  document.body.classList.toggle("light");
+};
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const query = input.value.trim();
+  if (!query) return;
+
+  results.replaceChildren();
+  status.textContent = "Searching the web...";
+
+  try {
+    const response = await fetch("/api/search?q=" + encodeURIComponent(query));
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error || "Search failed.");
+
+    if (!data.results || data.results.length === 0) {
+      status.textContent = "No results found. Try another search.";
+      return;
+    }
+
+    status.textContent = "Search results for: " + query;
+
+    data.results.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "result";
+
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = item.title;
+
+      const description = document.createElement("p");
+      description.textContent = item.snippet || item.url;
+
+      card.append(link, description);
+      results.append(card);
+    });
+  } catch (error) {
+    status.textContent = error.message || "Something went wrong. Try again.";
+  }
+});
+</script>
+</body>
+</html>
