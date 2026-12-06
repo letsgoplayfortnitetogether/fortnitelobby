@@ -16,10 +16,10 @@
   --text:#f7f6fb;
   --muted:#92919f;
   --border:rgba(255,255,255,.10);
-  --purple:#8b4dff;
-  --purple2:#6525db;
+  --purple:#7130d4;
+  --purple2:#4d159e;
   --font-size:13px;
-  --accent:139,77,255;
+  --accent:113,48,212;
 }
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
@@ -48,7 +48,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   background:var(--sidebar);
   border-right:1px solid var(--border);
   z-index:5;
-  flex-shrink:0
+  flex-shrink:0;
+  transition:width .2s,min-width .2s
+}
+body.compact-sidebar .sidebar{
+  width:205px;
+  min-width:205px
 }
 
 /* SAVNAC LOGO */
@@ -70,12 +75,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-size:23px;
   font-weight:950;
   letter-spacing:-3px;
-  background:
-    linear-gradient(145deg,#bd96ff 0%,#8b4dff 45%,#4c1ca8 100%);
-  border:1px solid #c5a6ff77;
-  box-shadow:
-    0 5px 20px #8b4dff55,
-    inset 0 1px 2px #ffffff77;
+  background:linear-gradient(145deg,#a77be8 0%,#7130d4 45%,#35106f 100%);
+  border:1px solid #a77be877;
+  box-shadow:0 5px 20px #7130d455,inset 0 1px 2px #ffffff55;
   text-shadow:0 2px 5px #351078
 }
 .brand-name{
@@ -153,8 +155,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   letter-spacing:1.4px;
   text-transform:uppercase
 }
-
-/* WORKSPACE HEADER AND NEW TAB BUTTON */
 .workspace-heading{
   display:flex;
   align-items:center;
@@ -173,7 +173,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   border:1px solid var(--border);
   border-radius:8px;
   background:var(--panel);
-  color:#c9aaff;
+  color:#b99ae9;
   font-size:19px;
   line-height:1;
   transition:.18s
@@ -213,7 +213,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   flex-shrink:0;
   border-radius:7px;
   background:rgba(var(--accent),.10);
-  color:#c5a5ff;
+  color:#b99ae9;
   font-size:13px;
   font-weight:800
 }
@@ -295,8 +295,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   min-width:0;
   overflow:auto;
   background:
-    radial-gradient(ellipse 60% 43% at 32% 0%,#46128d66,transparent 75%),
-    radial-gradient(ellipse 40% 30% at 75% 0%,#26064b44,transparent 80%),
+    radial-gradient(ellipse 60% 43% at 32% 0%,#35106b66,transparent 75%),
+    radial-gradient(ellipse 40% 30% at 75% 0%,#1c063544,transparent 80%),
     var(--bg)
 }
 
@@ -339,7 +339,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   transition:.2s
 }
 .search-box:focus-within{
-  border-color:#a77aff;
+  border-color:var(--purple);
   box-shadow:0 0 0 3px rgba(var(--accent),.18)
 }
 .search-box:before{
@@ -414,8 +414,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   border-radius:10px;
   background:white
 }
-
-/* FULL RIGHT-SIDE PAGES */
 #viewer.full-page{
   display:flex;
   flex-direction:column;
@@ -494,7 +492,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   width:27px;
   height:27px;
   border-radius:8px;
-  color:#c9aaff;
+  color:#b99ae9;
   background:rgba(var(--accent),.15);
   font-size:14px
 }
@@ -514,7 +512,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-size:12px
 }
 .setting-row select{
-  max-width:145px;
+  max-width:155px;
   padding:8px;
   border:1px solid var(--border);
   border-radius:8px;
@@ -548,22 +546,30 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .toggle.on:after{left:20px}
 .color-options{
   display:flex;
-  gap:7px;
+  gap:9px;
   align-items:center
 }
 .color-choice{
-  width:22px;
-  height:22px;
+  width:25px;
+  height:25px;
   padding:0;
-  border:2px solid transparent;
-  border-radius:50%
+  border:2px solid #ffffff18;
+  border-radius:50%;
+  transition:.18s
 }
-.color-choice.active{outline:2px solid white;outline-offset:2px}
-.color-purple{background:#8b4dff}
-.color-blue{background:#3587ff}
-.color-green{background:#21b981}
-.color-pink{background:#ed5ba8}
-.color-orange{background:#ef9238}
+.color-choice:hover{transform:scale(1.12)}
+.color-choice.active{
+  outline:2px solid white;
+  outline-offset:3px;
+  border-color:white
+}
+
+/* DARKER ACCENT COLOR SWATCHES */
+.color-purple{background:#54209e}
+.color-blue{background:#174c9e}
+.color-green{background:#126b4c}
+.color-pink{background:#96305f}
+.color-orange{background:#98501b}
 
 /* LIGHT THEME */
 body.light{
@@ -605,6 +611,15 @@ body.light .brand-name{
   background-clip:text;
   color:transparent
 }
+body.light .tab.active{
+  background:#e9e2f3;
+  color:#292033;
+  border-color:#d7cce6
+}
+body.light .side-link.selected{
+  background:#e9e2f3;
+  color:#54209e
+}
 
 /* REDUCED MOTION */
 body.reduce-motion *,
@@ -621,6 +636,10 @@ body.reduce-motion *:after{
     width:195px;
     min-width:195px;
     padding:8px 7px
+  }
+  body.compact-sidebar .sidebar{
+    width:165px;
+    min-width:165px
   }
   .brand{padding:7px 6px 12px}
   .brand-name{font-size:15px}
@@ -639,6 +658,10 @@ body.reduce-motion *:after{
     width:150px;
     min-width:150px;
     padding:6px 5px
+  }
+  body.compact-sidebar .sidebar{
+    width:125px;
+    min-width:125px
   }
   .brand-logo{width:29px;height:29px;font-size:18px}
   .brand-name{font-size:12px;letter-spacing:1px}
@@ -815,12 +838,18 @@ body.reduce-motion *:after{
           <option value="small">Small</option>
           <option value="medium">Medium</option>
           <option value="large">Large</option>
+          <option value="extra-large">Extra large</option>
         </select>
       </div>
 
       <div class="setting-row">
         <span>Reduce animations</span>
         <button class="toggle" id="motionToggle" onclick="toggleMotion()"></button>
+      </div>
+
+      <div class="setting-row">
+        <span>Compact sidebar</span>
+        <button class="toggle" id="compactToggle" onclick="toggleCompactSidebar()"></button>
       </div>
     </div>
 
@@ -839,13 +868,23 @@ body.reduce-motion *:after{
       </div>
 
       <div class="setting-row">
+        <span>Open search results inside Savnac</span>
+        <button class="toggle" id="insideToggle" onclick="toggleInsideSavnac()"></button>
+      </div>
+
+      <div class="setting-row">
         <span>Open new tabs</span>
         <span style="color:var(--muted)">Savnac Home</span>
       </div>
 
       <div class="setting-row">
-        <span>Keyboard shortcut</span>
-        <span style="color:var(--muted)">Ctrl + D</span>
+        <span>Focus address bar</span>
+        <span style="color:var(--muted)">Ctrl + L</span>
+      </div>
+
+      <div class="setting-row">
+        <span>New tab shortcut</span>
+        <span style="color:var(--muted)">Ctrl + T</span>
       </div>
     </div>
 
@@ -894,8 +933,18 @@ body.reduce-motion *:after{
       </div>
 
       <div class="setting-row">
+        <span>Confirm before closing tabs</span>
+        <button class="toggle" id="closeConfirmToggle" onclick="toggleCloseConfirm()"></button>
+      </div>
+
+      <div class="setting-row">
         <span>Close current tab</span>
         <button class="small-button" onclick="closeTab(activeTab)">Close</button>
+      </div>
+
+      <div class="setting-row">
+        <span>Create new tab</span>
+        <button class="small-button" onclick="makeTab()">New tab</button>
       </div>
     </div>
 
@@ -925,7 +974,7 @@ body.reduce-motion *:after{
 
       <div class="setting-row">
         <span>Version</span>
-        <span style="color:var(--muted)">1.1</span>
+        <span style="color:var(--muted)">1.2</span>
       </div>
 
       <div class="setting-row">
@@ -949,15 +998,18 @@ let settings={
   accent:"purple",
   fontSize:"medium",
   reduceMotion:false,
-  confirmClear:true
+  confirmClear:true,
+  compactSidebar:false,
+  openInsideSavnac:true,
+  confirmClose:true
 };
 
 const accentColors={
-  purple:{hex:"#8b4dff",rgb:"139,77,255"},
-  blue:{hex:"#3587ff",rgb:"53,135,255"},
-  green:{hex:"#21b981",rgb:"33,185,129"},
-  pink:{hex:"#ed5ba8",rgb:"237,91,168"},
-  orange:{hex:"#ef9238",rgb:"239,146,56"}
+  purple:{hex:"#7130d4",rgb:"113,48,212"},
+  blue:{hex:"#174c9e",rgb:"23,76,158"},
+  green:{hex:"#126b4c",rgb:"18,107,76"},
+  pink:{hex:"#96305f",rgb:"150,48,95"},
+  orange:{hex:"#98501b",rgb:"152,80,27"}
 };
 
 function currentTab(){
@@ -1034,6 +1086,8 @@ function renderTabs(){
 
 function closeTab(index){
   if(tabs.length===1){
+    if(settings.confirmClose&&!confirm("Close this tab and open a new one?"))return;
+
     tabs[0]={
       title:"New Tab",
       url:"",
@@ -1045,6 +1099,8 @@ function closeTab(index){
     };
     activeTab=0;
   }else{
+    if(settings.confirmClose&&!confirm("Close this tab?"))return;
+
     tabs.splice(index,1);
 
     if(activeTab>index)activeTab--;
@@ -1303,8 +1359,16 @@ function renderSearchResults(results){
     const link=document.createElement("a");
     link.href=url.href;
     link.textContent=url.hostname+url.pathname;
-    link.target="_blank";
-    link.rel="noopener noreferrer";
+
+    if(settings.openInsideSavnac){
+      link.addEventListener("click",event=>{
+        event.preventDefault();
+        loadPage(url.href);
+      });
+    }else{
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+    }
 
     const visit=document.createElement("button");
     visit.className="small-button";
@@ -1509,7 +1573,8 @@ function changeFontSize(size){
   const sizes={
     small:"12px",
     medium:"13px",
-    large:"15px"
+    large:"15px",
+    "extra-large":"17px"
   };
 
   document.documentElement.style.setProperty(
@@ -1538,11 +1603,39 @@ function toggleConfirm(){
   saveSettings();
 }
 
+function toggleCompactSidebar(){
+  settings.compactSidebar=!settings.compactSidebar;
+
+  document.body.classList.toggle("compact-sidebar",settings.compactSidebar);
+  $("compactToggle").classList.toggle("on",settings.compactSidebar);
+
+  saveSettings();
+}
+
+function toggleInsideSavnac(){
+  settings.openInsideSavnac=!settings.openInsideSavnac;
+
+  $("insideToggle").classList.toggle("on",settings.openInsideSavnac);
+
+  saveSettings();
+}
+
+function toggleCloseConfirm(){
+  settings.confirmClose=!settings.confirmClose;
+
+  $("closeConfirmToggle").classList.toggle("on",settings.confirmClose);
+
+  saveSettings();
+}
+
 function updateSettingsControls(){
   $("fontSizeSelect").value=settings.fontSize;
 
   $("motionToggle").classList.toggle("on",settings.reduceMotion);
   $("confirmToggle").classList.toggle("on",settings.confirmClear);
+  $("compactToggle").classList.toggle("on",settings.compactSidebar);
+  $("insideToggle").classList.toggle("on",settings.openInsideSavnac);
+  $("closeConfirmToggle").classList.toggle("on",settings.confirmClose);
 
   document.querySelectorAll(".color-choice").forEach(button=>{
     button.classList.toggle(
@@ -1567,13 +1660,15 @@ function resetSettings(){
     accent:"purple",
     fontSize:"medium",
     reduceMotion:false,
-    confirmClear:true
+    confirmClear:true,
+    compactSidebar:false,
+    openInsideSavnac:true,
+    confirmClose:true
   };
 
-  document.body.classList.remove("reduce-motion");
+  document.body.classList.remove("reduce-motion","compact-sidebar");
 
   localStorage.removeItem("savnacTheme");
-
   document.body.classList.remove("light");
 
   saveSettings();
@@ -1597,10 +1692,13 @@ function clearAllData(){
     accent:"purple",
     fontSize:"medium",
     reduceMotion:false,
-    confirmClear:true
+    confirmClear:true,
+    compactSidebar:false,
+    openInsideSavnac:true,
+    confirmClose:true
   };
 
-  document.body.classList.remove("light","reduce-motion");
+  document.body.classList.remove("light","reduce-motion","compact-sidebar");
 
   applySettings();
   renderBookmarks();
@@ -1620,6 +1718,11 @@ function applySettings(){
     settings.reduceMotion
   );
 
+  document.body.classList.toggle(
+    "compact-sidebar",
+    settings.compactSidebar
+  );
+
   updateSettingsControls();
 }
 
@@ -1636,7 +1739,7 @@ function loadSettings(){
       settings.accent="purple";
     }
 
-    if(!["small","medium","large"].includes(settings.fontSize)){
+    if(!["small","medium","large","extra-large"].includes(settings.fontSize)){
       settings.fontSize="medium";
     }
 
