@@ -120,6 +120,11 @@ body.compact-sidebar .sidebar{width:205px;min-width:205px}
 .result-card h3{margin:0 0 7px;color:white;font-size:14px}
 .result-card p{color:#aaa;font-size:12px;line-height:1.5}
 .result-card a{color:#b995ff;font-size:11px;overflow-wrap:anywhere}
+.result-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.result-actions a{display:inline-block}
+.results-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.results-toolbar select{padding:9px 12px;border:1px solid rgba(var(--accent),.3);border-radius:10px;background:#201b2b;color:white;font-size:11px}
+.search-status{color:var(--muted);font-size:11px;margin-bottom:13px}
 .empty-state{padding:30px;color:var(--muted);text-align:center;border:1px dashed #383542;border-radius:12px}
 
 /* SETTINGS */
@@ -177,6 +182,7 @@ body.light .side-link:hover .side-icon{color:white}
 body.light .toggle{background:#c9c3d1;border-color:#bcb4c8}
 body.light .toggle.on{background:var(--purple);border-color:var(--purple)}
 body.light .toggle:after{background:white}
+body.light .results-toolbar select{background:#f4f1f8;color:#222}
 
 /* MOTION */
 body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -203,6 +209,7 @@ body.reduce-motion .workspace::before{transform:none;opacity:.7}
   .home-page h1{font-size:38px}
   .setting-row{gap:7px}.setting-row select{max-width:145px;min-width:100px}
   .color-options{gap:7px}.color-choice{width:23px;height:23px}
+  .results-toolbar{align-items:flex-start}
 }
 </style>
 </head>
@@ -266,7 +273,14 @@ body.reduce-motion .workspace::before{transform:none;opacity:.7}
 </section>
 
 <section class="content-page" id="results">
-  <div class="page-heading"><div><h2 id="resultsHeading">Search results</h2><p>Search results from Savnac</p></div><button class="small-button" onclick="goHome()">Home</button></div>
+  <div class="page-heading">
+    <div><h2 id="resultsHeading">Search results</h2><p id="resultsSubheading">Search results from Savnac</p></div>
+    <button class="small-button" onclick="goHome()">Home</button>
+  </div>
+  <div class="results-toolbar">
+    <span class="search-status" id="searchStatus">Ready to search</span>
+    <button class="small-button" id="externalSearchButton" type="button" onclick="openCurrentSearchExternally()">Open search engine</button>
+  </div>
   <div class="results-list" id="resultsList"></div>
 </section>
 
@@ -357,7 +371,7 @@ body.reduce-motion .workspace::before{transform:none;opacity:.7}
       <h3><span>✦</span> About Savnac</h3>
       <p>Your personal browsing space.</p>
       <div class="setting-row"><span>Application</span><span style="color:var(--muted)">Savnac</span></div>
-      <div class="setting-row"><span>Version</span><span style="color:var(--muted)">1.3</span></div>
+      <div class="setting-row"><span>Version</span><span style="color:var(--muted)">1.4</span></div>
       <div class="setting-row"><span>Platform</span><span style="color:var(--muted)">Savnac Browser</span></div>
     </div>
   </div>
@@ -416,7 +430,11 @@ function saveSettings(){
 }
 
 function makeTab(){
-  tabs.push({title:"New Tab",url:"",mode:"home",history:[],position:-1,results:[],query:""});
+  tabs.push({
+    title:"New Tab",url:"",mode:"home",
+    history:[],position:-1,results:[],query:"",
+    searchRequestId:0
+  });
   activeTab=tabs.length-1;
   renderTabs();
   showTab();
@@ -450,7 +468,11 @@ function renderTabs(){
 function closeTab(index){
   if(tabs.length===1){
     if(settings.confirmClose&&!confirm("Close this tab and open a new one?"))return;
-    tabs[0]={title:"New Tab",url:"",mode:"home",history:[],position:-1,results:[],query:""};
+    tabs[0]={
+      title:"New Tab",url:"",mode:"home",
+      history:[],position:-1,results:[],query:"",
+      searchRequestId:0
+    };
     activeTab=0;
   }else{
     if(settings.confirmClose&&!confirm("Close this tab?"))return;
@@ -485,6 +507,7 @@ function loadInternalPage(path,title){
   tab.title=title;
   tab.mode="page";
   tab.query="";
+  tab.results=[];
   pushHistory(tab);
   renderTabs();
   showTab();
@@ -498,10 +521,6 @@ function isInternalPage(value){
   }catch{return false}
 }
 
-/*
-  External pages now load directly in the browser frame.
-  This removes the dependency on the /api/proxy backend route.
-*/
 function getDisplayUrl(value){
   if(!value)return "about:blank";
   return value;
@@ -534,6 +553,8 @@ function showTab(){
   }else if(tab.mode==="results"){
     $("results").style.display="block";
     $("resultsHeading").textContent="Results for: "+tab.query;
+    $("resultsSubheading").textContent="Search results from "+(searchEngines[settings.searchEngine]?.name||"Savnac");
+    $("externalSearchButton").style.display="inline-block";
     renderSearchResults(tab.results||[]);
   }
 
@@ -542,7 +563,13 @@ function showTab(){
 
 /* HISTORY */
 function saveHistoryEntry(tab){
-  browsingHistory.unshift({title:tab.title,url:tab.url,mode:tab.mode,query:tab.query||"",time:new Date().toLocaleString()});
+  browsingHistory.unshift({
+    title:tab.title,
+    url:tab.url,
+    mode:tab.mode,
+    query:tab.query||"",
+    time:new Date().toLocaleString()
+  });
   browsingHistory=browsingHistory.slice(0,100);
   saveData();
   updateSettingsStats();
@@ -550,7 +577,12 @@ function saveHistoryEntry(tab){
 
 function pushHistory(tab){
   tab.history=tab.history.slice(0,tab.position+1);
-  tab.history.push({url:tab.url,title:tab.title,mode:tab.mode,query:tab.query||""});
+  tab.history.push({
+    url:tab.url,
+    title:tab.title,
+    mode:tab.mode,
+    query:tab.query||""
+  });
   tab.position=tab.history.length-1;
   saveHistoryEntry(tab);
 }
@@ -585,17 +617,22 @@ function loadPage(value,addHistory=true){
 
   const tab=currentTab();
   if(!tab)return;
+
+  // Invalidate any search request still running for this tab.
+  tab.searchRequestId=(tab.searchRequestId||0)+1;
   tab.url=url;
   tab.title=new URL(url).hostname.replace(/^www\./,"");
   tab.mode="page";
   tab.query="";
+  tab.results=[];
+
   if(addHistory)pushHistory(tab);
   renderTabs();
   showTab();
 }
 
 /* SEARCH */
-function searchWeb(query,addHistory=true){
+async function searchWeb(query,addHistory=true){
   const cleanQuery=String(query||"").trim();
   if(!cleanQuery)return;
 
@@ -606,32 +643,118 @@ function searchWeb(query,addHistory=true){
   const tab=currentTab();
   if(!tab)return;
 
-  /*
-    If the user switches off "Open search results inside Savnac",
-    send the search to a normal browser tab.
-  */
   if(!settings.openInsideSavnac){
     window.open(searchUrl,"_blank","noopener,noreferrer");
     return;
   }
 
+  const requestId=(tab.searchRequestId||0)+1;
+  tab.searchRequestId=requestId;
   tab.query=cleanQuery;
-  tab.url=searchUrl;
+  tab.url="";
   tab.title=engine.name+" Search";
-  tab.mode="page";
+  tab.mode="results";
+  tab.results=[];
 
   if(addHistory)pushHistory(tab);
+
   renderTabs();
   showTab();
+
+  $("resultsHeading").textContent="Results for: "+cleanQuery;
+  $("resultsSubheading").textContent="Searching with "+engine.name;
+  $("searchStatus").textContent="Searching...";
+  $("resultsList").innerHTML=
+    '<div class="empty-state">Searching the web with '+escapeHTML(engine.name)+'...</div>';
+
+  $("externalSearchButton").style.display="inline-block";
+
+  try{
+    const response=await fetch(
+      "/api/search?engine="+encodeURIComponent(engineKey)+
+      "&q="+encodeURIComponent(cleanQuery),
+      {
+        method:"GET",
+        headers:{"Accept":"application/json"},
+        signal:AbortSignal.timeout(25000)
+      }
+    );
+
+    let data;
+    try{
+      data=await response.json();
+    }catch{
+      throw new Error("The server returned an invalid response.");
+    }
+
+    if(!response.ok){
+      throw new Error(data.error||"Search could not be completed.");
+    }
+
+    // Ignore old responses if another search was started in this tab.
+    if(tab.searchRequestId!==requestId)return;
+
+    tab.results=Array.isArray(data.results)?data.results:[];
+    tab.searchProvider=data.engine||engineKey;
+
+    if(currentTab()===tab&&tab.mode==="results"){
+      $("resultsHeading").textContent="Results for: "+cleanQuery;
+      $("resultsSubheading").textContent="Results from "+engine.name;
+      $("searchStatus").textContent=
+        tab.results.length+" result"+(tab.results.length===1?"":"s")+" found";
+      renderSearchResults(tab.results);
+    }
+
+  }catch(error){
+    if(tab.searchRequestId!==requestId)return;
+
+    console.error("Savnac search error:",error);
+
+    if(currentTab()===tab&&tab.mode==="results"){
+      $("searchStatus").textContent="Search unavailable";
+      $("resultsList").innerHTML=
+        '<div class="empty-state">'+
+        '<strong>Search could not be completed.</strong><br><br>'+
+        escapeHTML(error.message||"Please try again.")+
+        '<br><br>Try another search engine or open the search engine directly.'+
+        '</div>';
+    }
+  }
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function openCurrentSearchExternally(){
+  const tab=currentTab();
+  if(!tab||!tab.query)return;
+
+  const engine=searchEngines[settings.searchEngine]||searchEngines.duckduckgo;
+  const url=engine.url+encodeURIComponent(tab.query);
+
+  window.open(url,"_blank","noopener,noreferrer");
 }
 
 function renderSearchResults(results){
   const area=$("resultsList");
   area.innerHTML="";
+
   if(!results.length){
-    area.innerHTML='<div class="empty-state">No results were returned. Try another search.</div>';
+    area.innerHTML=
+      '<div class="empty-state">'+
+      'No results were returned. The search engine may be blocking automated requests, or there may be no matching results.'+
+      '<br><br>Try another search engine or open the search engine directly.'+
+      '</div>';
     return;
   }
+
   results.forEach(item=>{
     let url;
     try{
@@ -641,28 +764,35 @@ function renderSearchResults(results){
 
     const card=document.createElement("article");
     card.className="result-card";
+
     const heading=document.createElement("h3");
     heading.textContent=item.title||url.hostname;
+
     const snippet=document.createElement("p");
     snippet.textContent=item.snippet||"";
+
     const link=document.createElement("a");
     link.href=url.href;
     link.textContent=url.hostname+url.pathname;
-    if(settings.openInsideSavnac){
-      link.addEventListener("click",event=>{
-        event.preventDefault();
-        loadPage(url.href);
-      });
-    }else{
-      link.target="_blank";
-      link.rel="noopener noreferrer";
-    }
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+
+    const actions=document.createElement("div");
+    actions.className="result-actions";
+
     const visit=document.createElement("button");
     visit.className="small-button";
     visit.textContent="View inside Savnac";
-    visit.style.marginTop="12px";
     visit.onclick=()=>loadPage(url.href);
-    card.append(heading,snippet,link,document.createElement("br"),visit);
+
+    const external=document.createElement("a");
+    external.href=url.href;
+    external.target="_blank";
+    external.rel="noopener noreferrer";
+    external.textContent="Open in new tab";
+
+    actions.append(visit,external);
+    card.append(heading,snippet,link,actions);
     area.appendChild(card);
   });
 }
@@ -671,11 +801,14 @@ function renderSearchResults(results){
 function goHome(){
   const tab=currentTab();
   if(!tab)return;
+
+  tab.searchRequestId=(tab.searchRequestId||0)+1;
   tab.url="";
   tab.title="New Tab";
   tab.mode="home";
   tab.query="";
   tab.results=[];
+
   pushHistory(tab);
   renderTabs();
   showTab();
@@ -687,29 +820,49 @@ function goBack(){
   tab.position--;
   restoreHistory(tab);
 }
+
 function goForward(){
   const tab=currentTab();
   if(!tab||tab.position>=tab.history.length-1)return;
   tab.position++;
   restoreHistory(tab);
 }
+
 function restoreHistory(tab){
   const item=tab.history[tab.position];
-  tab.url=item.url;
+  if(!item)return;
+
+  tab.searchRequestId=(tab.searchRequestId||0)+1;
+  tab.url=item.url||"";
   tab.title=item.title;
   tab.mode=item.mode;
   tab.query=item.query||"";
   tab.results=[];
+
   renderTabs();
-  showTab();
+
+  if(tab.mode==="results"){
+    const index=tabs.indexOf(tab);
+    if(index!==-1){
+      activeTab=index;
+      renderTabs();
+    }
+    searchWeb(tab.query,false);
+  }else{
+    showTab();
+  }
 }
+
 function reloadPage(){
   const tab=currentTab();
   if(!tab)return;
+
   if(tab.mode==="page"){
     $("pageFrame").src=getDisplayUrl(tab.url);
   }else if(tab.mode==="results"){
     searchWeb(tab.query,false);
+  }else if(tab.mode==="home"){
+    showTab();
   }
 }
 
@@ -720,30 +873,51 @@ function renderBookmarks(){updateSettingsStats()}
 function showHistory(){
   hidePages();
   $("historyPage").style.display="block";
+
   const area=$("historyList");
   area.innerHTML="";
+
   if(!browsingHistory.length){
     area.innerHTML='<div class="empty-state">No browsing history yet.</div>';
     return;
   }
+
   browsingHistory.forEach(item=>{
     const card=document.createElement("article");
     card.className="result-card";
+
     const heading=document.createElement("h3");
-    heading.textContent=item.title;
+    heading.textContent=item.title||"Browsing activity";
+
     const detail=document.createElement("p");
-    detail.textContent=item.url||("Search: "+item.query);
+    detail.textContent=item.mode==="results"
+      ?"Search: "+(item.query||"")
+      :(item.url||"Savnac");
+
     const time=document.createElement("p");
     time.textContent=item.time;
+
     const open=document.createElement("button");
     open.className="small-button";
     open.textContent="Open again";
-    open.onclick=()=>item.url?loadPage(item.url):searchWeb(item.query);
+
+    open.onclick=()=>{
+      if(item.mode==="results"&&item.query){
+        searchWeb(item.query);
+      }else if(item.url){
+        loadPage(item.url);
+      }else{
+        goHome();
+      }
+    };
+
     card.append(heading,detail,time,open);
     area.appendChild(card);
   });
 }
+
 function shouldConfirm(){return settings.confirmClear}
+
 function clearHistory(){
   if(shouldConfirm()&&!confirm("Clear your browsing history?"))return;
   browsingHistory=[];
@@ -751,6 +925,7 @@ function clearHistory(){
   showHistory();
   updateSettingsStats();
 }
+
 function clearBookmarks(){
   if(shouldConfirm()&&!confirm("Clear all bookmarks?"))return;
   bookmarks=[];
@@ -772,6 +947,7 @@ function showSettings(){
 function updateThemeToggle(){
   $("themeToggle").classList.toggle("on",document.body.classList.contains("light"));
 }
+
 function toggleTheme(){
   document.body.classList.toggle("light");
   localStorage.setItem("savnacTheme",document.body.classList.contains("light")?"light":"dark");
@@ -789,20 +965,30 @@ function changeBackground(background){
 
 function setAccent(color){
   if(!accentColors[color])return;
+
   settings.accent=color;
   const selected=accentColors[color];
+
   document.documentElement.style.setProperty("--purple",selected.hex);
   document.documentElement.style.setProperty("--purple2",selected.hex);
   document.documentElement.style.setProperty("--accent",selected.rgb);
+
   document.querySelectorAll(".color-choice").forEach(button=>{
     button.classList.toggle("active",button.dataset.color===color);
   });
+
   saveSettings();
 }
 
 function changeFontSize(size){
   settings.fontSize=size;
-  const sizes={small:"12px",medium:"13px",large:"15px","extra-large":"17px"};
+  const sizes={
+    small:"12px",
+    medium:"13px",
+    large:"15px",
+    "extra-large":"17px"
+  };
+
   document.documentElement.style.setProperty("--font-size",sizes[size]||"13px");
   saveSettings();
 }
@@ -820,22 +1006,26 @@ function toggleMotion(){
   $("motionToggle").classList.toggle("on",settings.reduceMotion);
   saveSettings();
 }
+
 function toggleConfirm(){
   settings.confirmClear=!settings.confirmClear;
   $("confirmToggle").classList.toggle("on",settings.confirmClear);
   saveSettings();
 }
+
 function toggleCompactSidebar(){
   settings.compactSidebar=!settings.compactSidebar;
   document.body.classList.toggle("compact-sidebar",settings.compactSidebar);
   $("compactToggle").classList.toggle("on",settings.compactSidebar);
   saveSettings();
 }
+
 function toggleInsideSavnac(){
   settings.openInsideSavnac=!settings.openInsideSavnac;
   $("insideToggle").classList.toggle("on",settings.openInsideSavnac);
   saveSettings();
 }
+
 function toggleCloseConfirm(){
   settings.confirmClose=!settings.confirmClose;
   $("closeConfirmToggle").classList.toggle("on",settings.confirmClose);
@@ -846,11 +1036,13 @@ function updateSettingsControls(){
   $("fontSizeSelect").value=settings.fontSize;
   $("backgroundSelect").value=settings.background||"aurora";
   $("searchEngineSelect").value=settings.searchEngine||"duckduckgo";
+
   $("motionToggle").classList.toggle("on",settings.reduceMotion);
   $("confirmToggle").classList.toggle("on",settings.confirmClear);
   $("compactToggle").classList.toggle("on",settings.compactSidebar);
   $("insideToggle").classList.toggle("on",settings.openInsideSavnac);
   $("closeConfirmToggle").classList.toggle("on",settings.confirmClose);
+
   document.querySelectorAll(".color-choice").forEach(button=>{
     button.classList.toggle("active",button.dataset.color===settings.accent);
   });
@@ -858,6 +1050,7 @@ function updateSettingsControls(){
 
 function updateSettingsStats(){
   if(!$("tabCount"))return;
+
   $("tabCount").textContent=tabs.length;
   $("bookmarkCount").textContent=bookmarks.length;
   $("historyCount").textContent=browsingHistory.length;
@@ -865,18 +1058,26 @@ function updateSettingsStats(){
 
 function defaultSettings(){
   return {
-    accent:"purple",fontSize:"medium",reduceMotion:false,
-    confirmClear:true,compactSidebar:false,openInsideSavnac:true,
-    confirmClose:true,background:"aurora",searchEngine:"duckduckgo"
+    accent:"purple",
+    fontSize:"medium",
+    reduceMotion:false,
+    confirmClear:true,
+    compactSidebar:false,
+    openInsideSavnac:true,
+    confirmClose:true,
+    background:"aurora",
+    searchEngine:"duckduckgo"
   };
 }
 
 function resetSettings(){
   if(!confirm("Reset all Savnac settings to their defaults?"))return;
+
   settings=defaultSettings();
   document.body.classList.remove("reduce-motion","compact-sidebar");
   localStorage.removeItem("savnacTheme");
   document.body.classList.remove("light");
+
   saveSettings();
   applySettings();
   updateThemeToggle();
@@ -885,18 +1086,24 @@ function resetSettings(){
 
 function clearAllData(){
   if(!confirm("This will delete your bookmarks, browsing history, and saved settings. Continue?"))return;
+
   bookmarks=[];
   browsingHistory=[];
   saveData();
+
   localStorage.removeItem("savnacSettings");
   localStorage.removeItem("savnacTheme");
+
   settings=defaultSettings();
+
   document.body.classList.remove("light","reduce-motion","compact-sidebar");
+
   applySettings();
   renderBookmarks();
   updateSettingsControls();
   updateThemeToggle();
   updateSettingsStats();
+
   alert("Savnac data has been cleared.");
 }
 
@@ -905,8 +1112,10 @@ function applySettings(){
   changeFontSize(settings.fontSize);
   changeBackground(settings.background||"aurora");
   changeSearchEngine(settings.searchEngine||"duckduckgo");
+
   document.body.classList.toggle("reduce-motion",settings.reduceMotion);
   document.body.classList.toggle("compact-sidebar",settings.compactSidebar);
+
   updateSettingsControls();
 }
 
@@ -914,11 +1123,25 @@ function loadSettings(){
   try{
     const saved=JSON.parse(localStorage.getItem("savnacSettings")||"{}");
     settings={...settings,...saved};
+
     if(!accentColors[settings.accent])settings.accent="purple";
-    if(!["small","medium","large","extra-large"].includes(settings.fontSize))settings.fontSize="medium";
-    if(!["aurora","space","galaxy","ocean","neon","midnight","sunset","waves"].includes(settings.background))settings.background="aurora";
-    if(!searchEngines[settings.searchEngine])settings.searchEngine="duckduckgo";
-  }catch(error){console.warn("Could not load settings.",error)}
+
+    if(!["small","medium","large","extra-large"].includes(settings.fontSize)){
+      settings.fontSize="medium";
+    }
+
+    if(!["aurora","space","galaxy","ocean","neon","midnight","sunset","waves"].includes(settings.background)){
+      settings.background="aurora";
+    }
+
+    if(!searchEngines[settings.searchEngine]){
+      settings.searchEngine="duckduckgo";
+    }
+
+  }catch(error){
+    console.warn("Could not load settings.",error);
+  }
+
   applySettings();
 }
 
@@ -928,6 +1151,7 @@ $("addressForm").addEventListener("submit",event=>{
   navigate($("addressInput").value);
   $("addressInput").blur();
 });
+
 $("homeForm").addEventListener("submit",event=>{
   event.preventDefault();
   navigate($("homeInput").value);
@@ -941,10 +1165,12 @@ document.addEventListener("keydown",event=>{
     $("addressInput").focus();
     $("addressInput").select();
   }
+
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="t"){
     event.preventDefault();
     makeTab();
   }
+
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="w"){
     event.preventDefault();
     closeTab(activeTab);
@@ -955,8 +1181,10 @@ document.addEventListener("keydown",event=>{
 try{
   bookmarks=JSON.parse(localStorage.getItem("savnacBookmarks")||"[]");
   browsingHistory=JSON.parse(localStorage.getItem("savnacHistory")||"[]");
+
   if(!Array.isArray(bookmarks))bookmarks=[];
   if(!Array.isArray(browsingHistory))browsingHistory=[];
+
 }catch{
   bookmarks=[];
   browsingHistory=[];
@@ -965,6 +1193,7 @@ try{
 if(localStorage.getItem("savnacTheme")==="light"){
   document.body.classList.add("light");
 }
+
 loadSettings();
 renderBookmarks();
 updateThemeToggle();
