@@ -15,13 +15,11 @@ const PORT = process.env.PORT || 3000;
 app.set("trust proxy", 1);
 app.use(helmet({ contentSecurityPolicy: false }));
 
-// Serve Savnac's website files
 app.use(express.static("public"));
 
-// Visitor counter
 let onlineUsers = 0;
 
-io.on("connection", (socket) => {
+io.on("connection", socket => {
   onlineUsers++;
   io.emit("userCount", onlineUsers);
 
@@ -31,68 +29,253 @@ io.on("connection", (socket) => {
   });
 });
 
-// Health check for Render
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", name: "Savnac Browser" });
 });
 
-// Search
+// Search engine configurations
+const searchEngines = {
+  google: {
+    url: "https://www.google.com/search?q=",
+    selectors: ["div.MjjYud", "div.g"]
+  },
+  brave: {
+    url: "https://search.brave.com/search?q=",
+    selectors: ["div.snippet", ".snippet"]
+  },
+  duckduckgo: {
+    url: "https://html.duckduckgo.com/html/?q=",
+    selectors: [".result"]
+  },
+  bing: {
+    url: "https://www.bing.com/search?q=",
+    selectors: ["li.b_algo"]
+  },
+  yahoo: {
+    url: "https://search.yahoo.com/search?p=",
+    selectors: ["div.dd.algo", ".algo"]
+  },
+  ecosia: {
+    url: "https://www.ecosia.org/search?q=",
+    selectors: ["article", ".result"]
+  },
+  startpage: {
+    url: "https://www.startpage.com/sp/search?query=",
+    selectors: [".w-gl__result", ".result"]
+  }
+};
+
+function cleanResultUrl(href, baseUrl) {
+  if (!href) return null;
+
+  try {
+    let url = new URL(href, baseUrl);
+
+    // Unwrap DuckDuckGo redirect links.
+    if (url.hostname.includes("duckduckgo.com")) {
+      const redirect = url.searchParams.get("uddg");
+      if (redirect) url = new URL(redirect);
+    }
+
+    if (!["http:", "https:"].includes(url.protocol)) {
+      return null;
+    }
+
+    // Do not return search engine internal links.
+    const blocked = [
+      "google.com",
+      "bing.com",
+      "search.brave.com",
+      "duckduckgo.com",
+      "search.yahoo.com",
+      "ecosia.org",
+      "startpage.com"
+    ];
+
+    if (blocked.some(host =>
+      url.hostname === host || url.hostname.endsWith("." + host)
+    )) {
+      return null;
+    }
+
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+function extractResults(html, engine, baseUrl) {
+  const $ = cheerio.load(html);
+  const results = [];
+  const seen = new Set();
+
+  const addResult = (element, titleElement, snippetElement) => {
+    if (results.length >= 10) return;
+
+    const link = $(titleElement).is("a")
+      ? $(titleElement)
+      : $(titleElement).find("a").first();
+
+    const href = link.attr("href");
+    const url = cleanResultUrl(href, baseUrl);
+
+    if (!url || seen.has(url)) return;
+
+    const title = link.text().trim();
+    if (!title || title.length < 2) return;
+
+    const snippet = snippetElement
+      ? $(snippetElement).text().trim()
+      : $(element).text().trim();
+
+    seen.add(url);
+
+    results.push({
+      title: title.slice(0, 250),
+      url,
+      snippet: snippet.slice(0, 600)
+    });
+  };
+
+  // Engine-specific result selectors.
+  if (engine === "duckduckgo") {
+    $(".result").each((_, element) => {
+      addResult(
+        element,
+        $(element).find(".result__a").first(),
+        $(element).find(".result__snippet").first()
+      );
+    });
+  }
+
+  if (engine === "bing") {
+    $("li.b_algo").each((_, element) => {
+      addResult(
+        element,
+        $(element).find("h2 a").first(),
+        $(element).find("p").first()
+      );
+    });
+  }
+
+  if (engine === "google") {
+    $("div.MjjYud, div.g").each((_, element) => {
+      const link = $(element).find("a").filter((_, a) => {
+        return $(a).find("h3").length > 0;
+      }).first();
+
+      if (link.length) {
+        addResult(
+          element,
+          link,
+          $(element).find(".VwiC3b").first()
+        );
+      }
+    });
+  }
+
+  if (engine === "brave") {
+    $(".snippet").each((_, element) => {
+      addResult(
+        element,
+        $(element).find(".snippet-title a, a").first(),
+        $(element).find(".snippet-description").first()
+      );
+    });
+  }
+
+  if (engine === "yahoo") {
+    $("div.dd.algo, .algo").each((_, element) => {
+      addResult(
+        element,
+        $(element).find("h3 a").first(),
+        $(element).find(".compText, p").first()
+      );
+    });
+  }
+
+  if (engine === "ecosia") {
+    $("article, .result").each((_, element) => {
+      addResult(
+        element,
+        $(element).find("a.result-title, h2 a, h3 a, a").first(),
+        $(element).find("p").first()
+      );
+    });
+  }
+
+  if (engine === "startpage") {
+    $(".w-gl__result, .result").each((_, element) => {
+      addResult(
+        element,
+        $(element).find("a.w-gl__result-title, a.result-title, h2 a, a").first(),
+        $(element).find("p").first()
+      );
+    });
+  }
+
+  return results;
+}
+
+// Savnac search API
 app.get("/api/search", rateLimit({
   windowMs: 60000,
-  limit: 30
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false
 }), async (req, res) => {
-  const q = String(req.query.q || "").trim().slice(0, 180);
+  const query = String(req.query.q || "").trim().slice(0, 180);
+  const engine = String(req.query.engine || "duckduckgo").toLowerCase();
 
-  if (!q) {
+  if (!query) {
     return res.status(400).json({
       error: "Enter something to search."
     });
   }
 
+  if (!searchEngines[engine]) {
+    return res.status(400).json({
+      error: "That search engine is not supported."
+    });
+  }
+
+  const config = searchEngines[engine];
+  const searchUrl = config.url + encodeURIComponent(query);
+
   try {
-    const response = await fetch(
-      "https://api.duckduckgo.com/?q=" +
-      encodeURIComponent(q) +
-      "&format=json&no_html=1&skip_disambig=1",
-      { signal: AbortSignal.timeout(15000) }
-    );
+    const response = await fetch(searchUrl, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9"
+      },
+      signal: AbortSignal.timeout(20000)
+    });
 
-    if (!response.ok) throw new Error("Search unavailable");
-
-    const data = await response.json();
-    const results = [];
-
-    if (data.AbstractText && data.AbstractURL) {
-      results.push({
-        title: data.Heading || q,
-        url: data.AbstractURL,
-        snippet: data.AbstractText
-      });
+    if (!response.ok) {
+      throw new Error("Search engine returned HTTP " + response.status);
     }
 
-    function collectTopics(topics) {
-      for (const item of topics || []) {
-        if (results.length >= 10) return;
+    const html = await response.text();
 
-        if (item.Topics) {
-          collectTopics(item.Topics);
-        } else if (item.Text && item.FirstURL) {
-          results.push({
-            title: item.Text.split(" - ")[0],
-            url: item.FirstURL,
-            snippet: item.Text
-          });
-        }
-      }
+    if (html.length > 5 * 1024 * 1024) {
+      throw new Error("Search response was too large.");
     }
 
-    collectTopics(data.RelatedTopics);
-    res.json({ query: q, results });
+    const results = extractResults(html, engine, searchUrl);
+
+    res.json({
+      query,
+      engine,
+      results,
+      count: results.length
+    });
 
   } catch (error) {
-    console.error("Search error:", error);
+    console.error("Search error:", engine, error.message);
+
     res.status(502).json({
-      error: "Search is temporarily unavailable."
+      error: "This search engine could not return results right now. It may be temporarily blocking automated requests."
     });
   }
 });
@@ -222,7 +405,6 @@ app.get(["/site", "/site/*"], rateLimit({
   }
 });
 
-// Start server
 server.listen(PORT, "0.0.0.0", () => {
   console.log("Savnac Browser running on port " + PORT);
 });
