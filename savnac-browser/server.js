@@ -35,32 +35,25 @@ app.get("/api/health", (req, res) => {
 // Supported search engines
 const searchEngines = {
   google: {
-    url: "https://www.google.com/search?q=",
-    selectors: ["div.MjjYud", "div.g"]
+    url: "https://www.google.com/search?q="
   },
   brave: {
-    url: "https://search.brave.com/search?q=",
-    selectors: [".snippet"]
+    url: "https://search.brave.com/search?q="
   },
   duckduckgo: {
-    url: "https://html.duckduckgo.com/html/?q=",
-    selectors: [".result"]
+    url: "https://html.duckduckgo.com/html/?q="
   },
   bing: {
-    url: "https://www.bing.com/search?q=",
-    selectors: ["li.b_algo"]
+    url: "https://www.bing.com/search?q="
   },
   yahoo: {
-    url: "https://search.yahoo.com/search?p=",
-    selectors: ["div.dd.algo", ".algo"]
+    url: "https://search.yahoo.com/search?p="
   },
   ecosia: {
-    url: "https://www.ecosia.org/search?q=",
-    selectors: ["article", ".result"]
+    url: "https://www.ecosia.org/search?q="
   },
   startpage: {
-    url: "https://www.startpage.com/sp/search?query=",
-    selectors: [".w-gl__result", ".result"]
+    url: "https://www.startpage.com/sp/search?query="
   }
 };
 
@@ -82,8 +75,8 @@ function cleanResultUrl(href, baseUrl) {
   try {
     let url = new URL(href, baseUrl);
 
-    // Unwrap DuckDuckGo redirect links.
     const redirect = url.searchParams.get("uddg");
+
     if (redirect) {
       url = new URL(redirect);
     }
@@ -113,7 +106,9 @@ function extractResults(html, engine, baseUrl) {
   const seen = new Set();
 
   function addResult(element, link, snippet) {
-    if (results.length >= 10 || !link || !link.length) return;
+    if (results.length >= 10 || !link || !link.length) {
+      return;
+    }
 
     const href = link.attr("href");
     const url = cleanResultUrl(href, baseUrl);
@@ -124,7 +119,7 @@ function extractResults(html, engine, baseUrl) {
 
     if (!title || title.length < 2) return;
 
-    const description = snippet
+    const description = snippet && snippet.length
       ? snippet.text().trim()
       : $(element).text().trim();
 
@@ -173,11 +168,18 @@ function extractResults(html, engine, baseUrl) {
   }
 
   if (engine === "brave") {
-    $(".snippet").each((_, element) => {
+    $(".snippet, .snippet-content, .snippet[data-type]").each((_, element) => {
+      const link = $(element)
+        .find(".snippet-title a, a[href]")
+        .filter((_, a) => $(a).text().trim().length > 1)
+        .first();
+
       addResult(
         element,
-        $(element).find(".snippet-title a, a").first(),
-        $(element).find(".snippet-description").first()
+        link,
+        $(element).find(
+          ".snippet-description, .snippet-description-text, p"
+        ).first()
       );
     });
   }
@@ -193,23 +195,33 @@ function extractResults(html, engine, baseUrl) {
   }
 
   if (engine === "ecosia") {
-    $("article, .result").each((_, element) => {
+    $("article, .result, .web-result").each((_, element) => {
+      const link = $(element)
+        .find("a.result-title, h2 a, h3 a, a[href]")
+        .filter((_, a) => $(a).text().trim().length > 1)
+        .first();
+
       addResult(
         element,
-        $(element).find("a.result-title, h2 a, h3 a, a").first(),
-        $(element).find("p").first()
+        link,
+        $(element).find("p, .description").first()
       );
     });
   }
 
   if (engine === "startpage") {
-    $(".w-gl__result, .result").each((_, element) => {
+    $(".w-gl__result, .result, .result-item").each((_, element) => {
+      const link = $(element)
+        .find(
+          "a.w-gl__result-title, a.result-title, h2 a, a[href]"
+        )
+        .filter((_, a) => $(a).text().trim().length > 1)
+        .first();
+
       addResult(
         element,
-        $(element).find(
-          "a.w-gl__result-title, a.result-title, h2 a, a"
-        ).first(),
-        $(element).find("p").first()
+        link,
+        $(element).find("p, .description").first()
       );
     });
   }
@@ -219,6 +231,11 @@ function extractResults(html, engine, baseUrl) {
 
 async function fetchSearchResults(engine, query) {
   const config = searchEngines[engine];
+
+  if (!config) {
+    throw new Error("Unsupported search engine.");
+  }
+
   const searchUrl = config.url + encodeURIComponent(query);
 
   const response = await fetch(searchUrl, {
@@ -234,13 +251,15 @@ async function fetchSearchResults(engine, query) {
   });
 
   if (!response.ok) {
-    throw new Error("Search engine returned HTTP " + response.status);
+    throw new Error(
+      "Search engine returned HTTP " + response.status
+    );
   }
 
   const type = response.headers.get("content-type") || "";
 
   if (!type.includes("text/html")) {
-    throw new Error("Search engine did not return an HTML page.");
+    throw new Error("Search engine did not return HTML.");
   }
 
   const html = await response.text();
@@ -249,7 +268,63 @@ async function fetchSearchResults(engine, query) {
     throw new Error("Search response was too large.");
   }
 
-  return extractResults(html, engine, response.url || searchUrl);
+  return extractResults(
+    html,
+    engine,
+    response.url || searchUrl
+  );
+}
+
+// Search engine fallback system
+async function searchWithFallback(selectedEngine, query) {
+  // Always try the user's selected engine first.
+  const enginesToTry = [
+    selectedEngine,
+    "google",
+    "bing",
+    "duckduckgo"
+  ];
+
+  const tried = new Set();
+
+  for (const engine of enginesToTry) {
+    if (tried.has(engine)) continue;
+
+    tried.add(engine);
+
+    try {
+      console.log("Searching with:", engine);
+
+      const results = await fetchSearchResults(
+        engine,
+        query
+      );
+
+      if (results.length > 0) {
+        return {
+          source: engine,
+          fallback: engine !== selectedEngine,
+          results
+        };
+      }
+
+      console.log(
+        engine + " returned no usable results."
+      );
+
+    } catch (error) {
+      console.error(
+        engine + " search failed:",
+        error.message
+      );
+    }
+  }
+
+  return {
+    source: selectedEngine,
+    fallback: false,
+    results: []
+  };
 }
 
 // Search API
@@ -281,80 +356,32 @@ app.get(
       });
     }
 
-    try {
-      // First, try the engine the user selected.
-      let results = await fetchSearchResults(engine, query);
+    const search = await searchWithFallback(
+      engine,
+      query
+    );
 
-      if (results.length > 0) {
-        return res.json({
-          query,
-          engine,
-          source: engine,
-          fallback: false,
-          results,
-          count: results.length
-        });
-      }
-
-      // If the selected engine returns no usable results,
-      // try DuckDuckGo as a fallback.
-      if (engine !== "duckduckgo") {
-        results = await fetchSearchResults("duckduckgo", query);
-
-        if (results.length > 0) {
-          return res.json({
-            query,
-            engine,
-            source: "duckduckgo",
-            fallback: true,
-            results,
-            count: results.length
-          });
-        }
-      }
-
+    if (search.results.length > 0) {
       return res.json({
         query,
         engine,
-        source: engine,
-        fallback: false,
-        results: [],
-        count: 0,
-        message: "No results were returned. Try another search engine."
-      });
-
-    } catch (error) {
-      console.error("Search error:", engine, error.message);
-
-      // Try DuckDuckGo if the selected engine failed.
-      if (engine !== "duckduckgo") {
-        try {
-          const results = await fetchSearchResults(
-            "duckduckgo",
-            query
-          );
-
-          return res.json({
-            query,
-            engine,
-            source: "duckduckgo",
-            fallback: true,
-            results,
-            count: results.length
-          });
-        } catch (fallbackError) {
-          console.error(
-            "Fallback search error:",
-            fallbackError.message
-          );
-        }
-      }
-
-      return res.status(502).json({
-        error:
-          "Search is temporarily unavailable. The search engine may be blocking automated requests. Try again or choose another engine."
+        source: search.source,
+        fallback: search.fallback,
+        results: search.results,
+        count: search.results.length
       });
     }
+
+    return res.json({
+      query,
+      engine,
+      source: search.source,
+      fallback: false,
+      results: [],
+      count: 0,
+      message:
+        "No results were returned. Try again or choose another search engine."
+    });
   }
 );
 
@@ -502,6 +529,7 @@ app.get(
 
     } catch (error) {
       console.error("Proxy error:", error);
+
       res.status(502).send(
         "Savnac could not load this page."
       );
