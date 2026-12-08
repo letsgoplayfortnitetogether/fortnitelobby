@@ -1,0 +1,974 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07070b">
+<title>Savnac</title>
+
+<style>
+:root{
+  --bg:#07070b;--sidebar:#09090d;--panel:#14141b;--panel2:#1c1c26;
+  --text:#f7f6fb;--muted:#92919f;--border:rgba(255,255,255,.10);
+  --purple:#7130d4;--purple2:#4d159e;--font-size:13px;--accent:113,48,212;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden!important;overscroll-behavior:none}
+body{display:flex;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;font-size:var(--font-size)}
+button,input,select{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease,filter .22s ease}
+button:active{transform:scale(.96)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* SIDEBAR */
+.sidebar{width:255px;min-width:255px;height:100dvh;display:flex;flex-direction:column;padding:12px 10px;background:var(--sidebar);border-right:1px solid var(--border);z-index:5;flex-shrink:0;transition:width .2s,min-width .2s}
+body.compact-sidebar .sidebar{width:205px;min-width:205px}
+.brand{display:flex;align-items:center;gap:11px;padding:9px 10px 19px}
+.brand-logo{display:grid;place-items:center;width:39px;height:39px;flex-shrink:0;border-radius:13px;color:white;font-size:23px;font-weight:950;letter-spacing:-3px;background:linear-gradient(145deg,#a77be8,#7130d4 45%,#35106f);border:1px solid #a77be877;box-shadow:0 5px 20px #7130d455,inset 0 1px 2px #ffffff55;text-shadow:0 2px 5px #351078;animation:logoGlow 4s ease-in-out infinite alternate}
+.brand-name{font-size:18px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#fff,#c7a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-subtitle{display:block;margin-top:3px;color:#777383;font-size:8px;letter-spacing:2px;font-weight:800}
+@keyframes logoGlow{from{box-shadow:0 5px 15px rgba(var(--accent),.25)}to{box-shadow:0 5px 30px rgba(var(--accent),.65),0 0 15px rgba(var(--accent),.25)}}
+.icon-svg{width:17px;height:17px;display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease,filter .25s ease}
+.side-controls{display:flex;align-items:center;gap:5px;margin-bottom:10px}
+.side-controls button{display:grid;place-items:center;width:36px;height:35px;border:1px solid transparent;border-radius:11px;background:linear-gradient(145deg,rgba(255,255,255,.045),transparent);color:#aaa9b5}
+.side-controls button:hover{background:linear-gradient(145deg,rgba(var(--accent),.28),rgba(var(--accent),.09));border-color:rgba(var(--accent),.42);color:white;transform:translateY(-2px);box-shadow:0 5px 15px rgba(var(--accent),.20)}
+.side-controls button:hover .icon-svg{transform:scale(1.15)}
+.side-controls button:active{transform:translateY(0) scale(.92)}
+.side-spacer{flex:1}
+.side-address{display:flex;align-items:center;gap:9px;height:41px;padding:0 11px;border-radius:12px;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--border);transition:border-color .25s,box-shadow .25s,background .25s}
+.side-address:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px rgba(var(--accent),.14),0 5px 18px rgba(var(--accent),.10)}
+.side-address span{color:var(--muted);display:flex}
+.side-address input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:11px}
+.side-address input::placeholder{color:var(--muted)}
+.side-address button{display:none}
+.side-divider{height:1px;background:var(--border);margin:12px 0 9px}
+.side-label{padding:10px 10px 5px;color:#6f6e7b;font-size:9px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.workspace-heading{display:flex;align-items:center;justify-content:space-between;padding-right:5px}
+.workspace-heading .side-label{padding:10px 10px 5px}
+.new-tab-button{display:grid;place-items:center;width:31px;height:31px;margin-top:4px;border:1px solid rgba(var(--accent),.4);border-radius:10px;background:linear-gradient(145deg,rgba(var(--accent),.30),rgba(var(--accent),.08));color:#e0ceff;font-size:21px;line-height:1;box-shadow:0 3px 12px rgba(var(--accent),.12)}
+.new-tab-button:hover{color:white;background:linear-gradient(145deg,var(--purple),var(--purple2));border-color:var(--purple);transform:rotate(90deg) scale(1.08);box-shadow:0 0 22px rgba(var(--accent),.45)}
+.side-action,.side-link{display:flex;align-items:center;gap:11px;width:100%;height:40px;padding:0 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:#aaa9b5;text-align:left;font-size:11px;transition:all .25s ease}
+.side-action:hover,.side-link:hover{background:linear-gradient(100deg,rgba(var(--accent),.20),rgba(var(--accent),.045));border-color:rgba(var(--accent),.25);color:white;transform:translateX(3px);box-shadow:0 4px 18px rgba(var(--accent),.10)}
+.side-icon{display:grid;place-items:center;width:27px;height:27px;flex-shrink:0;border-radius:9px;background:rgba(var(--accent),.12);color:#b99ae9;transition:all .25s ease}
+.side-link:hover .side-icon{background:var(--purple);color:white;transform:scale(1.08);box-shadow:0 0 13px rgba(var(--accent),.35)}
+#tabs{display:flex;flex-direction:column;gap:4px;margin-top:5px;overflow:auto;max-height:150px}
+.tab{display:flex;align-items:center;gap:8px;width:100%;height:37px;padding:0 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:#aaa9b5;font-size:11px}
+.tab:hover{background:rgba(var(--accent),.14);border-color:rgba(var(--accent),.25);color:white;transform:translateX(2px)}
+.tab.active{background:linear-gradient(100deg,rgba(var(--accent),.25),rgba(var(--accent),.07));color:white;border-color:rgba(var(--accent),.38);box-shadow:inset 3px 0 var(--purple),0 3px 12px rgba(var(--accent),.08)}
+.tab-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.tab-close{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:7px;background:transparent;color:#85838e;font-size:16px}
+.tab-close:hover{background:#e04455;color:white;box-shadow:0 3px 10px #e0445544}
+.side-bottom{display:flex;flex-direction:column;gap:3px;margin-top:auto;padding-top:10px;border-top:1px solid var(--border)}
+.side-link.selected{background:linear-gradient(110deg,rgba(var(--accent),.25),rgba(var(--accent),.07));border-color:rgba(var(--accent),.3);color:#c9aaff;box-shadow:inset 3px 0 var(--purple)}
+
+/* MAIN AREA */
+.browser-shell{flex:1;min-width:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+.top-header,.navigation,.bookmark-bar,.status-bar,footer{display:none!important}
+.workspace{position:relative;isolation:isolate;flex:1;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#07070b}
+.workspace > *{position:relative;z-index:1}
+.workspace::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:1;background:radial-gradient(ellipse at 25% 25%,rgba(113,48,212,.36),transparent 42%),radial-gradient(ellipse at 75% 35%,rgba(35,65,180,.27),transparent 42%),radial-gradient(ellipse at 50% 85%,rgba(115,35,180,.24),transparent 45%);filter:blur(25px);animation:backgroundDrift 5s ease-in-out infinite alternate}
+.workspace::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+@keyframes backgroundDrift{0%{transform:translate(-2%,-2%) scale(1)}50%{transform:translate(3%,2%) scale(1.08)}100%{transform:translate(-2%,4%) scale(1.12)}}
+.workspace[data-background="aurora"]::before{background:radial-gradient(ellipse at 20% 25%,rgba(113,48,212,.48),transparent 42%),radial-gradient(ellipse at 80% 30%,rgba(35,100,220,.35),transparent 42%),radial-gradient(ellipse at 50% 90%,rgba(180,40,180,.30),transparent 48%)}
+.workspace[data-background="space"]{background:#03040d}
+.workspace[data-background="space"]::before{background:radial-gradient(ellipse at 20% 25%,rgba(30,40,130,.38),transparent 45%),radial-gradient(ellipse at 80% 70%,rgba(90,20,150,.32),transparent 45%),radial-gradient(ellipse at 50% 50%,rgba(20,70,130,.18),transparent 55%);animation-duration:8s}
+.workspace[data-background="galaxy"]{background:#090313}
+.workspace[data-background="galaxy"]::before{background:radial-gradient(ellipse at 15% 20%,rgba(130,35,210,.48),transparent 40%),radial-gradient(ellipse at 85% 25%,rgba(220,40,150,.28),transparent 42%),radial-gradient(ellipse at 50% 85%,rgba(75,35,180,.42),transparent 48%);animation-duration:4s}
+.workspace[data-background="ocean"]{background:#031018}
+.workspace[data-background="ocean"]::before{background:radial-gradient(ellipse at 20% 30%,rgba(0,130,180,.42),transparent 44%),radial-gradient(ellipse at 80% 65%,rgba(0,70,150,.40),transparent 45%),radial-gradient(ellipse at 50% 90%,rgba(0,160,150,.22),transparent 45%);animation-duration:7s}
+.workspace[data-background="neon"]{background:#080510}
+.workspace[data-background="neon"]::before{background:radial-gradient(ellipse at 20% 20%,rgba(180,20,220,.35),transparent 42%),radial-gradient(ellipse at 80% 75%,rgba(0,110,230,.35),transparent 42%);animation-duration:3.5s}
+.workspace[data-background="neon"]::after{opacity:.75;background-size:32px 32px;background-image:linear-gradient(rgba(170,90,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(170,90,255,.09) 1px,transparent 1px);mask-image:linear-gradient(to bottom,black,transparent 100%)}
+.workspace[data-background="midnight"]{background:#050509}
+.workspace[data-background="midnight"]::before{background:radial-gradient(ellipse at 50% 0%,rgba(55,55,90,.22),transparent 55%);animation:none}
+.workspace[data-background="sunset"]{background:#10070b}
+.workspace[data-background="sunset"]::before{background:radial-gradient(ellipse at 20% 25%,rgba(210,65,85,.35),transparent 44%),radial-gradient(ellipse at 80% 60%,rgba(210,90,35,.28),transparent 45%),radial-gradient(ellipse at 50% 95%,rgba(110,35,130,.32),transparent 45%);animation-duration:6s}
+.workspace[data-background="waves"]{background:#080b16}
+.workspace[data-background="waves"]::before{background:radial-gradient(ellipse at 20% 20%,rgba(30,90,220,.42),transparent 42%),radial-gradient(ellipse at 75% 75%,rgba(110,45,210,.35),transparent 45%),radial-gradient(ellipse at 50% 50%,rgba(0,160,190,.18),transparent 50%);animation-duration:3s}
+
+/* HOME */
+.home-page{min-height:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;text-align:center}
+.home-label,.home-description,.section-heading,.shortcuts{display:none}
+.home-page h1{margin:0 0 37px;font-size:clamp(48px,6vw,75px);line-height:1;letter-spacing:-4px;font-weight:650}
+.home-page h1 span{display:block;width:max-content;margin:9px auto 0;padding-bottom:13px;border-bottom:3px solid white}
+.search-box{display:flex;align-items:center;width:min(760px,90%);height:61px;padding:0 18px;border:1px solid rgba(255,255,255,.17);border-radius:17px;background:linear-gradient(145deg,rgba(27,25,39,.94),rgba(15,14,23,.91));backdrop-filter:blur(18px);box-shadow:0 15px 50px rgba(0,0,0,.3),0 0 25px rgba(var(--accent),.08);transition:all .3s ease}
+.search-box:before{content:"";width:19px;height:19px;flex-shrink:0;margin-right:13px;background:currentColor;color:#aaa;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center/contain no-repeat}
+.search-box:hover{border-color:rgba(var(--accent),.6);box-shadow:0 15px 50px rgba(0,0,0,.35),0 0 30px rgba(var(--accent),.18);transform:translateY(-2px)}
+.search-box:focus-within{border-color:var(--purple);box-shadow:0 0 0 4px rgba(var(--accent),.15),0 0 35px rgba(var(--accent),.25);transform:translateY(-3px)}
+.search-box input{flex:1;min-width:0;padding:10px 0;border:0;outline:0;background:transparent;color:white;font-size:14px}
+.search-box input::placeholder{color:#888792}
+.search-box button{display:none}
+
+/* GENERAL PAGES */
+.content-page{display:none;min-height:100%;padding:27px}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.page-heading h2{margin:0;font-size:22px;font-weight:750}
+.page-heading p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.small-button{position:relative;overflow:hidden;padding:10px 15px;border:1px solid rgba(var(--accent),.38);border-radius:11px;background:linear-gradient(135deg,rgba(var(--accent),.25),rgba(var(--accent),.08));color:white;font-size:11px;font-weight:700;letter-spacing:.1px;box-shadow:0 3px 12px rgba(0,0,0,.15);transition:all .22s ease}
+.small-button:hover{background:linear-gradient(135deg,var(--purple),var(--purple2));border-color:var(--purple);color:white;transform:translateY(-2px);box-shadow:0 7px 20px rgba(var(--accent),.32)}
+.small-button:active{transform:translateY(0) scale(.97)}
+.viewer-notice{display:none}
+.viewer-frame{display:none;width:100%;height:100%;min-height:0;border:0;border-radius:0;background:white}
+#viewer.full-page{display:flex;flex-direction:column;width:100%;height:100%;min-height:100%;padding:0;overflow:hidden}
+#viewer.full-page .page-heading,#viewer.full-page .viewer-notice{display:none!important}
+#viewer.full-page .viewer-frame{display:block;flex:1;width:100%;height:100%;min-height:0;border:0;border-radius:0;background:white}
+.results-list{display:grid;gap:10px}
+.result-card{padding:16px;border:1px solid var(--border);border-radius:12px;background:rgba(18,18,27,.85);backdrop-filter:blur(12px);transition:all .25s ease}
+.result-card:hover{border-color:rgba(var(--accent),.35);transform:translateY(-3px);box-shadow:0 10px 25px #0003}
+.result-card h3{margin:0 0 7px;color:white;font-size:14px}
+.result-card p{color:#aaa;font-size:12px;line-height:1.5}
+.result-card a{color:#b995ff;font-size:11px;overflow-wrap:anywhere}
+.empty-state{padding:30px;color:var(--muted);text-align:center;border:1px dashed #383542;border-radius:12px}
+
+/* SETTINGS */
+.settings-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:1000px;padding-bottom:30px}
+.settings-card{position:relative;overflow:hidden;padding:19px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(18,18,27,.85);backdrop-filter:blur(15px);box-shadow:0 8px 25px #0002;transition:all .3s ease}
+.settings-card::before{content:"";position:absolute;top:0;left:10%;width:80%;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--accent),.65),transparent)}
+.settings-card:hover{border-color:rgba(var(--accent),.30);transform:translateY(-2px);box-shadow:0 12px 35px #0004}
+.settings-card h3{display:flex;align-items:center;gap:9px;margin:0 0 7px;font-size:14px}
+.settings-card h3 span{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;color:#c8a9ff;background:rgba(var(--accent),.15)}
+.settings-card h3 .icon-svg{width:16px;height:16px}
+.settings-card p{margin:0 0 15px;color:var(--muted);font-size:11px;line-height:1.5}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--border);font-size:12px}
+.setting-row select{max-width:190px;min-width:115px;padding:9px 32px 9px 11px;border:1px solid rgba(var(--accent),.25);border-radius:10px;background-color:#201b2b;color:white;font-size:11px;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23c8a9ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;transition:border-color .2s,box-shadow .2s,background-color .2s}
+.setting-row select:hover{border-color:rgba(var(--accent),.65);background-color:#292036}
+.setting-row select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(var(--accent),.15)}
+.setting-row select option{background:#17131f;color:white}
+.setting-row .small-button{padding:8px 12px}
+.toggle{width:44px;min-width:44px;height:25px;border:1px solid rgba(255,255,255,.10);border-radius:20px;background:#34343e;position:relative;padding:0;box-shadow:inset 0 2px 5px #0006;transition:background .25s,border-color .25s,box-shadow .25s}
+.toggle:after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:linear-gradient(145deg,#fff,#d8d5df);box-shadow:0 2px 6px #0008;transition:left .25s cubic-bezier(.2,.8,.2,1),transform .25s}
+.toggle:hover{border-color:rgba(var(--accent),.5);filter:brightness(1.15)}
+.toggle:active{transform:scale(.94)}
+.toggle.on{background:linear-gradient(120deg,var(--purple2),var(--purple));border-color:rgba(var(--accent),.7);box-shadow:0 0 15px rgba(var(--accent),.3),inset 0 1px 3px #ffffff22}
+.toggle.on:after{left:22px;background:white;box-shadow:0 1px 7px rgba(0,0,0,.4)}
+.color-options{display:flex;gap:10px;align-items:center}
+.color-choice{width:26px;height:26px;padding:0;border:2px solid #ffffff22;border-radius:50%;box-shadow:0 2px 8px #0005;position:relative}
+.color-choice:hover{transform:scale(1.15);box-shadow:0 0 13px rgba(var(--accent),.35)}
+.color-choice.active{outline:2px solid white;outline-offset:3px;border-color:white;box-shadow:0 0 17px rgba(var(--accent),.45)}
+.color-purple{background:#54209e}.color-blue{background:#174c9e}.color-green{background:#126b4c}.color-pink{background:#96305f}.color-orange{background:#98501b}
+
+/* LIGHT THEME */
+body.light{--bg:#eeeaf5;--sidebar:#f7f5fa;--panel:#fff;--panel2:#e9e4f0;--text:#24202c;--muted:#777181;--border:rgba(50,35,75,.16)}
+body.light .workspace{background:#eeeaf5}
+body.light .workspace::before{background:radial-gradient(ellipse at 25% 25%,rgba(145,95,230,.28),transparent 40%),radial-gradient(ellipse at 75% 45%,rgba(75,110,220,.18),transparent 40%)}
+body.light .workspace::after{background-image:linear-gradient(rgba(60,35,90,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(60,35,90,.035) 1px,transparent 1px)}
+body.light .home-page h1{color:#292033}
+body.light .home-page h1 span{border-color:#292033}
+body.light .search-box{background:linear-gradient(145deg,#fff,#f8f5fc);border-color:#c9c1d4}
+body.light .search-box input{color:#222}
+body.light .settings-card,body.light .result-card{background:rgba(255,255,255,.9)}
+body.light .result-card h3{color:#292033}
+body.light .setting-row select{background-color:#f4f1f8;color:#222;border-color:#d6cce2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2354209e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+body.light .setting-row select option{background:#fff;color:#222}
+body.light .side-address{background:white}
+body.light .side-address input{color:#222}
+body.light .brand-name{background:linear-gradient(90deg,#38205d,#8b4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.light .tab.active{background:#e9e2f3;color:#292033;border-color:#d7cce6}
+body.light .side-link.selected{color:#54209e}
+body.light .small-button{color:#292033}
+body.light .small-button:hover{color:white}
+body.light .side-controls button{color:#655d70}
+body.light .side-controls button:hover{color:white}
+body.light .side-link,body.light .side-action,body.light .tab{color:#625c6d}
+body.light .side-link:hover,body.light .side-action:hover,body.light .tab:hover{color:#332443}
+body.light .side-link:hover .side-icon{color:white}
+body.light .toggle{background:#c9c3d1;border-color:#bcb4c8}
+body.light .toggle.on{background:var(--purple);border-color:var(--purple)}
+body.light .toggle:after{background:white}
+
+/* MOTION */
+body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.reduce-motion .workspace::before{transform:none;opacity:.7}
+
+/* MOBILE */
+@media(max-width:700px){
+  .sidebar{width:195px;min-width:195px;padding:8px 7px}
+  body.compact-sidebar .sidebar{width:165px;min-width:165px}
+  .brand{padding:7px 6px 12px}.brand-name{font-size:15px}
+  .home-page h1{font-size:48px;letter-spacing:-3px;margin-bottom:30px}
+  .search-box{width:100%;height:53px}.search-box input{font-size:12px}
+  .content-page{padding:15px}.settings-layout{grid-template-columns:1fr}
+  .settings-card:hover,.result-card:hover{transform:none}
+}
+@media(max-width:430px){
+  .sidebar{width:150px;min-width:150px;padding:6px 5px}
+  body.compact-sidebar .sidebar{width:125px;min-width:125px}
+  .brand-logo{width:29px;height:29px;font-size:18px}
+  .brand-name{font-size:12px;letter-spacing:1px}.brand-subtitle{font-size:7px}
+  .side-address{padding:0 6px}.side-address input{font-size:9px}
+  .side-link,.side-action{font-size:10px;padding:0 6px;gap:7px}
+  .new-tab-button{width:24px;height:24px;font-size:17px}
+  .home-page h1{font-size:38px}
+  .setting-row{gap:7px}.setting-row select{max-width:145px;min-width:100px}
+  .color-options{gap:7px}.color-choice{width:23px;height:23px}
+}
+</style>
+</head>
+
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-logo">S</div>
+    <div><div class="brand-name">SAVNAC</div><span class="brand-subtitle">YOUR BROWSING SPACE</span></div>
+  </div>
+
+  <div class="side-controls">
+    <button onclick="goBack()" title="Back" aria-label="Back"><svg class="icon-svg" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button onclick="goForward()" title="Forward" aria-label="Forward"><svg class="icon-svg" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button onclick="reloadPage()" title="Reload" aria-label="Reload"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.7-2L20 12M4 12l2.7 5a7 7 0 0 0 11.7-2"/></svg></button>
+    <span class="side-spacer"></span>
+    <button onclick="goHome()" title="Home" aria-label="Home"><svg class="icon-svg" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg></button>
+  </div>
+
+  <form class="side-address" id="addressForm">
+    <span><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+    <input id="addressInput" placeholder="Search or enter URL" autocomplete="off">
+    <button type="submit">Go</button>
+  </form>
+
+  <div class="side-divider"></div>
+  <div class="workspace-heading">
+    <div class="side-label">Workspace</div>
+    <button class="new-tab-button" onclick="makeTab()" title="New Tab" aria-label="New Tab">+</button>
+  </div>
+  <div id="tabs"></div>
+
+  <div class="side-bottom">
+    <div class="side-label">Savnac</div>
+    <button class="side-link" id="aiNav" onclick="openAI()"><span class="side-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></span> AI</button>
+    <button class="side-link" onclick="navigate('https://www.britannica.com')"><span class="side-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/></svg></span> Education</button>
+    <button class="side-link" onclick="navigate('https://www.youtube.com')"><span class="side-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="m10 8 6 4-6 4z"/><rect x="3" y="5" width="18" height="14" rx="4"/></svg></span> Music</button>
+    <button class="side-link" onclick="navigate('https://www.roblox.com')"><span class="side-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="m7 3 14 4-4 14-14-4z"/><path d="m10 10 4 1-1 4-4-1z"/></svg></span> Roblox</button>
+    <button class="side-link" id="accountNav" onclick="showAccount()"><span class="side-icon"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span> Account</button>
+    <button class="side-link" id="settingsNav" onclick="showSettings()"><span class="side-icon"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-3l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.5-2.6 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.5-2.6 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h3l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.5 2.6-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg></span> Settings</button>
+  </div>
+</aside>
+
+<div class="browser-shell">
+<div class="workspace" id="workspace" data-background="aurora">
+
+<section class="home-page" id="home">
+  <div class="home-label">WELCOME</div>
+  <h1>Savnac<span>Explore more.</span></h1>
+  <p class="home-description">Your browsing space.</p>
+  <form class="search-box" id="homeForm">
+    <input id="homeInput" placeholder="Search or enter URL" autocomplete="off">
+    <button type="submit">SEARCH</button>
+  </form>
+</section>
+
+<section class="content-page" id="viewer">
+  <div class="page-heading"><div><h2 id="pageTitle">Website</h2><p id="pageAddress"></p></div></div>
+  <div class="viewer-notice" id="viewerNotice">Some websites do not allow embedding. If a page does not load, try another website.</div>
+  <iframe class="viewer-frame" id="pageFrame" title="Savnac website viewer" sandbox="allow-forms allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin" allow="fullscreen; autoplay; clipboard-read; clipboard-write" referrerpolicy="no-referrer"></iframe>
+</section>
+
+<section class="content-page" id="results">
+  <div class="page-heading"><div><h2 id="resultsHeading">Search results</h2><p>Search results from Savnac</p></div><button class="small-button" onclick="goHome()">Home</button></div>
+  <div class="results-list" id="resultsList"></div>
+</section>
+
+<section class="content-page" id="historyPage">
+  <div class="page-heading"><div><h2>Browsing history</h2><p>Your recent browsing activity</p></div><button class="small-button" onclick="clearHistory()">Clear history</button></div>
+  <div class="results-list" id="historyList"></div>
+</section>
+
+<section class="content-page" id="settingsPage">
+  <div class="page-heading"><div><h2>Settings</h2><p>Customize your Savnac experience</p></div><button class="small-button" onclick="goHome()">Home</button></div>
+
+  <div class="settings-layout">
+    <div class="settings-card">
+      <h3><span>◐</span> Appearance</h3>
+      <p>Customize the way Savnac looks.</p>
+      <div class="setting-row"><span>Light theme</span><button class="toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light theme"></button></div>
+      <div class="setting-row">
+        <span>Background style</span>
+        <select id="backgroundSelect" onchange="changeBackground(this.value)">
+          <option value="aurora">Animated Aurora</option><option value="space">Deep Space</option><option value="galaxy">Purple Galaxy</option><option value="ocean">Ocean Glow</option><option value="neon">Neon Grid</option><option value="midnight">Midnight Black</option><option value="sunset">Sunset</option><option value="waves">Color Waves</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span>Accent color</span>
+        <div class="color-options">
+          <button class="color-choice color-purple" data-color="purple" onclick="setAccent('purple')" title="Purple"></button>
+          <button class="color-choice color-blue" data-color="blue" onclick="setAccent('blue')" title="Blue"></button>
+          <button class="color-choice color-green" data-color="green" onclick="setAccent('green')" title="Green"></button>
+          <button class="color-choice color-pink" data-color="pink" onclick="setAccent('pink')" title="Pink"></button>
+          <button class="color-choice color-orange" data-color="orange" onclick="setAccent('orange')" title="Orange"></button>
+        </div>
+      </div>
+      <div class="setting-row"><span>Text size</span><select id="fontSizeSelect" onchange="changeFontSize(this.value)"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="extra-large">Extra large</option></select></div>
+      <div class="setting-row"><span>Reduce animations</span><button class="toggle" id="motionToggle" onclick="toggleMotion()"></button></div>
+      <div class="setting-row"><span>Compact sidebar</span><button class="toggle" id="compactToggle" onclick="toggleCompactSidebar()"></button></div>
+    </div>
+
+    <div class="settings-card">
+      <h3><span>⌕</span> Browsing</h3>
+      <p>Manage your browsing preferences.</p>
+      <div class="setting-row"><span>Homepage</span><span style="color:var(--muted)">Savnac</span></div>
+      <div class="setting-row">
+        <span>Search engine</span>
+        <select id="searchEngineSelect" onchange="changeSearchEngine(this.value)">
+          <option value="google">Google</option>
+          <option value="brave">Brave</option>
+          <option value="duckduckgo">DuckDuckGo</option>
+          <option value="bing">Bing</option>
+          <option value="yahoo">Yahoo</option>
+          <option value="ecosia">Ecosia</option>
+          <option value="startpage">Startpage</option>
+        </select>
+      </div>
+      <div class="setting-row"><span>Open search results inside Savnac</span><button class="toggle" id="insideToggle" onclick="toggleInsideSavnac()"></button></div>
+      <div class="setting-row"><span>Open new tabs</span><span style="color:var(--muted)">Savnac Home</span></div>
+      <div class="setting-row"><span>Focus address bar</span><span style="color:var(--muted)">Ctrl + L</span></div>
+      <div class="setting-row"><span>New tab shortcut</span><span style="color:var(--muted)">Ctrl + T</span></div>
+    </div>
+
+    <div class="settings-card">
+      <h3><span>◈</span> Privacy and data</h3>
+      <p>Manage information saved on this device.</p>
+      <div class="setting-row"><span>Browsing history</span><button class="small-button" onclick="clearHistory()">Clear</button></div>
+      <div class="setting-row"><span>Bookmarks</span><button class="small-button" onclick="clearBookmarks()">Clear</button></div>
+      <div class="setting-row"><span>Confirm before clearing</span><button class="toggle" id="confirmToggle" onclick="toggleConfirm()"></button></div>
+      <div class="setting-row"><span>Clear all Savnac data</span><button class="small-button" onclick="clearAllData()">Clear data</button></div>
+    </div>
+
+    <div class="settings-card">
+      <h3><span>▣</span> Workspace</h3>
+      <p>Manage your Savnac workspace.</p>
+      <div class="setting-row"><span>Current tabs</span><span id="tabCount" style="color:var(--muted)">1</span></div>
+      <div class="setting-row"><span>Saved bookmarks</span><span id="bookmarkCount" style="color:var(--muted)">0</span></div>
+      <div class="setting-row"><span>History entries</span><span id="historyCount" style="color:var(--muted)">0</span></div>
+      <div class="setting-row"><span>Confirm before closing tabs</span><button class="toggle" id="closeConfirmToggle" onclick="toggleCloseConfirm()"></button></div>
+      <div class="setting-row"><span>Close current tab</span><button class="small-button" onclick="closeTab(activeTab)">Close</button></div>
+      <div class="setting-row"><span>Create new tab</span><button class="small-button" onclick="makeTab()">New tab</button></div>
+    </div>
+
+    <div class="settings-card">
+      <h3><span>⚙</span> Advanced</h3>
+      <p>Additional application preferences.</p>
+      <div class="setting-row"><span>Reload application</span><button class="small-button" onclick="location.reload()">Reload</button></div>
+      <div class="setting-row"><span>Reset settings</span><button class="small-button" onclick="resetSettings()">Reset</button></div>
+    </div>
+
+    <div class="settings-card">
+      <h3><span>✦</span> About Savnac</h3>
+      <p>Your personal browsing space.</p>
+      <div class="setting-row"><span>Application</span><span style="color:var(--muted)">Savnac</span></div>
+      <div class="setting-row"><span>Version</span><span style="color:var(--muted)">1.3</span></div>
+      <div class="setting-row"><span>Platform</span><span style="color:var(--muted)">Savnac Browser</span></div>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+let tabs=[],activeTab=0,bookmarks=[],browsingHistory=[];
+
+let settings={
+  accent:"purple",
+  fontSize:"medium",
+  reduceMotion:false,
+  confirmClear:true,
+  compactSidebar:false,
+  openInsideSavnac:true,
+  confirmClose:true,
+  background:"aurora",
+  searchEngine:"duckduckgo"
+};
+
+const accentColors={
+  purple:{hex:"#7130d4",rgb:"113,48,212"},
+  blue:{hex:"#174c9e",rgb:"23,76,158"},
+  green:{hex:"#126b4c",rgb:"18,107,76"},
+  pink:{hex:"#96305f",rgb:"150,48,95"},
+  orange:{hex:"#98501b",rgb:"152,80,27"}
+};
+
+const searchEngines={
+  google:{name:"Google",url:"https://www.google.com/search?igu=1&q="},
+  brave:{name:"Brave",url:"https://search.brave.com/search?q="},
+  duckduckgo:{name:"DuckDuckGo",url:"https://duckduckgo.com/?q="},
+  bing:{name:"Bing",url:"https://www.bing.com/search?q="},
+  yahoo:{name:"Yahoo",url:"https://search.yahoo.com/search?p="},
+  ecosia:{name:"Ecosia",url:"https://www.ecosia.org/search?q="},
+  startpage:{name:"Startpage",url:"https://www.startpage.com/sp/search?query="}
+};
+
+function currentTab(){return tabs[activeTab]}
+
+function saveData(){
+  try{
+    localStorage.setItem("savnacBookmarks",JSON.stringify(bookmarks));
+    localStorage.setItem("savnacHistory",JSON.stringify(browsingHistory));
+  }catch(error){console.warn(error)}
+}
+
+function saveSettings(){
+  try{localStorage.setItem("savnacSettings",JSON.stringify(settings))}
+  catch(error){console.warn(error)}
+}
+
+function makeTab(){
+  tabs.push({title:"New Tab",url:"",mode:"home",history:[],position:-1,results:[],query:""});
+  activeTab=tabs.length-1;
+  renderTabs();
+  showTab();
+}
+
+function renderTabs(){
+  const area=$("tabs");
+  area.innerHTML="";
+  tabs.forEach((tab,index)=>{
+    const wrapper=document.createElement("div");
+    wrapper.className="tab"+(index===activeTab?" active":"");
+    const title=document.createElement("span");
+    title.className="tab-title";
+    title.textContent="✳  "+tab.title;
+    const close=document.createElement("button");
+    close.className="tab-close";
+    close.textContent="×";
+    close.title="Close tab";
+    close.onclick=e=>{e.stopPropagation();closeTab(index)};
+    wrapper.onclick=()=>{
+      activeTab=index;
+      renderTabs();
+      showTab();
+    };
+    wrapper.append(title,close);
+    area.appendChild(wrapper);
+  });
+  updateSettingsStats();
+}
+
+function closeTab(index){
+  if(tabs.length===1){
+    if(settings.confirmClose&&!confirm("Close this tab and open a new one?"))return;
+    tabs[0]={title:"New Tab",url:"",mode:"home",history:[],position:-1,results:[],query:""};
+    activeTab=0;
+  }else{
+    if(settings.confirmClose&&!confirm("Close this tab?"))return;
+    tabs.splice(index,1);
+    if(activeTab>index)activeTab--;
+    else if(activeTab>=tabs.length)activeTab=tabs.length-1;
+  }
+  renderTabs();
+  showTab();
+}
+
+function hidePages(){
+  ["home","viewer","results","historyPage","settingsPage"].forEach(id=>$(id).style.display="none");
+  $("viewer").classList.remove("full-page");
+  document.querySelectorAll(".side-link").forEach(el=>el.classList.remove("selected"));
+}
+
+/* INTERNAL PAGES */
+function openAI(){loadInternalPage("ai.html","Savnac AI")}
+function showAccount(){loadInternalPage("sign-in.html","Account")}
+
+window.addEventListener("message",function(event){
+  if(event.origin!==window.location.origin)return;
+  if(event.source!==$("pageFrame").contentWindow)return;
+  if(event.data&&event.data.type==="SAVNAC_GO_HOME")goHome();
+});
+
+function loadInternalPage(path,title){
+  const tab=currentTab();
+  if(!tab)return;
+  tab.url=new URL(path,window.location.href).href;
+  tab.title=title;
+  tab.mode="page";
+  tab.query="";
+  pushHistory(tab);
+  renderTabs();
+  showTab();
+}
+
+function isInternalPage(value){
+  try{
+    const url=new URL(value,window.location.href);
+    return url.origin===window.location.origin&&
+      (url.pathname.endsWith("/ai.html")||url.pathname.endsWith("/sign-in.html"));
+  }catch{return false}
+}
+
+/*
+  External pages now load directly in the browser frame.
+  This removes the dependency on the /api/proxy backend route.
+*/
+function getDisplayUrl(value){
+  if(!value)return "about:blank";
+  return value;
+}
+
+function showTab(){
+  const tab=currentTab();
+  if(!tab)return;
+
+  hidePages();
+  $("addressInput").value=tab.url||"";
+
+  if(tab.mode==="home"){
+    $("home").style.display="flex";
+    $("pageFrame").src="about:blank";
+  }else if(tab.mode==="page"){
+    $("viewer").style.display="flex";
+    $("viewer").classList.add("full-page");
+    $("pageTitle").textContent=tab.title;
+    $("pageAddress").textContent=tab.url;
+    $("viewerNotice").style.display="none";
+    $("pageFrame").style.display="block";
+
+    const frame=$("pageFrame");
+    const displayUrl=getDisplayUrl(tab.url);
+
+    if(frame.src!==new URL(displayUrl,window.location.href).href){
+      frame.src=displayUrl;
+    }
+  }else if(tab.mode==="results"){
+    $("results").style.display="block";
+    $("resultsHeading").textContent="Results for: "+tab.query;
+    renderSearchResults(tab.results||[]);
+  }
+
+  updateSettingsStats();
+}
+
+/* HISTORY */
+function saveHistoryEntry(tab){
+  browsingHistory.unshift({title:tab.title,url:tab.url,mode:tab.mode,query:tab.query||"",time:new Date().toLocaleString()});
+  browsingHistory=browsingHistory.slice(0,100);
+  saveData();
+  updateSettingsStats();
+}
+
+function pushHistory(tab){
+  tab.history=tab.history.slice(0,tab.position+1);
+  tab.history.push({url:tab.url,title:tab.title,mode:tab.mode,query:tab.query||""});
+  tab.position=tab.history.length-1;
+  saveHistoryEntry(tab);
+}
+
+/* NAVIGATION */
+function navigate(value){
+  const query=String(value||"").trim();
+  if(!query)return;
+
+  if(/^https?:\/\//i.test(query)){
+    loadPage(query);
+  }else if(/^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?(\/.*)?$/i.test(query)&&!query.includes(" ")){
+    loadPage("https://"+query);
+  }else{
+    searchWeb(query);
+  }
+}
+
+function loadPage(value,addHistory=true){
+  let url;
+  try{
+    const parsed=new URL(value);
+    if(!["http:","https:"].includes(parsed.protocol)){
+      alert("Only HTTP and HTTPS websites are supported.");
+      return;
+    }
+    url=parsed.href;
+  }catch{
+    alert("Please enter a valid website address.");
+    return;
+  }
+
+  const tab=currentTab();
+  if(!tab)return;
+  tab.url=url;
+  tab.title=new URL(url).hostname.replace(/^www\./,"");
+  tab.mode="page";
+  tab.query="";
+  if(addHistory)pushHistory(tab);
+  renderTabs();
+  showTab();
+}
+
+/* SEARCH */
+function searchWeb(query,addHistory=true){
+  const cleanQuery=String(query||"").trim();
+  if(!cleanQuery)return;
+
+  const engineKey=settings.searchEngine||"duckduckgo";
+  const engine=searchEngines[engineKey]||searchEngines.duckduckgo;
+  const searchUrl=engine.url+encodeURIComponent(cleanQuery);
+
+  const tab=currentTab();
+  if(!tab)return;
+
+  /*
+    If the user switches off "Open search results inside Savnac",
+    send the search to a normal browser tab.
+  */
+  if(!settings.openInsideSavnac){
+    window.open(searchUrl,"_blank","noopener,noreferrer");
+    return;
+  }
+
+  tab.query=cleanQuery;
+  tab.url=searchUrl;
+  tab.title=engine.name+" Search";
+  tab.mode="page";
+
+  if(addHistory)pushHistory(tab);
+  renderTabs();
+  showTab();
+}
+
+function renderSearchResults(results){
+  const area=$("resultsList");
+  area.innerHTML="";
+  if(!results.length){
+    area.innerHTML='<div class="empty-state">No results were returned. Try another search.</div>';
+    return;
+  }
+  results.forEach(item=>{
+    let url;
+    try{
+      url=new URL(item.url);
+      if(!["http:","https:"].includes(url.protocol))return;
+    }catch{return}
+
+    const card=document.createElement("article");
+    card.className="result-card";
+    const heading=document.createElement("h3");
+    heading.textContent=item.title||url.hostname;
+    const snippet=document.createElement("p");
+    snippet.textContent=item.snippet||"";
+    const link=document.createElement("a");
+    link.href=url.href;
+    link.textContent=url.hostname+url.pathname;
+    if(settings.openInsideSavnac){
+      link.addEventListener("click",event=>{
+        event.preventDefault();
+        loadPage(url.href);
+      });
+    }else{
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+    }
+    const visit=document.createElement("button");
+    visit.className="small-button";
+    visit.textContent="View inside Savnac";
+    visit.style.marginTop="12px";
+    visit.onclick=()=>loadPage(url.href);
+    card.append(heading,snippet,link,document.createElement("br"),visit);
+    area.appendChild(card);
+  });
+}
+
+/* HOME AND HISTORY NAVIGATION */
+function goHome(){
+  const tab=currentTab();
+  if(!tab)return;
+  tab.url="";
+  tab.title="New Tab";
+  tab.mode="home";
+  tab.query="";
+  tab.results=[];
+  pushHistory(tab);
+  renderTabs();
+  showTab();
+}
+
+function goBack(){
+  const tab=currentTab();
+  if(!tab||tab.position<=0)return;
+  tab.position--;
+  restoreHistory(tab);
+}
+function goForward(){
+  const tab=currentTab();
+  if(!tab||tab.position>=tab.history.length-1)return;
+  tab.position++;
+  restoreHistory(tab);
+}
+function restoreHistory(tab){
+  const item=tab.history[tab.position];
+  tab.url=item.url;
+  tab.title=item.title;
+  tab.mode=item.mode;
+  tab.query=item.query||"";
+  tab.results=[];
+  renderTabs();
+  showTab();
+}
+function reloadPage(){
+  const tab=currentTab();
+  if(!tab)return;
+  if(tab.mode==="page"){
+    $("pageFrame").src=getDisplayUrl(tab.url);
+  }else if(tab.mode==="results"){
+    searchWeb(tab.query,false);
+  }
+}
+
+/* BOOKMARKS */
+function renderBookmarks(){updateSettingsStats()}
+
+/* BROWSING HISTORY */
+function showHistory(){
+  hidePages();
+  $("historyPage").style.display="block";
+  const area=$("historyList");
+  area.innerHTML="";
+  if(!browsingHistory.length){
+    area.innerHTML='<div class="empty-state">No browsing history yet.</div>';
+    return;
+  }
+  browsingHistory.forEach(item=>{
+    const card=document.createElement("article");
+    card.className="result-card";
+    const heading=document.createElement("h3");
+    heading.textContent=item.title;
+    const detail=document.createElement("p");
+    detail.textContent=item.url||("Search: "+item.query);
+    const time=document.createElement("p");
+    time.textContent=item.time;
+    const open=document.createElement("button");
+    open.className="small-button";
+    open.textContent="Open again";
+    open.onclick=()=>item.url?loadPage(item.url):searchWeb(item.query);
+    card.append(heading,detail,time,open);
+    area.appendChild(card);
+  });
+}
+function shouldConfirm(){return settings.confirmClear}
+function clearHistory(){
+  if(shouldConfirm()&&!confirm("Clear your browsing history?"))return;
+  browsingHistory=[];
+  saveData();
+  showHistory();
+  updateSettingsStats();
+}
+function clearBookmarks(){
+  if(shouldConfirm()&&!confirm("Clear all bookmarks?"))return;
+  bookmarks=[];
+  saveData();
+  renderBookmarks();
+  updateSettingsStats();
+}
+
+/* SETTINGS */
+function showSettings(){
+  hidePages();
+  $("settingsPage").style.display="block";
+  $("settingsNav").classList.add("selected");
+  updateThemeToggle();
+  updateSettingsControls();
+  updateSettingsStats();
+}
+
+function updateThemeToggle(){
+  $("themeToggle").classList.toggle("on",document.body.classList.contains("light"));
+}
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  localStorage.setItem("savnacTheme",document.body.classList.contains("light")?"light":"dark");
+  updateThemeToggle();
+}
+
+function changeBackground(background){
+  const allowed=["aurora","space","galaxy","ocean","neon","midnight","sunset","waves"];
+  if(!allowed.includes(background))background="aurora";
+  settings.background=background;
+  $("workspace").dataset.background=background;
+  $("backgroundSelect").value=background;
+  saveSettings();
+}
+
+function setAccent(color){
+  if(!accentColors[color])return;
+  settings.accent=color;
+  const selected=accentColors[color];
+  document.documentElement.style.setProperty("--purple",selected.hex);
+  document.documentElement.style.setProperty("--purple2",selected.hex);
+  document.documentElement.style.setProperty("--accent",selected.rgb);
+  document.querySelectorAll(".color-choice").forEach(button=>{
+    button.classList.toggle("active",button.dataset.color===color);
+  });
+  saveSettings();
+}
+
+function changeFontSize(size){
+  settings.fontSize=size;
+  const sizes={small:"12px",medium:"13px",large:"15px","extra-large":"17px"};
+  document.documentElement.style.setProperty("--font-size",sizes[size]||"13px");
+  saveSettings();
+}
+
+function changeSearchEngine(engine){
+  if(!searchEngines[engine])engine="duckduckgo";
+  settings.searchEngine=engine;
+  $("searchEngineSelect").value=engine;
+  saveSettings();
+}
+
+function toggleMotion(){
+  settings.reduceMotion=!settings.reduceMotion;
+  document.body.classList.toggle("reduce-motion",settings.reduceMotion);
+  $("motionToggle").classList.toggle("on",settings.reduceMotion);
+  saveSettings();
+}
+function toggleConfirm(){
+  settings.confirmClear=!settings.confirmClear;
+  $("confirmToggle").classList.toggle("on",settings.confirmClear);
+  saveSettings();
+}
+function toggleCompactSidebar(){
+  settings.compactSidebar=!settings.compactSidebar;
+  document.body.classList.toggle("compact-sidebar",settings.compactSidebar);
+  $("compactToggle").classList.toggle("on",settings.compactSidebar);
+  saveSettings();
+}
+function toggleInsideSavnac(){
+  settings.openInsideSavnac=!settings.openInsideSavnac;
+  $("insideToggle").classList.toggle("on",settings.openInsideSavnac);
+  saveSettings();
+}
+function toggleCloseConfirm(){
+  settings.confirmClose=!settings.confirmClose;
+  $("closeConfirmToggle").classList.toggle("on",settings.confirmClose);
+  saveSettings();
+}
+
+function updateSettingsControls(){
+  $("fontSizeSelect").value=settings.fontSize;
+  $("backgroundSelect").value=settings.background||"aurora";
+  $("searchEngineSelect").value=settings.searchEngine||"duckduckgo";
+  $("motionToggle").classList.toggle("on",settings.reduceMotion);
+  $("confirmToggle").classList.toggle("on",settings.confirmClear);
+  $("compactToggle").classList.toggle("on",settings.compactSidebar);
+  $("insideToggle").classList.toggle("on",settings.openInsideSavnac);
+  $("closeConfirmToggle").classList.toggle("on",settings.confirmClose);
+  document.querySelectorAll(".color-choice").forEach(button=>{
+    button.classList.toggle("active",button.dataset.color===settings.accent);
+  });
+}
+
+function updateSettingsStats(){
+  if(!$("tabCount"))return;
+  $("tabCount").textContent=tabs.length;
+  $("bookmarkCount").textContent=bookmarks.length;
+  $("historyCount").textContent=browsingHistory.length;
+}
+
+function defaultSettings(){
+  return {
+    accent:"purple",fontSize:"medium",reduceMotion:false,
+    confirmClear:true,compactSidebar:false,openInsideSavnac:true,
+    confirmClose:true,background:"aurora",searchEngine:"duckduckgo"
+  };
+}
+
+function resetSettings(){
+  if(!confirm("Reset all Savnac settings to their defaults?"))return;
+  settings=defaultSettings();
+  document.body.classList.remove("reduce-motion","compact-sidebar");
+  localStorage.removeItem("savnacTheme");
+  document.body.classList.remove("light");
+  saveSettings();
+  applySettings();
+  updateThemeToggle();
+  updateSettingsControls();
+}
+
+function clearAllData(){
+  if(!confirm("This will delete your bookmarks, browsing history, and saved settings. Continue?"))return;
+  bookmarks=[];
+  browsingHistory=[];
+  saveData();
+  localStorage.removeItem("savnacSettings");
+  localStorage.removeItem("savnacTheme");
+  settings=defaultSettings();
+  document.body.classList.remove("light","reduce-motion","compact-sidebar");
+  applySettings();
+  renderBookmarks();
+  updateSettingsControls();
+  updateThemeToggle();
+  updateSettingsStats();
+  alert("Savnac data has been cleared.");
+}
+
+function applySettings(){
+  setAccent(settings.accent);
+  changeFontSize(settings.fontSize);
+  changeBackground(settings.background||"aurora");
+  changeSearchEngine(settings.searchEngine||"duckduckgo");
+  document.body.classList.toggle("reduce-motion",settings.reduceMotion);
+  document.body.classList.toggle("compact-sidebar",settings.compactSidebar);
+  updateSettingsControls();
+}
+
+function loadSettings(){
+  try{
+    const saved=JSON.parse(localStorage.getItem("savnacSettings")||"{}");
+    settings={...settings,...saved};
+    if(!accentColors[settings.accent])settings.accent="purple";
+    if(!["small","medium","large","extra-large"].includes(settings.fontSize))settings.fontSize="medium";
+    if(!["aurora","space","galaxy","ocean","neon","midnight","sunset","waves"].includes(settings.background))settings.background="aurora";
+    if(!searchEngines[settings.searchEngine])settings.searchEngine="duckduckgo";
+  }catch(error){console.warn("Could not load settings.",error)}
+  applySettings();
+}
+
+/* FORM EVENTS */
+$("addressForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  navigate($("addressInput").value);
+  $("addressInput").blur();
+});
+$("homeForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  navigate($("homeInput").value);
+  $("homeInput").blur();
+});
+
+/* KEYBOARD SHORTCUTS */
+document.addEventListener("keydown",event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="l"){
+    event.preventDefault();
+    $("addressInput").focus();
+    $("addressInput").select();
+  }
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="t"){
+    event.preventDefault();
+    makeTab();
+  }
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="w"){
+    event.preventDefault();
+    closeTab(activeTab);
+  }
+});
+
+/* LOAD SAVED DATA */
+try{
+  bookmarks=JSON.parse(localStorage.getItem("savnacBookmarks")||"[]");
+  browsingHistory=JSON.parse(localStorage.getItem("savnacHistory")||"[]");
+  if(!Array.isArray(bookmarks))bookmarks=[];
+  if(!Array.isArray(browsingHistory))browsingHistory=[];
+}catch{
+  bookmarks=[];
+  browsingHistory=[];
+}
+
+if(localStorage.getItem("savnacTheme")==="light"){
+  document.body.classList.add("light");
+}
+loadSettings();
+renderBookmarks();
+updateThemeToggle();
+makeTab();
+</script>
+</body>
+</html>
