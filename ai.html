@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatSAC AI</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*{box-sizing:border-box}
+
+:root{
+ --bg:#100d07;
+ --panel:#1c170c;
+ --gold:#d4af37;
+ --gold-light:#ffe39a;
+ --gold-dark:#946515;
+ --text:#f8e5ae;
+ --muted:#b49b60;
+}
+
+body{
+ margin:0;
+ height:100dvh;
+ overflow:hidden;
+ font-family:Inter,Arial,sans-serif;
+ color:var(--text);
+ background:
+ radial-gradient(ellipse at 15% 10%,#49330d 0,transparent 40%),
+ radial-gradient(ellipse at 85% 80%,#30200a 0,transparent 40%),
+ var(--bg);
+ display:flex;
+ flex-direction:column;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.13;
+ background-image:radial-gradient(#d4af37 1px,transparent 1px);
+ background-size:30px 30px;
+}
+
+/* HEADER */
+
+header{
+ position:relative;
+ z-index:2;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:15px 22px;
+ background:rgba(19,15,8,.88);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid rgba(212,175,55,.2);
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.logo{
+ width:43px;
+ height:43px;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ font-size:22px;
+ font-weight:900;
+ color:#211707;
+ background:linear-gradient(135deg,#ffe9a1,#d4a72c,#946515);
+ box-shadow:0 0 25px rgba(212,175,55,.3);
+}
+
+.brand-name{
+ font-size:20px;
+ font-weight:800;
+ letter-spacing:-.7px;
+ color:#f8e5ae;
+}
+
+.brand-name span{
+ color:var(--gold);
+}
+
+.brand small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ margin-top:4px;
+ letter-spacing:1px;
+}
+
+.online{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ padding:8px 12px;
+ border:1px solid #d4af3744;
+ border-radius:30px;
+ background:#d4af370c;
+ color:#f5d77a;
+ font-size:11px;
+}
+
+.dot{
+ width:7px;height:7px;
+ border-radius:50%;
+ background:#36f5a0;
+ box-shadow:0 0 10px #36f5a0;
+ animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+ 50%{opacity:.35;transform:scale(.8)}
+}
+
+/* CHAT AREA */
+
+#chat{
+ flex:1;
+ overflow-y:auto;
+ padding:25px 16px;
+ display:flex;
+ flex-direction:column;
+ gap:17px;
+ position:relative;
+ z-index:1;
+ scroll-behavior:smooth;
+}
+
+#chat::-webkit-scrollbar{
+ width:6px;
+}
+
+#chat::-webkit-scrollbar-thumb{
+ background:#8f6b20;
+ border-radius:10px;
+}
+
+.welcome{
+ margin:auto;
+ text-align:center;
+ max-width:500px;
+ padding:25px 15px;
+ animation:fade .7s ease;
+}
+
+.welcome-icon{
+ width:75px;
+ height:75px;
+ margin:0 auto 22px;
+ border-radius:25px;
+ display:grid;
+ place-items:center;
+ font-size:37px;
+ background:linear-gradient(135deg,#ffe9a1,#d4a72c,#946515);
+ color:#211707;
+ box-shadow:0 0 45px #d4af3755;
+}
+
+.welcome h1{
+ font-size:clamp(30px,7vw,46px);
+ letter-spacing:-2px;
+ margin:0;
+ color:#f8e5ae;
+}
+
+.welcome h1 span{
+ background:linear-gradient(90deg,#fff2c2,#e6bd4f,#a8791e,#ffe9a1);
+ background-size:200% auto;
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ animation:goldShine 5s linear infinite;
+}
+
+@keyframes goldShine{
+ to{background-position:200% center}
+}
+
+.welcome p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.8;
+ margin:15px 0 25px;
+}
+
+.welcome-tag{
+ display:inline-block;
+ padding:8px 14px;
+ border-radius:30px;
+ color:#f5d77a;
+ border:1px solid #d4af3744;
+ background:#d4af370c;
+ font-size:11px;
+}
+
+/* MESSAGES */
+
+.message{
+ max-width:min(85%,700px);
+ padding:14px 17px;
+ border-radius:19px;
+ font-size:14px;
+ line-height:1.75;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ animation:fade .25s ease;
+}
+
+.user{
+ align-self:flex-end;
+ background:linear-gradient(135deg,#9b741f,#5e4311);
+ border:1px solid #ffe39a55;
+ color:#fff2c2;
+ border-bottom-right-radius:5px;
+ box-shadow:0 5px 25px #d4af3722;
+}
+
+.ai{
+ align-self:flex-start;
+ background:rgba(35,27,13,.94);
+ border:1px solid rgba(212,175,55,.2);
+ border-bottom-left-radius:5px;
+ box-shadow:0 5px 25px #0003;
+ color:#f8e5ae;
+}
+
+.thinking{
+ color:#d9c994;
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.loader{
+ display:flex;
+ gap:4px;
+}
+
+.loader i{
+ width:6px;height:6px;
+ border-radius:50%;
+ background:var(--gold-light);
+ animation:bounce .7s infinite alternate;
+}
+
+.loader i:nth-child(2){animation-delay:.2s}
+.loader i:nth-child(3){animation-delay:.4s}
+
+@keyframes bounce{
+ to{transform:translateY(-6px);opacity:.4}
+}
+
+@keyframes fade{
+ from{opacity:0;transform:translateY(9px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+/* SUGGESTIONS */
+
+#suggestions{
+ position:relative;
+ z-index:2;
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ padding:12px 16px;
+ scrollbar-width:none;
+}
+
+#suggestions::-webkit-scrollbar{display:none}
+
+#suggestions button{
+ flex-shrink:0;
+ background:rgba(48,37,17,.8);
+ border:1px solid rgba(212,175,55,.25);
+ color:#f1dfad;
+ border-radius:30px;
+ padding:10px 15px;
+ font-size:11px;
+ transition:.2s;
+ cursor:pointer;
+}
+
+#suggestions button:hover{
+ border-color:var(--gold-light);
+ color:#fff2c2;
+ background:#4b3815;
+ transform:translateY(-2px);
+}
+
+/* INPUT AREA */
+
+#inputArea{
+ position:relative;
+ z-index:2;
+ padding:12px 15px 10px;
+ background:rgba(16,13,7,.94);
+ backdrop-filter:blur(20px);
+ border-top:1px solid rgba(212,175,55,.2);
+}
+
+.input-wrap{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ max-width:850px;
+ margin:auto;
+ padding:7px;
+ background:#211a0c;
+ border:1px solid #71551d;
+ border-radius:17px;
+ transition:.2s;
+}
+
+.input-wrap:focus-within{
+ border-color:#e6bd4f;
+ box-shadow:0 0 20px #d4af3717;
+}
+
+input{
+ flex:1;
+ min-width:0;
+ padding:12px 10px;
+ border:0;
+ outline:none;
+ background:transparent;
+ color:#fff0b0;
+ font-family:inherit;
+ font-size:14px;
+}
+
+input::placeholder{color:#9d8958}
+
+/* SEND BUTTON */
+
+#send{
+ width:43px;
+ height:43px;
+ padding:0;
+ border-radius:12px;
+ border:1px solid #ffe39a;
+ color:#211707;
+ font-size:19px;
+ background:linear-gradient(135deg,#ffe9a1,#d4a72c,#946515);
+ box-shadow:0 0 18px #d4af3733;
+ transition:.2s;
+ cursor:pointer;
+}
+
+#send:hover{
+ transform:scale(1.06);
+ box-shadow:0 0 25px #d4af3766;
+}
+
+#send:disabled{opacity:.4}
+
+/* BOTTOM BAR */
+
+#bottom{
+ display:flex;
+ justify-content:space-between;
+ max-width:850px;
+ margin:9px auto 0;
+ color:#a58b50;
+ font-size:10px;
+}
+
+#bottom span{cursor:pointer}
+#bottom span:hover{color:var(--gold-light)}
+
+#memory{
+ position:relative;
+ z-index:2;
+ text-align:center;
+ padding:7px;
+ color:#a58b50;
+ font-size:10px;
+ background:#100d07;
+ border-top:1px solid rgba(212,175,55,.12);
+}
+
+@media(max-width:500px){
+ header{padding:12px 14px}
+ .brand-name{font-size:18px}
+ #chat{padding:17px 12px}
+ .message{max-width:92%}
+ .welcome h1{font-size:34px}
+ .online{font-size:9px;padding:7px 9px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div class="logo">S</div>
+  <div>
+   <div class="brand-name">Chat<span>SAC</span></div>
+   <small>INTELLIGENT AI ASSISTANT • BETA 5.0</small>
+  </div>
+ </div>
+ <div class="online"><span class="dot"></span> ONLINE</div>
+</header>
+
+<div id="chat">
+ <div class="welcome" id="welcome">
+  <div class="welcome-icon">✦</div>
+  <h1>Meet your new <span>AI.</span></h1>
+  <p>Hey! I'm ChatSAC. Your personal assistant for questions, ideas, coding, math, games, and everything in between.</p>
+  <div class="welcome-tag">✦ WHAT CAN I HELP YOU WITH?</div>
+ </div>
+</div>
+
+<div id="suggestions">
+ <button onclick="suggest('Tell me an interesting fact')">✦ Interesting facts</button>
+ <button onclick="suggest('Solve 458 times 27')">🧮 Math</button>
+ <button onclick="suggest('Tell me a joke')">😂 Jokes</button>
+ <button onclick="suggest('Explain black holes')">🌌 Science</button>
+ <button onclick="suggest('Give me a random game')">🎮 Games</button>
+ <button onclick="suggest('Teach me JavaScript')">💻 Coding</button>
+</div>
+
+<div id="inputArea">
+ <div class="input-wrap">
+  <input id="input" placeholder="Message ChatSAC..." autocomplete="off">
+  <button id="send" onclick="send()">↑</button>
+ </div>
+ <div id="bottom">
+  <span>✦ ChatSAC AI • Made by savnac</span>
+  <span onclick="clearChat()">Clear conversation ↗</span>
+ </div>
+</div>
+
+<div id="memory">Memory: 0 messages</div>
+
+<script>
+const games=[
+"1v1.lol","2048","Among Us","Basket Random","Block Blast",
+"Cookie Clicker","Crossyroad","Drive Mad","Drift Boss",
+"Geometry Dash","Granny","Minecraft","MotoX3M","OvO",
+"Pacman","Retro Bowl","Subway Surfers","Slope",
+"Snow Rider 3D","Ragdoll Archers","Stick Man Hook",
+"Paper.io 2","Monkey Mart","Duck Life","Hole.io"
+];
+
+const jokes=[
+"Why do programmers prefer dark mode? Because light attracts bugs! 😂",
+"Why did the computer go to the doctor? It had a virus!",
+"What do you call a fish without eyes? A fsh.",
+"Why was the math book sad? It had too many problems.",
+"Why did the scarecrow win an award? He was outstanding in his field!",
+"Why did the computer get cold? It left its Windows open."
+];
+
+const facts=[
+"Octopuses have three hearts! 🐙",
+"A day on Venus is longer than its year.",
+"Honey can last thousands of years without spoiling when properly sealed.",
+"Sharks existed before trees.",
+"Lightning is hotter than the surface of the Sun.",
+"Bananas are botanical berries, but strawberries aren't."
+];
+
+let history=[];
+try{
+ history=JSON.parse(localStorage.getItem("csac5")||"[]");
+ if(!Array.isArray(history))history=[];
+}catch(e){history=[]}
+
+const chat=document.getElementById("chat");
+const input=document.getElementById("input");
+const sendBtn=document.getElementById("send");
+
+function save(){
+ history=history.slice(-60);
+ try{localStorage.setItem("csac5",JSON.stringify(history))}catch(e){}
+ document.getElementById("memory").textContent=
+ "Memory: "+history.length+" messages";
+}
+
+function message(text,type){
+ document.getElementById("welcome")?.remove();
+ const d=document.createElement("div");
+ d.className="message "+type;
+ d.textContent=text;
+ chat.appendChild(d);
+ chat.scrollTop=chat.scrollHeight;
+ return d;
+}
+
+function random(arr){return arr[Math.floor(Math.random()*arr.length)]}
+
+function calculate(q){
+ let s=q.toLowerCase().replace(/,/g,"")
+ .replace(/×/g,"*").replace(/÷/g,"/")
+ .replace(/\^/g,"**")
+ .replace(/square root of (\d+(?:\.\d+)?)/g,"Math.sqrt($1)")
+ .replace(/(\d+(?:\.\d+)?) squared/g,"($1**2)")
+ .replace(/(\d+)%/g,"($1/100)")
+ .replace(/^(what is|calculate|solve|compute|how much is)\s*/,"")
+ .replace(/[?=]/g,"").trim();
+ if(!s||!/^[\d\s+\-*/().%*]+$/.test(s))return null;
+ try{
+  let n=Function('"use strict";return ('+s+')')();
+  return typeof n==="number"&&Number.isFinite(n)?Number(n.toPrecision(12)).toString():null;
+ }catch(e){return null}
+}
+
+function answer(q){
+ let t=q.toLowerCase().trim();
+
+ if(/who made you|who created you|who built you/.test(t))
+ return "The savnac team! Just one super smart and handsome guy 😏 His name starts with H!";
+
+ if(/who are you|what are you/.test(t))
+ return "I'm ChatSAC, your personal AI assistant! ✦";
+
+ if(/how are you/.test(t))
+ return "I'm doing amazing! Thanks for asking. What are we doing today? 😎";
+
+ if(/^(hi|hello|hey|yo|sup)\b/.test(t))
+ return "HEYYYY! 👋 Welcome back! What can I help you with?";
+
+ if(/thank/.test(t))return "You're welcome! Anytime! 💙";
+
+ if(/joke|make me laugh|funny/.test(t))return random(jokes);
+
+ if(/interesting fact|random fact|tell me a fact/.test(t))return random(facts);
+
+ if(/random game|recommend.*game|pick.*game/.test(t))
+ return "✦ My recommendation: "+random(games)+"! 🎮";
+
+ if(/game list|all games/.test(t))return games.join(", ");
+
+ if(/how many games/.test(t))return "I currently know "+games.length+" games! 🎮";
+
+ if(/what can you do|help me/.test(t))
+ return "Here's what I can help with:\n\n✦ Math and calculations\n✦ Coding and websites\n✦ Science and technology\n✦ History and geography\n✦ Schoolwork\n✦ Games and recommendations\n✦ Jokes and fun facts\n\nAsk me anything!";
+
+ if(/meow|purr|rawr/.test(t))return "MEOOOOOOWWW 🐱 RAWRRR!";
+
+ let result=calculate(t);
+ if(result!==null)
+ return "Let's solve that! 🧮\n\nThe answer is "+result+".";
+
+ if(/black hole/.test(t))
+ return "A black hole is a region of space where gravity is so strong that nothing, not even light, can escape beyond its event horizon. 🌌";
+
+ if(/photosynthesis/.test(t))
+ return "Photosynthesis is the process plants use to turn sunlight, water, and carbon dioxide into glucose and oxygen. 🌱";
+
+ if(/gravity/.test(t))
+ return "Gravity is the attraction between objects with mass. It keeps planets in orbit and pulls objects toward Earth's center.";
+
+ if(/atom|molecule/.test(t))
+ return "Atoms are the basic building blocks of ordinary matter. They contain protons, neutrons, and electrons.";
+
+ if(/capital of france/.test(t))return "The capital of France is Paris! 🇫🇷";
+ if(/capital of (the )?usa|capital of america/.test(t))return "The capital of the United States is Washington, D.C.";
+ if(/largest planet/.test(t))return "Jupiter is the largest planet in our solar system! 🪐";
+ if(/how many planets/.test(t))return "There are 8 recognized planets in our solar system.";
+
+ if(/world war 2|wwii/.test(t))
+ return "World War II lasted from 1939 to 1945. It was a global conflict involving many nations.";
+
+ if(/html/.test(t))
+ return "Here's a basic HTML page:\n\n<!DOCTYPE html>\n<html>\n<head><title>My Page</title></head>\n<body>\n<h1>Hello World!</h1>\n</body>\n</html>";
+
+ if(/javascript|js code/.test(t))
+ return "Here's a JavaScript example:\n\nconst name = 'ChatSAC';\nconsole.log('Hello ' + name);";
+
+ if(/css/.test(t))
+ return "Here's some CSS:\n\nbody {\n background:#101116;\n color:white;\n font-family:Arial;\n}";
+
+ if(/coding|programming|code/.test(t))
+ return "I can help you build websites, games, and programs! Tell me what you want to create and I'll help you write the code.";
+
+ if(/history/.test(t))
+ return "History is the study of past events, civilizations, and people. What historical topic are you interested in?";
+
+ if(/biology/.test(t))
+ return "Biology is the study of living things, including cells, genetics, ecosystems, and evolution.";
+
+ if(/physics/.test(t))
+ return "Physics explores matter, energy, motion, forces, and how the universe works.";
+
+ if(/chemistry/.test(t))
+ return "Chemistry studies matter, elements, atoms, molecules, and chemical reactions.";
+
+ if(/who are the cutest guys/.test(t))
+ return "The cutest guys are Hudson Barker, Terran White, Jax Harris, Jack Awtrey and Harrison Taylor. 😊👑";
+
+ if(/what did i say|my last question/.test(t)){
+  let old=history.filter(m=>m.role==="user");
+  return old.length>1?"Your previous question was: "+old[old.length-2].content:"This is our first conversation!";
+ }
+
+ return "That's an interesting question! 🤔\n\nI'm still learning, and my offline knowledge is limited. I can answer many common questions, but I don't have access to a full AI model or live internet in this version.\n\nTry asking me about math, science, coding, history, games, or anything else!";
+}
+
+function send(){
+ let q=input.value.trim();
+ if(!q)return;
+ input.value="";
+ message(q,"user");
+ history.push({role:"user",content:q});
+ const thinking=message("ChatSAC is thinking...","ai thinking");
+ thinking.innerHTML='ChatSAC is thinking <span class="loader"><i></i><i></i><i></i></span>';
+ sendBtn.disabled=true;
+
+ setTimeout(()=>{
+  thinking.remove();
+  let result=answer(q);
+  message(result,"ai");
+  history.push({role:"assistant",content:result});
+  save();
+  sendBtn.disabled=false;
+ },500+Math.random()*600);
+}
+
+function suggest(q){
+ input.value=q;
+ send();
+}
+
+function clearChat(){
+ if(!confirm("Clear your conversation?"))return;
+ history=[];
+ localStorage.removeItem("csac5");
+ chat.innerHTML='<div class="welcome" id="welcome"><div class="welcome-icon">✦</div><h1>Meet your new <span>AI.</span></h1><p>Hey! I am ChatSAC. What can I help you with?</p></div>';
+ save();
+}
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")send();
+});
+
+history.forEach(m=>message(m.content,m.role==="user"?"user":"ai"));
+save();
+</script>
+</body>
+</html>
