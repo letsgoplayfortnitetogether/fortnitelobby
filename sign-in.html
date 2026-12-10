@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savnac | Account</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:25px 15px;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  font-family:'Inter',Arial,sans-serif;
+  color:#f8e5ae;
+  background:
+    radial-gradient(ellipse at 15% 15%,#49330d 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#30200a 0%,transparent 45%),
+    #100d07;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background-image:
+    linear-gradient(rgba(212,175,55,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(212,175,55,.12) 1px,transparent 1px);
+  background-size:45px 45px;
+  mask-image:linear-gradient(to bottom,black,transparent);
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  background:#d4a72c;
+  filter:blur(120px);
+  opacity:.12;
+  bottom:-150px;
+  right:-100px;
+  pointer-events:none;
+}
+
+.container{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:720px;
+  padding:35px 30px;
+  background:linear-gradient(145deg,rgba(48,37,17,.94),rgba(19,15,8,.97));
+  border:1px solid rgba(212,175,55,.3);
+  border-radius:24px;
+  box-shadow:
+    0 20px 60px #0009,
+    0 0 45px rgba(212,175,55,.08),
+    inset 0 1px rgba(255,225,150,.1);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  animation:appear .6s ease;
+}
+
+.container::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:15%;
+  width:70%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#ffe39a,#b99135,transparent);
+  box-shadow:0 0 18px rgba(212,175,55,.6);
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.brand{
+  text-align:center;
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:7px;
+  color:#f8df91;
+  text-shadow:0 0 18px rgba(212,175,55,.5);
+  margin-bottom:15px;
+}
+
+.brand span{color:#fff0b0}
+
+h1{
+  text-align:center;
+  font-size:36px;
+  font-weight:900;
+  letter-spacing:-1px;
+  margin:10px 0;
+  color:#f8e5ae;
+}
+
+h2{margin-top:0;color:#f5d77a}
+
+.subtitle{
+  text-align:center;
+  color:#c9b77e;
+  margin-bottom:25px;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.glow{
+  width:65px;
+  height:4px;
+  margin:0 auto 20px;
+  border-radius:10px;
+  background:linear-gradient(90deg,#fff0b0,#d4af37,#946515);
+  box-shadow:0 0 15px rgba(212,175,55,.5);
+}
+
+label{
+  display:block;
+  color:#d5c28e;
+  font-size:12px;
+  font-weight:700;
+  margin-top:15px;
+  letter-spacing:.3px;
+}
+
+input,select,textarea,button{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border-radius:11px;
+  font-size:15px;
+  font-family:inherit;
+}
+
+input,select,textarea{
+  background:#171207;
+  color:#f8e5ae;
+  border:1px solid rgba(212,175,55,.25);
+  outline:none;
+  transition:.2s;
+}
+
+textarea{
+  resize:vertical;
+  min-height:85px;
+}
+
+input::placeholder,textarea::placeholder{color:#9d8b5e}
+
+input:focus,select:focus,textarea:focus{
+  border-color:#e6bd4f;
+  box-shadow:0 0 0 3px rgba(212,175,55,.12);
+}
+
+select option{background:#171207;color:#f8e5ae}
+
+button{
+  border:1px solid #e6bd4f;
+  background:linear-gradient(110deg,#e2bb58,#a77b20);
+  color:#211707;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+  box-shadow:0 4px 15px rgba(212,175,55,.15);
+}
+
+button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.15);
+  box-shadow:0 7px 22px rgba(212,175,55,.3);
+}
+
+button:active{transform:scale(.98)}
+button:disabled{opacity:.5;cursor:wait}
+
+.secondary{
+  background:linear-gradient(135deg,#38290e,#211707);
+  border:1px solid rgba(212,175,55,.4);
+  color:#f8df91;
+}
+
+#adminBtn{
+  background:rgba(212,175,55,.1);
+  border:1px solid rgba(212,175,55,.5);
+  color:#f8df91;
+}
+
+#adminBtn:hover{
+  background:linear-gradient(110deg,#e2bb58,#a77b20);
+  color:#211707;
+}
+
+#adminLoginBox{
+  display:none;
+  margin-top:15px;
+  padding:18px;
+  border:1px solid rgba(212,175,55,.3);
+  border-radius:12px;
+  background:linear-gradient(145deg,rgba(48,37,17,.94),rgba(19,15,8,.97));
+}
+
+#adminLoginBox h2{font-size:19px}
+
+#adminPanel{
+  display:none;
+  margin-top:25px;
+  padding:22px;
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(48,37,17,.94),rgba(19,15,8,.97));
+  border:1px solid rgba(212,175,55,.35);
+  box-shadow:
+    0 12px 35px #0007,
+    0 0 25px rgba(212,175,55,.06),
+    inset 0 1px rgba(255,225,150,.08);
+}
+
+#adminPanel h2{
+  color:#f5d77a;
+  font-size:21px;
+  text-shadow:0 0 12px rgba(212,175,55,.18);
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:18px 0 24px;
+}
+
+.stat-card{
+  padding:17px;
+  background:linear-gradient(145deg,rgba(212,175,55,.12),rgba(212,175,55,.035));
+  border:1px solid rgba(212,175,55,.28);
+  border-radius:13px;
+  box-shadow:inset 0 1px rgba(255,225,150,.06);
+}
+
+.stat-card span{
+  display:block;
+  color:#c9b77e;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:8px;
+  letter-spacing:.5px;
+}
+
+.stat-card strong{
+  color:#ffe39a;
+  font-size:27px;
+  text-shadow:0 0 14px rgba(212,175,55,.25);
+}
+
+.controls{
+  display:flex;
+  gap:10px;
+  margin:12px 0;
+}
+
+.controls input{
+  flex:1;
+  min-width:0;
+}
+
+.controls button{
+  width:110px;
+  flex-shrink:0;
+}
+
+.feedback-item{
+  padding:16px;
+  margin:12px 0;
+  background:linear-gradient(135deg,rgba(212,175,55,.10),rgba(212,175,55,.035));
+  border:1px solid rgba(212,175,55,.25);
+  border-radius:12px;
+  overflow-wrap:anywhere;
+  box-shadow:inset 0 1px rgba(255,225,150,.05);
+  transition:.2s;
+}
+
+.feedback-item:hover{
+  border-color:rgba(230,189,79,.55);
+  background:rgba(212,175,55,.12);
+  transform:translateY(-2px);
+}
+
+.feedback-item strong{
+  display:block;
+  color:#ffe39a;
+  font-size:14px;
+  letter-spacing:.2px;
+}
+
+.feedback-item small{
+  display:block;
+  color:#b49b60;
+  margin-top:7px;
+  font-size:11px;
+}
+
+.empty{
+  text-align:center;
+  color:#b49b60;
+  padding:25px;
+  background:rgba(212,175,55,.04);
+  border:1px dashed rgba(212,175,55,.2);
+  border-radius:12px;
+}
+
+#notification{
+  position:fixed;
+  top:-100px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:14px 20px;
+  border-radius:10px;
+  background:linear-gradient(110deg,#e2bb58,#a77b20);
+  color:#211707;
+  font-weight:800;
+  z-index:1000;
+  transition:top .35s;
+  max-width:90%;
+  overflow-wrap:anywhere;
+  box-shadow:0 8px 25px #0008;
+}
+
+#notification.error{
+  background:linear-gradient(110deg,#c83c50,#812334);
+  color:white;
+}
+
+.footer{
+  text-align:center;
+  color:#a58b50;
+  font-size:11px;
+  margin-top:25px;
+  letter-spacing:2px;
+  font-weight:700;
+}
+
+@media(max-width:500px){
+  .container{padding:25px 16px}
+  .controls{flex-direction:column}
+  .controls button{width:100%}
+  h1{font-size:30px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="brand">SAVNAC<span>.</span></div>
+<div class="glow"></div>
+
+<h1>Account</h1>
+<p class="subtitle">Sign in or create your account to continue.</p>
+
+<form id="feedbackForm">
+
+<label>Create an account or sign in</label>
+<select id="authMode">
+  <option value="signup">Create Account</option>
+  <option value="signin">Sign In</option>
+</select>
+
+<label>Email address</label>
+<input type="email" id="name" placeholder="Your email" autocomplete="email" required>
+
+<label>Password</label>
+<input type="password" id="message" placeholder="Your Password" minlength="6" autocomplete="current-password" required>
+
+<button type="submit" id="submitBtn">Create Account</button>
+<button type="button" class="secondary" id="homeButton">Home</button>
+
+</form>
+
+<button id="adminBtn" type="button">Admin Login</button>
+
+<div id="adminLoginBox">
+  <h2>Admin Login</h2>
+  <label>Admin Password</label>
+  <input type="password" id="adminPassword" placeholder="Enter admin password">
+  <button type="button" id="adminSubmit">Unlock Admin Panel</button>
+</div>
+
+<div id="adminPanel">
+  <h2>Admin Dashboard</h2>
+
+  <div class="stats">
+    <div class="stat-card">
+      <span>Total Accounts</span>
+      <strong id="totalAccounts">0</strong>
+    </div>
+    <div class="stat-card">
+      <span>Current Session</span>
+      <strong id="signedInCount">0</strong>
+    </div>
+  </div>
+
+  <h2>Registered Accounts</h2>
+
+  <div class="controls">
+    <input type="text" id="search" placeholder="Search accounts...">
+    <button id="refreshBtn" type="button">Refresh</button>
+  </div>
+
+  <div id="feedbackList">
+    <div class="empty">No accounts yet.</div>
+  </div>
+</div>
+
+<div class="footer">SAVNAC ACCOUNT SYSTEM</div>
+</div>
+
+<div id="notification"></div>
+
+<script>
+const ADMIN_PASSWORD = "savnacsigma";
+
+const form = document.getElementById("feedbackForm");
+const nameInput = document.getElementById("name");
+const passwordInput = document.getElementById("message");
+const authMode = document.getElementById("authMode");
+const submitBtn = document.getElementById("submitBtn");
+
+const adminBtn = document.getElementById("adminBtn");
+const adminLoginBox = document.getElementById("adminLoginBox");
+const adminPassword = document.getElementById("adminPassword");
+const adminSubmit = document.getElementById("adminSubmit");
+
+const adminPanel = document.getElementById("adminPanel");
+const feedbackList = document.getElementById("feedbackList");
+const searchInput = document.getElementById("search");
+const refreshBtn = document.getElementById("refreshBtn");
+const notification = document.getElementById("notification");
+
+const totalAccounts = document.getElementById("totalAccounts");
+const signedInCount = document.getElementById("signedInCount");
+
+/* HOME BUTTON */
+document.getElementById("homeButton").addEventListener("click",function(){
+  window.parent.postMessage(
+    {type:"SAVNAC_GO_HOME"},
+    window.location.origin
+  );
+});
+
+function notify(message, success = true) {
+  notification.textContent = message;
+  notification.classList.toggle("error", !success);
+  notification.style.top = "20px";
+
+  clearTimeout(window.notifyTimer);
+  window.notifyTimer = setTimeout(() => {
+    notification.style.top = "-100px";
+  }, 3000);
+}
+
+function getUsers() {
+  try {
+    const stored = localStorage.getItem("canvas_users");
+    const users = stored ? JSON.parse(stored) : [];
+
+    if (!Array.isArray(users)) {
+      throw new Error("Invalid account data");
+    }
+
+    return users;
+  } catch(error) {
+    notify("Could not access account storage. Check iframe settings.", false);
+    return null;
+  }
+}
+
+function saveUsers(users) {
+  try {
+    localStorage.setItem("canvas_users", JSON.stringify(users));
+    return true;
+  } catch(error) {
+    notify("Could not save account. Browser storage is blocked.", false);
+    return false;
+  }
+}
+
+// ACCOUNT CREATION AND SIGN IN
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const email = nameInput.value.trim().toLowerCase();
+  const password = passwordInput.value;
+
+  if (!email || !password) {
+    notify("Please enter your email and password.", false);
+    return;
+  }
+
+  if (password.length < 6) {
+    notify("Password must be at least 6 characters.", false);
+    return;
+  }
+
+  const users = getUsers();
+
+  if (users === null) return;
+
+  if (authMode.value === "signup") {
+    if (users.some(user => user.email === email)) {
+      notify("An account with this email already exists.", false);
+      return;
+    }
+
+    users.push({
+      email: email,
+      password: password
+    });
+
+    if (!saveUsers(users)) return;
+
+    try {
+      sessionStorage.setItem("canvas_logged_in", email);
+    } catch(error) {
+      notify("Account created, but session storage is blocked.", false);
+      return;
+    }
+
+    notify("Account created successfully!");
+
+  } else {
+    const user = users.find(user =>
+      user.email === email && user.password === password
+    );
+
+    if (!user) {
+      notify("Incorrect email or password.", false);
+      return;
+    }
+
+    try {
+      sessionStorage.setItem("canvas_logged_in", email);
+    } catch(error) {
+      notify("Could not save your login session.", false);
+      return;
+    }
+
+    notify("Successfully signed in!");
+  }
+
+  passwordInput.value = "";
+
+  if (adminPanel.style.display === "block") {
+    loadAccounts();
+  }
+});
+
+// CHANGE BUTTON TEXT
+authMode.addEventListener("change", function() {
+  const signingUp = authMode.value === "signup";
+
+  submitBtn.textContent = signingUp ? "Create Account" : "Sign In";
+  passwordInput.autocomplete = signingUp ? "new-password" : "current-password";
+});
+
+// ADMIN LOGIN
+adminBtn.addEventListener("click", function() {
+  const visible = adminLoginBox.style.display === "block";
+
+  adminLoginBox.style.display = visible ? "none" : "block";
+
+  if (!visible) adminPassword.focus();
+});
+
+function checkAdminPassword() {
+  if (adminPassword.value === ADMIN_PASSWORD) {
+    adminPanel.style.display = "block";
+    adminLoginBox.style.display = "none";
+    adminPassword.value = "";
+
+    notify("Admin access granted!");
+    loadAccounts();
+  } else {
+    notify("Wrong admin password!", false);
+    adminPassword.value = "";
+    adminPassword.focus();
+  }
+}
+
+adminSubmit.addEventListener("click", checkAdminPassword);
+
+adminPassword.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    checkAdminPassword();
+  }
+});
+
+// ADMIN ACCOUNT DISPLAY
+function loadAccounts() {
+  refreshBtn.disabled = true;
+  refreshBtn.textContent = "Loading...";
+
+  try {
+    const users = getUsers();
+
+    if (users === null) return;
+
+    const query = searchInput.value.trim().toLowerCase();
+
+    totalAccounts.textContent = users.length;
+
+    let loggedInEmail = "";
+    try {
+      loggedInEmail = sessionStorage.getItem("canvas_logged_in") || "";
+    } catch(error) {}
+
+    signedInCount.textContent = loggedInEmail ? "1" : "0";
+
+    const filtered = users.filter(user =>
+      String(user.email || "").toLowerCase().includes(query)
+    );
+
+    feedbackList.replaceChildren();
+
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "No accounts found.";
+      feedbackList.appendChild(empty);
+      return;
+    }
+
+    filtered.slice().reverse().forEach(user => {
+      const div = document.createElement("div");
+      div.className = "feedback-item";
+
+      const email = document.createElement("strong");
+      email.textContent = "Email: " + (user.email || "");
+
+      const password = document.createElement("small");
+      password.textContent = "Password: " + (user.password || "");
+
+      div.append(email, password);
+      feedbackList.appendChild(div);
+    });
+
+  } catch(error) {
+    feedbackList.textContent = "Could not load accounts.";
+    console.error(error);
+  } finally {
+    refreshBtn.disabled = false;
+    refreshBtn.textContent = "Refresh";
+  }
+}
+
+searchInput.addEventListener("input", loadAccounts);
+
+refreshBtn.addEventListener("click", loadAccounts);
+
+window.addEventListener("storage", function(event) {
+  if (event.key === "canvas_users") {
+    loadAccounts();
+  }
+});
+</script>
+</body>
+</html>
