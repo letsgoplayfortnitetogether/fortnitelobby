@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07070b">
+<title>State.io</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: Arial, sans-serif;
+}
+
+.game-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+#game-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: none;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #002B50;
+  color: white;
+  gap: 15px;
+}
+
+.loading-spinner {
+  width: 45px;
+  height: 45px;
+  border: 5px solid rgba(255,255,255,.3);
+  border-top-color: #3CF7DC;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.back-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10000;
+  background: rgba(20,20,30,.85);
+  color: white;
+  text-decoration: none;
+  padding: 8px 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+.back-btn:hover {
+  background: #7130d4;
+}
+
+.zoom-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10000;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(20,20,30,.85);
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.zoom-btn:hover {
+  background: #7130d4;
+}
+
+.game-frame.fullscreen-css {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999999;
+}
+
+.game-frame.fullscreen-css #game-iframe {
+  width: 100%;
+  height: 100%;
+}
+
+.game-frame.fullscreen-css .zoom-btn {
+  display: none;
+}
+
+.game-frame.fullscreen-css .back-btn {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game-frame">
+
+  <a href="https://savnac-browser.onrender.com/" class="back-btn">
+    ← Back
+  </a>
+
+  <div class="loading" id="loading">
+    <div class="loading-spinner"></div>
+    <p>Loading State.io...</p>
+  </div>
+
+  <iframe
+    id="game-iframe"
+    src=""
+    allow="autoplay; fullscreen"
+    scrolling="no"
+    allowfullscreen
+    title="State.io Game">
+  </iframe>
+
+  <button id="zoom-btn" class="zoom-btn">
+    ⤢
+  </button>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  const iframe = document.getElementById("game-iframe");
+  const loading = document.getElementById("loading");
+  const gameFrame = document.querySelector(".game-frame");
+  const zoomBtn = document.getElementById("zoom-btn");
+
+  iframe.onload = function() {
+    loading.style.display = "none";
+    iframe.style.display = "block";
+  };
+
+  iframe.src = "https://html5.gamedistribution.com/1701b2232f8c4f7689394f229bda07d7/?gd_sdk_referrer_url=https%3A%2F%2Fwww.1001games.com%2Fmultiplayer%2Fstate-io-conquer-the-world";
+
+  let usingBrowserFS = false;
+
+  function enterCssFullscreen() {
+    gameFrame.classList.add("fullscreen-css");
+    document.body.style.overflow = "hidden";
+  }
+
+  function exitCssFullscreen() {
+    gameFrame.classList.remove("fullscreen-css");
+    document.body.style.overflow = "";
+  }
+
+  async function toggleFullscreen() {
+
+    if (gameFrame.classList.contains("fullscreen-css")) {
+      exitCssFullscreen();
+      return;
+    }
+
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+      return;
+    }
+
+    const request =
+      gameFrame.requestFullscreen ||
+      gameFrame.webkitRequestFullscreen;
+
+    if (request) {
+      try {
+        await request.call(gameFrame);
+        usingBrowserFS = true;
+        return;
+      } catch (error) {
+        enterCssFullscreen();
+      }
+    } else {
+      enterCssFullscreen();
+    }
+  }
+
+  zoomBtn.addEventListener("click", toggleFullscreen);
+
+  document.addEventListener("fullscreenchange", function() {
+    if (!document.fullscreenElement) {
+      usingBrowserFS = false;
+    }
+  });
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" &&
+        gameFrame.classList.contains("fullscreen-css")) {
+      exitCssFullscreen();
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>
