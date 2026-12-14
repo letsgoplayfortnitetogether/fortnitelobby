@@ -12,6 +12,16 @@
 <style>
 *{box-sizing:border-box}
 
+:root{
+  --accent:#7130d4;
+  --accent2:#4d159e;
+  --accent-light:#b98aff;
+  --text:#f0e8ff;
+  --muted:#a99bbd;
+  --glass:rgba(13,13,22,.48);
+  --border:rgba(145,95,230,.28);
+}
+
 body{
   margin:0;
   padding:25px 15px;
@@ -20,24 +30,28 @@ body{
   justify-content:center;
   align-items:flex-start;
   font-family:'Inter',Arial,sans-serif;
-  color:#f8e5ae;
-  background:
-    radial-gradient(ellipse at 15% 15%,#49330d 0%,transparent 45%),
-    radial-gradient(ellipse at 85% 85%,#30200a 0%,transparent 45%),
-    #100d07;
+  color:var(--text);
+  background:#07070b;
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  transition:background .4s ease;
 }
+
+/* BACKGROUND GRID */
 
 body::before{
   content:"";
   position:fixed;
   inset:0;
   pointer-events:none;
-  opacity:.12;
+  opacity:.13;
   background-image:
-    linear-gradient(rgba(212,175,55,.12) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(212,175,55,.12) 1px,transparent 1px);
-  background-size:45px 45px;
+    linear-gradient(rgba(145,95,230,.13) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(145,95,230,.13) 1px,transparent 1px);
+  background-size:35px 35px;
   mask-image:linear-gradient(to bottom,black,transparent);
+  z-index:0;
 }
 
 body::after{
@@ -46,13 +60,16 @@ body::after{
   width:350px;
   height:350px;
   border-radius:50%;
-  background:#d4a72c;
-  filter:blur(120px);
-  opacity:.12;
+  background:var(--accent);
+  filter:blur(130px);
+  opacity:.17;
   bottom:-150px;
   right:-100px;
   pointer-events:none;
+  z-index:0;
 }
+
+/* MAIN GLASS CONTAINER */
 
 .container{
   position:relative;
@@ -60,15 +77,15 @@ body::after{
   width:100%;
   max-width:720px;
   padding:35px 30px;
-  background:linear-gradient(145deg,rgba(48,37,17,.94),rgba(19,15,8,.97));
-  border:1px solid rgba(212,175,55,.3);
+  background:rgba(13,13,22,.43);
+  border:1px solid var(--border);
   border-radius:24px;
   box-shadow:
-    0 20px 60px #0009,
-    0 0 45px rgba(212,175,55,.08),
-    inset 0 1px rgba(255,225,150,.1);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
+    0 20px 60px #0006,
+    0 0 45px rgba(113,48,212,.08),
+    inset 0 1px rgba(255,255,255,.07);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
   animation:appear .6s ease;
 }
 
@@ -79,8 +96,8 @@ body::after{
   left:15%;
   width:70%;
   height:2px;
-  background:linear-gradient(90deg,transparent,#ffe39a,#b99135,transparent);
-  box-shadow:0 0 18px rgba(212,175,55,.6);
+  background:linear-gradient(90deg,transparent,var(--accent-light),var(--accent),transparent);
+  box-shadow:0 0 18px var(--accent);
 }
 
 @keyframes appear{
@@ -88,17 +105,19 @@ body::after{
   to{opacity:1;transform:translateY(0)}
 }
 
+/* BRAND */
+
 .brand{
   text-align:center;
   font-size:22px;
   font-weight:900;
   letter-spacing:7px;
-  color:#f8df91;
-  text-shadow:0 0 18px rgba(212,175,55,.5);
+  color:var(--accent-light);
+  text-shadow:0 0 18px var(--accent);
   margin-bottom:15px;
 }
 
-.brand span{color:#fff0b0}
+.brand span{color:white}
 
 h1{
   text-align:center;
@@ -106,14 +125,17 @@ h1{
   font-weight:900;
   letter-spacing:-1px;
   margin:10px 0;
-  color:#f8e5ae;
+  color:var(--text);
 }
 
-h2{margin-top:0;color:#f5d77a}
+h2{
+  margin-top:0;
+  color:var(--accent-light);
+}
 
 .subtitle{
   text-align:center;
-  color:#c9b77e;
+  color:var(--muted);
   margin-bottom:25px;
   font-size:14px;
   line-height:1.6;
@@ -124,13 +146,15 @@ h2{margin-top:0;color:#f5d77a}
   height:4px;
   margin:0 auto 20px;
   border-radius:10px;
-  background:linear-gradient(90deg,#fff0b0,#d4af37,#946515);
-  box-shadow:0 0 15px rgba(212,175,55,.5);
+  background:linear-gradient(90deg,#e5d2ff,var(--accent-light),var(--accent));
+  box-shadow:0 0 15px var(--accent);
 }
+
+/* INPUTS */
 
 label{
   display:block;
-  color:#d5c28e;
+  color:#c5b3df;
   font-size:12px;
   font-weight:700;
   margin-top:15px;
@@ -147,11 +171,12 @@ input,select,textarea,button{
 }
 
 input,select,textarea{
-  background:#171207;
-  color:#f8e5ae;
-  border:1px solid rgba(212,175,55,.25);
+  background:rgba(12,12,22,.48);
+  color:var(--text);
+  border:1px solid var(--border);
   outline:none;
   transition:.2s;
+  backdrop-filter:blur(12px);
 }
 
 textarea{
@@ -159,80 +184,96 @@ textarea{
   min-height:85px;
 }
 
-input::placeholder,textarea::placeholder{color:#9d8b5e}
-
-input:focus,select:focus,textarea:focus{
-  border-color:#e6bd4f;
-  box-shadow:0 0 0 3px rgba(212,175,55,.12);
+input::placeholder,textarea::placeholder{
+  color:#827392;
 }
 
-select option{background:#171207;color:#f8e5ae}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--accent-light);
+  box-shadow:0 0 0 3px rgba(113,48,212,.15);
+}
+
+select option{
+  background:#14121e;
+  color:white;
+}
+
+/* BUTTONS */
 
 button{
-  border:1px solid #e6bd4f;
-  background:linear-gradient(110deg,#e2bb58,#a77b20);
-  color:#211707;
+  border:1px solid var(--accent-light);
+  background:linear-gradient(110deg,#9860ed,#7130d4,#4d159e);
+  color:white;
   font-weight:800;
   cursor:pointer;
   transition:.2s;
-  box-shadow:0 4px 15px rgba(212,175,55,.15);
+  box-shadow:0 4px 15px rgba(113,48,212,.2);
 }
 
 button:hover{
   transform:translateY(-2px);
   filter:brightness(1.15);
-  box-shadow:0 7px 22px rgba(212,175,55,.3);
+  box-shadow:0 7px 22px rgba(113,48,212,.35);
 }
 
 button:active{transform:scale(.98)}
 button:disabled{opacity:.5;cursor:wait}
 
 .secondary{
-  background:linear-gradient(135deg,#38290e,#211707);
-  border:1px solid rgba(212,175,55,.4);
-  color:#f8df91;
+  background:rgba(113,48,212,.13);
+  border:1px solid var(--border);
+  color:var(--accent-light);
+  backdrop-filter:blur(10px);
 }
 
 #adminBtn{
-  background:rgba(212,175,55,.1);
-  border:1px solid rgba(212,175,55,.5);
-  color:#f8df91;
+  background:rgba(113,48,212,.12);
+  border:1px solid var(--border);
+  color:var(--accent-light);
 }
 
 #adminBtn:hover{
-  background:linear-gradient(110deg,#e2bb58,#a77b20);
-  color:#211707;
+  background:linear-gradient(110deg,#9860ed,#7130d4);
+  color:white;
 }
+
+/* ADMIN LOGIN */
 
 #adminLoginBox{
   display:none;
   margin-top:15px;
   padding:18px;
-  border:1px solid rgba(212,175,55,.3);
+  border:1px solid var(--border);
   border-radius:12px;
-  background:linear-gradient(145deg,rgba(48,37,17,.94),rgba(19,15,8,.97));
+  background:rgba(13,13,22,.42);
+  backdrop-filter:blur(20px);
 }
 
 #adminLoginBox h2{font-size:19px}
+
+/* ADMIN PANEL */
 
 #adminPanel{
   display:none;
   margin-top:25px;
   padding:22px;
   border-radius:16px;
-  background:linear-gradient(145deg,rgba(48,37,17,.94),rgba(19,15,8,.97));
-  border:1px solid rgba(212,175,55,.35);
+  background:rgba(13,13,22,.43);
+  border:1px solid var(--border);
   box-shadow:
-    0 12px 35px #0007,
-    0 0 25px rgba(212,175,55,.06),
-    inset 0 1px rgba(255,225,150,.08);
+    0 12px 35px #0005,
+    0 0 25px rgba(113,48,212,.08),
+    inset 0 1px rgba(255,255,255,.06);
+  backdrop-filter:blur(20px);
 }
 
 #adminPanel h2{
-  color:#f5d77a;
+  color:var(--accent-light);
   font-size:21px;
-  text-shadow:0 0 12px rgba(212,175,55,.18);
+  text-shadow:0 0 12px rgba(113,48,212,.2);
 }
+
+/* STATS */
 
 .stats{
   display:grid;
@@ -243,15 +284,16 @@ button:disabled{opacity:.5;cursor:wait}
 
 .stat-card{
   padding:17px;
-  background:linear-gradient(145deg,rgba(212,175,55,.12),rgba(212,175,55,.035));
-  border:1px solid rgba(212,175,55,.28);
+  background:rgba(113,48,212,.10);
+  border:1px solid var(--border);
   border-radius:13px;
-  box-shadow:inset 0 1px rgba(255,225,150,.06);
+  box-shadow:inset 0 1px rgba(255,255,255,.05);
+  backdrop-filter:blur(12px);
 }
 
 .stat-card span{
   display:block;
-  color:#c9b77e;
+  color:var(--muted);
   font-size:12px;
   font-weight:700;
   margin-bottom:8px;
@@ -259,10 +301,12 @@ button:disabled{opacity:.5;cursor:wait}
 }
 
 .stat-card strong{
-  color:#ffe39a;
+  color:var(--accent-light);
   font-size:27px;
-  text-shadow:0 0 14px rgba(212,175,55,.25);
+  text-shadow:0 0 14px rgba(113,48,212,.25);
 }
+
+/* ADMIN CONTROLS */
 
 .controls{
   display:flex;
@@ -280,45 +324,50 @@ button:disabled{opacity:.5;cursor:wait}
   flex-shrink:0;
 }
 
+/* ACCOUNT ITEMS */
+
 .feedback-item{
   padding:16px;
   margin:12px 0;
-  background:linear-gradient(135deg,rgba(212,175,55,.10),rgba(212,175,55,.035));
-  border:1px solid rgba(212,175,55,.25);
+  background:rgba(113,48,212,.09);
+  border:1px solid var(--border);
   border-radius:12px;
   overflow-wrap:anywhere;
-  box-shadow:inset 0 1px rgba(255,225,150,.05);
+  box-shadow:inset 0 1px rgba(255,255,255,.04);
   transition:.2s;
+  backdrop-filter:blur(12px);
 }
 
 .feedback-item:hover{
-  border-color:rgba(230,189,79,.55);
-  background:rgba(212,175,55,.12);
+  border-color:var(--accent-light);
+  background:rgba(113,48,212,.16);
   transform:translateY(-2px);
 }
 
 .feedback-item strong{
   display:block;
-  color:#ffe39a;
+  color:var(--accent-light);
   font-size:14px;
   letter-spacing:.2px;
 }
 
 .feedback-item small{
   display:block;
-  color:#b49b60;
+  color:var(--muted);
   margin-top:7px;
   font-size:11px;
 }
 
 .empty{
   text-align:center;
-  color:#b49b60;
+  color:var(--muted);
   padding:25px;
-  background:rgba(212,175,55,.04);
-  border:1px dashed rgba(212,175,55,.2);
+  background:rgba(113,48,212,.05);
+  border:1px dashed var(--border);
   border-radius:12px;
 }
+
+/* NOTIFICATION */
 
 #notification{
   position:fixed;
@@ -327,8 +376,8 @@ button:disabled{opacity:.5;cursor:wait}
   transform:translateX(-50%);
   padding:14px 20px;
   border-radius:10px;
-  background:linear-gradient(110deg,#e2bb58,#a77b20);
-  color:#211707;
+  background:linear-gradient(110deg,#9860ed,#7130d4);
+  color:white;
   font-weight:800;
   z-index:1000;
   transition:top .35s;
@@ -342,16 +391,21 @@ button:disabled{opacity:.5;cursor:wait}
   color:white;
 }
 
+/* FOOTER */
+
 .footer{
   text-align:center;
-  color:#a58b50;
+  color:var(--muted);
   font-size:11px;
   margin-top:25px;
   letter-spacing:2px;
   font-weight:700;
 }
 
+/* MOBILE */
+
 @media(max-width:500px){
+  body{padding:15px 10px}
   .container{padding:25px 16px}
   .controls{flex-direction:column}
   .controls button{width:100%}
@@ -368,6 +422,7 @@ button:disabled{opacity:.5;cursor:wait}
 </head>
 
 <body>
+
 <div class="container">
 
 <div class="brand">SAVNAC<span>.</span></div>
@@ -431,11 +486,193 @@ button:disabled{opacity:.5;cursor:wait}
 </div>
 
 <div class="footer">SAVNAC ACCOUNT SYSTEM</div>
+
 </div>
 
 <div id="notification"></div>
 
 <script>
+/* ==========================================
+   SAVNAC BACKGROUND SYNCHRONIZATION
+========================================== */
+
+/*
+ Reads the saved background from localStorage.
+ Supports common Savnac background setting names.
+ If your Settings page uses another storage key,
+ add it to the keys array below.
+*/
+
+const backgroundKeys = [
+  "savnacBackground",
+  "savnac-background",
+  "savnac_background",
+  "background",
+  "selectedBackground",
+  "selected_background",
+  "themeBackground",
+  "theme-background",
+  "savnacSettings",
+  "savnac-settings",
+  "settings",
+  "theme"
+];
+
+const backgrounds = {
+  aurora: `
+    radial-gradient(ellipse at 15% 10%,#176b72 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 80%,#462080 0%,transparent 45%),
+    #070b12
+  `,
+  space: `
+    radial-gradient(ellipse at 20% 15%,#292c77 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#111e48 0%,transparent 45%),
+    #050711
+  `,
+  galaxy: `
+    radial-gradient(ellipse at 15% 15%,#7130a5 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 80%,#242c85 0%,transparent 45%),
+    #090713
+  `,
+  ocean: `
+    radial-gradient(ellipse at 15% 10%,#075c82 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#063b68 0%,transparent 45%),
+    #06111c
+  `,
+  neon: `
+    radial-gradient(ellipse at 15% 10%,#64158c 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#075c79 0%,transparent 45%),
+    #080711
+  `,
+  midnight: `
+    radial-gradient(ellipse at 15% 10%,#29204c 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#171a32 0%,transparent 45%),
+    #07070b
+  `,
+  sunset: `
+    radial-gradient(ellipse at 15% 10%,#a34d39 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#6c285f 0%,transparent 45%),
+    #120b12
+  `,
+  waves: `
+    radial-gradient(ellipse at 15% 10%,#125a79 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#174e85 0%,transparent 45%),
+    #07111b
+  `
+};
+
+function findBackground(value){
+  if(typeof value !== "string") return null;
+
+  const normalized = value.toLowerCase().trim();
+
+  for(const name of Object.keys(backgrounds)){
+    if(normalized === name) return name;
+  }
+
+  return null;
+}
+
+function scanSettings(value,depth=0){
+  if(depth>5 || value==null) return null;
+
+  if(typeof value === "string"){
+    const found=findBackground(value);
+    if(found) return found;
+
+    try{
+      const parsed=JSON.parse(value);
+      return scanSettings(parsed,depth+1);
+    }catch(e){
+      return null;
+    }
+  }
+
+  if(typeof value === "object"){
+    for(const [key,val] of Object.entries(value)){
+      const keyName=key.toLowerCase();
+
+      if(
+        keyName.includes("background") ||
+        keyName.includes("wallpaper")
+      ){
+        const found=findBackground(val);
+        if(found) return found;
+      }
+    }
+
+    for(const val of Object.values(value)){
+      const found=scanSettings(val,depth+1);
+      if(found) return found;
+    }
+  }
+
+  return null;
+}
+
+function applySavnacBackground(){
+  let selected=null;
+
+  try{
+    for(const key of backgroundKeys){
+      const value=localStorage.getItem(key);
+      if(!value) continue;
+
+      selected=scanSettings(value);
+
+      if(selected) break;
+    }
+
+    /* Check remaining saved settings too */
+    if(!selected){
+      for(let i=0;i<localStorage.length;i++){
+        const key=localStorage.key(i);
+        if(!key) continue;
+
+        const value=localStorage.getItem(key);
+        selected=scanSettings(value);
+
+        if(selected) break;
+      }
+    }
+  }catch(error){
+    console.warn("Could not read Savnac settings:",error);
+  }
+
+  if(selected && backgrounds[selected]){
+    document.body.style.background=backgrounds[selected];
+    document.body.style.backgroundSize="cover";
+    document.body.style.backgroundPosition="center";
+    document.body.style.backgroundAttachment="fixed";
+  }else{
+    /* Default Savnac purple background */
+    document.body.style.background=`
+      radial-gradient(ellipse at 15% 10%,rgba(113,48,212,.24),transparent 45%),
+      radial-gradient(ellipse at 85% 85%,rgba(77,21,158,.22),transparent 45%),
+      #07070b
+    `;
+  }
+}
+
+/* Apply background when page loads */
+applySavnacBackground();
+
+/* Update when another page changes localStorage */
+window.addEventListener("storage",function(event){
+  applySavnacBackground();
+});
+
+/* Update when returning to the account page */
+window.addEventListener("focus",applySavnacBackground);
+
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden) applySavnacBackground();
+});
+
+/* ==========================================
+   ACCOUNT SYSTEM
+========================================== */
+
 const ADMIN_PASSWORD = "savnacsigma";
 
 const form = document.getElementById("feedbackForm");
@@ -459,6 +696,7 @@ const totalAccounts = document.getElementById("totalAccounts");
 const signedInCount = document.getElementById("signedInCount");
 
 /* HOME BUTTON */
+
 document.getElementById("homeButton").addEventListener("click",function(){
   window.parent.postMessage(
     {type:"SAVNAC_GO_HOME"},
@@ -466,221 +704,241 @@ document.getElementById("homeButton").addEventListener("click",function(){
   );
 });
 
-function notify(message, success = true) {
-  notification.textContent = message;
-  notification.classList.toggle("error", !success);
-  notification.style.top = "20px";
+/* NOTIFICATIONS */
+
+function notify(message,success=true){
+  notification.textContent=message;
+  notification.classList.toggle("error",!success);
+  notification.style.top="20px";
 
   clearTimeout(window.notifyTimer);
-  window.notifyTimer = setTimeout(() => {
-    notification.style.top = "-100px";
-  }, 3000);
+
+  window.notifyTimer=setTimeout(()=>{
+    notification.style.top="-100px";
+  },3000);
 }
 
-function getUsers() {
-  try {
-    const stored = localStorage.getItem("canvas_users");
-    const users = stored ? JSON.parse(stored) : [];
+/* STORAGE */
 
-    if (!Array.isArray(users)) {
+function getUsers(){
+  try{
+    const stored=localStorage.getItem("canvas_users");
+    const users=stored?JSON.parse(stored):[];
+
+    if(!Array.isArray(users)){
       throw new Error("Invalid account data");
     }
 
     return users;
-  } catch(error) {
-    notify("Could not access account storage. Check iframe settings.", false);
+  }catch(error){
+    notify("Could not access account storage.",false);
     return null;
   }
 }
 
-function saveUsers(users) {
-  try {
-    localStorage.setItem("canvas_users", JSON.stringify(users));
+function saveUsers(users){
+  try{
+    localStorage.setItem("canvas_users",JSON.stringify(users));
     return true;
-  } catch(error) {
-    notify("Could not save account. Browser storage is blocked.", false);
+  }catch(error){
+    notify("Could not save account. Browser storage is blocked.",false);
     return false;
   }
 }
 
-// ACCOUNT CREATION AND SIGN IN
-form.addEventListener("submit", function(event) {
+/* ACCOUNT CREATION AND SIGN IN */
+
+form.addEventListener("submit",function(event){
   event.preventDefault();
 
-  const email = nameInput.value.trim().toLowerCase();
-  const password = passwordInput.value;
+  const email=nameInput.value.trim().toLowerCase();
+  const password=passwordInput.value;
 
-  if (!email || !password) {
-    notify("Please enter your email and password.", false);
+  if(!email||!password){
+    notify("Please enter your email and password.",false);
     return;
   }
 
-  if (password.length < 6) {
-    notify("Password must be at least 6 characters.", false);
+  if(password.length<6){
+    notify("Password must be at least 6 characters.",false);
     return;
   }
 
-  const users = getUsers();
+  const users=getUsers();
 
-  if (users === null) return;
+  if(users===null)return;
 
-  if (authMode.value === "signup") {
-    if (users.some(user => user.email === email)) {
-      notify("An account with this email already exists.", false);
+  if(authMode.value==="signup"){
+
+    if(users.some(user=>user.email===email)){
+      notify("An account with this email already exists.",false);
       return;
     }
 
     users.push({
-      email: email,
-      password: password
+      email:email,
+      password:password
     });
 
-    if (!saveUsers(users)) return;
+    if(!saveUsers(users))return;
 
-    try {
-      sessionStorage.setItem("canvas_logged_in", email);
-    } catch(error) {
-      notify("Account created, but session storage is blocked.", false);
+    try{
+      sessionStorage.setItem("canvas_logged_in",email);
+    }catch(error){
+      notify("Account created, but session storage is blocked.",false);
       return;
     }
 
     notify("Account created successfully!");
 
-  } else {
-    const user = users.find(user =>
-      user.email === email && user.password === password
+  }else{
+
+    const user=users.find(user=>
+      user.email===email&&user.password===password
     );
 
-    if (!user) {
-      notify("Incorrect email or password.", false);
+    if(!user){
+      notify("Incorrect email or password.",false);
       return;
     }
 
-    try {
-      sessionStorage.setItem("canvas_logged_in", email);
-    } catch(error) {
-      notify("Could not save your login session.", false);
+    try{
+      sessionStorage.setItem("canvas_logged_in",email);
+    }catch(error){
+      notify("Could not save your login session.",false);
       return;
     }
 
     notify("Successfully signed in!");
   }
 
-  passwordInput.value = "";
+  passwordInput.value="";
 
-  if (adminPanel.style.display === "block") {
+  if(adminPanel.style.display==="block"){
     loadAccounts();
   }
 });
 
-// CHANGE BUTTON TEXT
-authMode.addEventListener("change", function() {
-  const signingUp = authMode.value === "signup";
+/* CHANGE BUTTON TEXT */
 
-  submitBtn.textContent = signingUp ? "Create Account" : "Sign In";
-  passwordInput.autocomplete = signingUp ? "new-password" : "current-password";
+authMode.addEventListener("change",function(){
+  const signingUp=authMode.value==="signup";
+
+  submitBtn.textContent=signingUp?"Create Account":"Sign In";
+  passwordInput.autocomplete=signingUp?"new-password":"current-password";
 });
 
-// ADMIN LOGIN
-adminBtn.addEventListener("click", function() {
-  const visible = adminLoginBox.style.display === "block";
+/* ADMIN LOGIN */
 
-  adminLoginBox.style.display = visible ? "none" : "block";
+adminBtn.addEventListener("click",function(){
+  const visible=adminLoginBox.style.display==="block";
 
-  if (!visible) adminPassword.focus();
+  adminLoginBox.style.display=visible?"none":"block";
+
+  if(!visible)adminPassword.focus();
 });
 
-function checkAdminPassword() {
-  if (adminPassword.value === ADMIN_PASSWORD) {
-    adminPanel.style.display = "block";
-    adminLoginBox.style.display = "none";
-    adminPassword.value = "";
+function checkAdminPassword(){
+  if(adminPassword.value===ADMIN_PASSWORD){
+
+    adminPanel.style.display="block";
+    adminLoginBox.style.display="none";
+    adminPassword.value="";
 
     notify("Admin access granted!");
     loadAccounts();
-  } else {
-    notify("Wrong admin password!", false);
-    adminPassword.value = "";
+
+  }else{
+
+    notify("Wrong admin password!",false);
+    adminPassword.value="";
     adminPassword.focus();
   }
 }
 
-adminSubmit.addEventListener("click", checkAdminPassword);
+adminSubmit.addEventListener("click",checkAdminPassword);
 
-adminPassword.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
+adminPassword.addEventListener("keydown",function(event){
+  if(event.key==="Enter"){
     event.preventDefault();
     checkAdminPassword();
   }
 });
 
-// ADMIN ACCOUNT DISPLAY
-function loadAccounts() {
-  refreshBtn.disabled = true;
-  refreshBtn.textContent = "Loading...";
+/* ADMIN ACCOUNT DISPLAY */
 
-  try {
-    const users = getUsers();
+function loadAccounts(){
+  refreshBtn.disabled=true;
+  refreshBtn.textContent="Loading...";
 
-    if (users === null) return;
+  try{
+    const users=getUsers();
 
-    const query = searchInput.value.trim().toLowerCase();
+    if(users===null)return;
 
-    totalAccounts.textContent = users.length;
+    const query=searchInput.value.trim().toLowerCase();
 
-    let loggedInEmail = "";
-    try {
-      loggedInEmail = sessionStorage.getItem("canvas_logged_in") || "";
-    } catch(error) {}
+    totalAccounts.textContent=users.length;
 
-    signedInCount.textContent = loggedInEmail ? "1" : "0";
+    let loggedInEmail="";
 
-    const filtered = users.filter(user =>
-      String(user.email || "").toLowerCase().includes(query)
+    try{
+      loggedInEmail=sessionStorage.getItem("canvas_logged_in")||"";
+    }catch(error){}
+
+    signedInCount.textContent=loggedInEmail?"1":"0";
+
+    const filtered=users.filter(user=>
+      String(user.email||"").toLowerCase().includes(query)
     );
 
     feedbackList.replaceChildren();
 
-    if (filtered.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = "No accounts found.";
+    if(filtered.length===0){
+      const empty=document.createElement("div");
+      empty.className="empty";
+      empty.textContent="No accounts found.";
       feedbackList.appendChild(empty);
       return;
     }
 
-    filtered.slice().reverse().forEach(user => {
-      const div = document.createElement("div");
-      div.className = "feedback-item";
+    filtered.slice().reverse().forEach(user=>{
 
-      const email = document.createElement("strong");
-      email.textContent = "Email: " + (user.email || "");
+      const div=document.createElement("div");
+      div.className="feedback-item";
 
-      const password = document.createElement("small");
-      password.textContent = "Password: " + (user.password || "");
+      const email=document.createElement("strong");
+      email.textContent="Email: "+(user.email||"");
 
-      div.append(email, password);
+      const password=document.createElement("small");
+      password.textContent="Password: "+(user.password||"");
+
+      div.append(email,password);
       feedbackList.appendChild(div);
     });
 
-  } catch(error) {
-    feedbackList.textContent = "Could not load accounts.";
+  }catch(error){
+
+    feedbackList.textContent="Could not load accounts.";
     console.error(error);
-  } finally {
-    refreshBtn.disabled = false;
-    refreshBtn.textContent = "Refresh";
+
+  }finally{
+
+    refreshBtn.disabled=false;
+    refreshBtn.textContent="Refresh";
   }
 }
 
-searchInput.addEventListener("input", loadAccounts);
+searchInput.addEventListener("input",loadAccounts);
 
-refreshBtn.addEventListener("click", loadAccounts);
+refreshBtn.addEventListener("click",loadAccounts);
 
-window.addEventListener("storage", function(event) {
-  if (event.key === "canvas_users") {
+window.addEventListener("storage",function(event){
+  if(event.key==="canvas_users"){
     loadAccounts();
   }
 });
 </script>
+
 </body>
 </html>
