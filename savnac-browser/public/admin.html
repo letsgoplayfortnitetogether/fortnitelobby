@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savnac | Admin Access</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --gold:#d4af37;
+    --light:#f8e5ae;
+    --muted:#b8a779;
+    --bg:#100d07;
+    --panel:#21190d;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px 16px;
+    font-family:Inter,Arial,sans-serif;
+    color:var(--light);
+    background:
+        radial-gradient(ellipse at 15% 15%,#49330d 0%,transparent 45%),
+        radial-gradient(ellipse at 85% 85%,#30200a 0%,transparent 45%),
+        var(--bg);
+    overflow:hidden;
+}
+
+/* Gold particle background */
+
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    background-image:
+        radial-gradient(rgba(212,175,55,.16) 1px,transparent 1px);
+    background-size:35px 35px;
+}
+
+/* Gold background glow */
+
+body:after{
+    content:"";
+    position:fixed;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    background:#b88620;
+    filter:blur(130px);
+    opacity:.12;
+    top:-180px;
+    right:-100px;
+    pointer-events:none;
+}
+
+/* Main card */
+
+.container{
+    position:relative;
+    width:90%;
+    max-width:410px;
+    padding:38px 30px;
+    text-align:center;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(48,37,17,.94),
+            rgba(22,17,9,.97)
+        );
+    border:1px solid rgba(212,175,55,.35);
+    border-radius:24px;
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.5),
+        0 0 35px rgba(212,175,55,.08);
+    backdrop-filter:blur(20px);
+    animation:appear .7s ease;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(25px) scale(.96);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* Top icon */
+
+.icon{
+    width:75px;
+    height:75px;
+    margin:0 auto 22px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:22px;
+    font-size:32px;
+    background:linear-gradient(
+        135deg,
+        #f8e5ae,
+        #d4af37,
+        #99701c
+    );
+    box-shadow:
+        0 0 30px rgba(212,175,55,.25);
+}
+
+/* Heading */
+
+.eyebrow{
+    color:#e6bd4f;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:5px;
+    margin-bottom:10px;
+}
+
+h2{
+    font-size:29px;
+    font-weight:900;
+    letter-spacing:-1px;
+    background:linear-gradient(
+        110deg,
+        #fff2c2,
+        #e6bd4f,
+        #a8791e,
+        #ffe9a1
+    );
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+    margin-bottom:12px;
+}
+
+.subtitle{
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:27px;
+    line-height:1.7;
+}
+
+/* Password input */
+
+input{
+    width:100%;
+    padding:17px;
+    margin-bottom:18px;
+    border-radius:12px;
+    border:1px solid rgba(212,175,55,.3);
+    background:#120e08;
+    color:#fff0c2;
+    font-family:inherit;
+    font-size:22px;
+    text-align:center;
+    letter-spacing:9px;
+    outline:none;
+    transition:.3s;
+}
+
+input::placeholder{
+    color:#887951;
+    font-size:14px;
+    letter-spacing:2px;
+}
+
+input:focus{
+    border-color:#e6bd4f;
+    box-shadow:0 0 0 3px rgba(212,175,55,.12);
+}
+
+/* Unlock button */
+
+button{
+    width:100%;
+    padding:16px;
+    border:1px solid rgba(212,175,55,.55);
+    border-radius:12px;
+    color:#f8df91;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:900;
+    cursor:pointer;
+    background:linear-gradient(
+        135deg,
+        #38290e,
+        #211707
+    );
+    box-shadow:0 5px 22px rgba(0,0,0,.25);
+    transition:.25s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    background:linear-gradient(
+        135deg,
+        #e2bb58,
+        #a77b20
+    );
+    color:#1b1305;
+    border-color:#ffe6a0;
+    box-shadow:0 8px 30px rgba(212,175,55,.2);
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+/* Status message */
+
+.message{
+    min-height:24px;
+    margin-top:20px;
+    font-size:13px;
+    font-weight:800;
+}
+
+.correct{
+    color:#7df0a5;
+}
+
+.incorrect{
+    color:#ff647c;
+}
+
+/* Back home */
+
+#menuBtn{
+    display:inline-block;
+    margin-top:20px;
+    padding:11px 25px;
+    text-decoration:none;
+    color:#e8cf8a;
+    border:1px solid rgba(212,175,55,.4);
+    border-radius:10px;
+    font-size:13px;
+    font-weight:800;
+    transition:.25s;
+}
+
+#menuBtn:hover{
+    background:rgba(212,175,55,.12);
+    color:#fff2c2;
+    border-color:#e6bd4f;
+    transform:translateY(-2px);
+}
+
+/* Hidden surprise button */
+
+.totally-white-button{
+    position:fixed;
+    top:0;
+    left:0;
+    width:30px;
+    height:30px;
+    opacity:0;
+    z-index:10;
+    cursor:pointer;
+}
+
+/* Footer */
+
+.footer{
+    margin-top:27px;
+    color:#887951;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:3px;
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+    .container{
+        padding:30px 22px;
+    }
+
+    h2{
+        font-size:26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+   class="totally-white-button">Click Me</a>
+
+<div class="container">
+
+    <div class="icon">🔐</div>
+
+    <div class="eyebrow">SAVNAC ARCADE</div>
+
+    <h2>Admin Access</h2>
+
+    <p class="subtitle">
+        Enter your 4-digit security code<br>
+        to continue to the admin dashboard.
+    </p>
+
+    <input
+        type="password"
+        id="passwordInput"
+        maxlength="4"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        placeholder="••••"
+        autocomplete="off"
+    >
+
+    <button onclick="checkPassword()">
+        Unlock Dashboard →
+    </button>
+
+    <div id="message" class="message" role="status"></div>
+
+    <a href="index.html" id="menuBtn">
+        ← Back Home
+    </a>
+
+    <div class="footer">
+        SAVNAC • SECURE ADMIN PORTAL
+    </div>
+
+</div>
+
+<script>
+
+const correctPassword = "6741";
+
+function checkPassword(){
+
+    const input = document.getElementById("passwordInput");
+    const userInput = input.value;
+    const messageDiv = document.getElementById("message");
+
+    if(userInput === correctPassword){
+
+        messageDiv.textContent =
+            "✓ Access granted! Redirecting...";
+
+        messageDiv.className = "message correct";
+
+        setTimeout(() => {
+
+            window.open(
+                "realadmin.html",
+                "_blank"
+            );
+
+        },500);
+
+    }else{
+
+        messageDiv.textContent =
+            "✕ Incorrect code. Try again.";
+
+        messageDiv.className = "message incorrect";
+
+        input.value = "";
+        input.focus();
+
+    }
+
+}
+
+// Allow Enter key
+
+document.getElementById("passwordInput")
+.addEventListener("keydown",function(e){
+
+    if(e.key === "Enter"){
+        checkPassword();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
