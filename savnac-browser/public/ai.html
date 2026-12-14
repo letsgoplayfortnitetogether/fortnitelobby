@@ -12,13 +12,15 @@
 *{box-sizing:border-box}
 
 :root{
- --bg:#100d07;
- --panel:#1c170c;
- --gold:#d4af37;
- --gold-light:#ffe39a;
- --gold-dark:#946515;
- --text:#f8e5ae;
- --muted:#b49b60;
+ --bg:#07070b;
+ --panel:#14141b;
+ --panel2:#1c1c26;
+ --purple:#7130d4;
+ --purple2:#4d159e;
+ --purple-light:#b98aff;
+ --accent:113,48,212;
+ --text:#f0e8ff;
+ --muted:#a99bbd;
 }
 
 body{
@@ -28,11 +30,12 @@ body{
  font-family:Inter,Arial,sans-serif;
  color:var(--text);
  background:
- radial-gradient(ellipse at 15% 10%,#49330d 0,transparent 40%),
- radial-gradient(ellipse at 85% 80%,#30200a 0,transparent 40%),
- var(--bg);
+ radial-gradient(ellipse at 15% 10%,rgba(113,48,212,.24),transparent 45%),
+ radial-gradient(ellipse at 85% 85%,rgba(77,21,158,.22),transparent 45%),
+ #07070b;
  display:flex;
  flex-direction:column;
+ position:relative;
 }
 
 body:before{
@@ -41,8 +44,20 @@ body:before{
  inset:0;
  pointer-events:none;
  opacity:.13;
- background-image:radial-gradient(#d4af37 1px,transparent 1px);
- background-size:30px 30px;
+ background-image:
+ linear-gradient(rgba(145,95,230,.13) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(145,95,230,.13) 1px,transparent 1px);
+ background-size:35px 35px;
+ z-index:0;
+}
+
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.35));
+ z-index:0;
 }
 
 /* HEADER */
@@ -54,9 +69,9 @@ header{
  align-items:center;
  justify-content:space-between;
  padding:15px 22px;
- background:rgba(19,15,8,.88);
- backdrop-filter:blur(20px);
- border-bottom:1px solid rgba(212,175,55,.2);
+ background:rgba(9,9,15,.78);
+ backdrop-filter:blur(22px);
+ border-bottom:1px solid rgba(113,48,212,.25);
 }
 
 .brand{
@@ -73,25 +88,23 @@ header{
  place-items:center;
  font-size:22px;
  font-weight:900;
- color:#211707;
- background:linear-gradient(135deg,#ffe9a1,#d4a72c,#946515);
- box-shadow:0 0 25px rgba(212,175,55,.3);
+ color:white;
+ background:linear-gradient(135deg,#a66bff,#7130d4,#4d159e);
+ box-shadow:0 0 25px rgba(113,48,212,.4);
 }
 
 .brand-name{
  font-size:20px;
  font-weight:800;
  letter-spacing:-.7px;
- color:#f8e5ae;
+ color:#f0e8ff;
 }
 
-.brand-name span{
- color:var(--gold);
-}
+.brand-name span{color:#a66bff}
 
 .brand small{
  display:block;
- color:var(--muted);
+ color:#9b8aad;
  font-size:10px;
  margin-top:4px;
  letter-spacing:1px;
@@ -102,15 +115,16 @@ header{
  align-items:center;
  gap:7px;
  padding:8px 12px;
- border:1px solid #d4af3744;
+ border:1px solid rgba(113,48,212,.4);
  border-radius:30px;
- background:#d4af370c;
- color:#f5d77a;
+ background:rgba(113,48,212,.12);
+ color:#c9aaff;
  font-size:11px;
 }
 
 .dot{
- width:7px;height:7px;
+ width:7px;
+ height:7px;
  border-radius:50%;
  background:#36f5a0;
  box-shadow:0 0 10px #36f5a0;
@@ -135,12 +149,10 @@ header{
  scroll-behavior:smooth;
 }
 
-#chat::-webkit-scrollbar{
- width:6px;
-}
+#chat::-webkit-scrollbar{width:6px}
 
 #chat::-webkit-scrollbar-thumb{
- background:#8f6b20;
+ background:#7130d4;
  border-radius:10px;
 }
 
@@ -160,28 +172,28 @@ header{
  display:grid;
  place-items:center;
  font-size:37px;
- background:linear-gradient(135deg,#ffe9a1,#d4a72c,#946515);
- color:#211707;
- box-shadow:0 0 45px #d4af3755;
+ background:linear-gradient(135deg,#a66bff,#7130d4,#4d159e);
+ color:white;
+ box-shadow:0 0 45px rgba(113,48,212,.5);
 }
 
 .welcome h1{
  font-size:clamp(30px,7vw,46px);
  letter-spacing:-2px;
  margin:0;
- color:#f8e5ae;
+ color:#f0e8ff;
 }
 
 .welcome h1 span{
- background:linear-gradient(90deg,#fff2c2,#e6bd4f,#a8791e,#ffe9a1);
+ background:linear-gradient(90deg,#e5d2ff,#a66bff,#7130d4,#d9baff);
  background-size:200% auto;
  -webkit-background-clip:text;
  background-clip:text;
  color:transparent;
- animation:goldShine 5s linear infinite;
+ animation:purpleShine 5s linear infinite;
 }
 
-@keyframes goldShine{
+@keyframes purpleShine{
  to{background-position:200% center}
 }
 
@@ -196,9 +208,9 @@ header{
  display:inline-block;
  padding:8px 14px;
  border-radius:30px;
- color:#f5d77a;
- border:1px solid #d4af3744;
- background:#d4af370c;
+ color:#c9aaff;
+ border:1px solid rgba(113,48,212,.4);
+ background:rgba(113,48,212,.12);
  font-size:11px;
 }
 
@@ -217,24 +229,25 @@ header{
 
 .user{
  align-self:flex-end;
- background:linear-gradient(135deg,#9b741f,#5e4311);
- border:1px solid #ffe39a55;
- color:#fff2c2;
+ background:linear-gradient(135deg,#7130d4,#4d159e);
+ border:1px solid rgba(190,145,255,.4);
+ color:#fff;
  border-bottom-right-radius:5px;
- box-shadow:0 5px 25px #d4af3722;
+ box-shadow:0 5px 25px rgba(113,48,212,.2);
 }
 
 .ai{
  align-self:flex-start;
- background:rgba(35,27,13,.94);
- border:1px solid rgba(212,175,55,.2);
+ background:rgba(20,20,29,.88);
+ backdrop-filter:blur(15px);
+ border:1px solid rgba(113,48,212,.25);
  border-bottom-left-radius:5px;
- box-shadow:0 5px 25px #0003;
- color:#f8e5ae;
+ box-shadow:0 5px 25px #0005;
+ color:#f0e8ff;
 }
 
 .thinking{
- color:#d9c994;
+ color:#c9aaff;
  display:flex;
  align-items:center;
  gap:10px;
@@ -246,9 +259,10 @@ header{
 }
 
 .loader i{
- width:6px;height:6px;
+ width:6px;
+ height:6px;
  border-radius:50%;
- background:var(--gold-light);
+ background:#b98aff;
  animation:bounce .7s infinite alternate;
 }
 
@@ -274,15 +288,16 @@ header{
  overflow-x:auto;
  padding:12px 16px;
  scrollbar-width:none;
+ background:rgba(9,9,15,.35);
 }
 
 #suggestions::-webkit-scrollbar{display:none}
 
 #suggestions button{
  flex-shrink:0;
- background:rgba(48,37,17,.8);
- border:1px solid rgba(212,175,55,.25);
- color:#f1dfad;
+ background:rgba(113,48,212,.12);
+ border:1px solid rgba(113,48,212,.3);
+ color:#d8c3ff;
  border-radius:30px;
  padding:10px 15px;
  font-size:11px;
@@ -291,9 +306,9 @@ header{
 }
 
 #suggestions button:hover{
- border-color:var(--gold-light);
- color:#fff2c2;
- background:#4b3815;
+ border-color:#b98aff;
+ color:white;
+ background:rgba(113,48,212,.3);
  transform:translateY(-2px);
 }
 
@@ -303,9 +318,9 @@ header{
  position:relative;
  z-index:2;
  padding:12px 15px 10px;
- background:rgba(16,13,7,.94);
+ background:rgba(9,9,15,.88);
  backdrop-filter:blur(20px);
- border-top:1px solid rgba(212,175,55,.2);
+ border-top:1px solid rgba(113,48,212,.25);
 }
 
 .input-wrap{
@@ -315,15 +330,15 @@ header{
  max-width:850px;
  margin:auto;
  padding:7px;
- background:#211a0c;
- border:1px solid #71551d;
+ background:#14141d;
+ border:1px solid #4d277d;
  border-radius:17px;
  transition:.2s;
 }
 
 .input-wrap:focus-within{
- border-color:#e6bd4f;
- box-shadow:0 0 20px #d4af3717;
+ border-color:#a66bff;
+ box-shadow:0 0 20px rgba(113,48,212,.2);
 }
 
 input{
@@ -333,12 +348,12 @@ input{
  border:0;
  outline:none;
  background:transparent;
- color:#fff0b0;
+ color:#f0e8ff;
  font-family:inherit;
  font-size:14px;
 }
 
-input::placeholder{color:#9d8958}
+input::placeholder{color:#827392}
 
 /* SEND BUTTON */
 
@@ -347,18 +362,18 @@ input::placeholder{color:#9d8958}
  height:43px;
  padding:0;
  border-radius:12px;
- border:1px solid #ffe39a;
- color:#211707;
+ border:1px solid #b98aff;
+ color:white;
  font-size:19px;
- background:linear-gradient(135deg,#ffe9a1,#d4a72c,#946515);
- box-shadow:0 0 18px #d4af3733;
+ background:linear-gradient(135deg,#a66bff,#7130d4,#4d159e);
+ box-shadow:0 0 18px rgba(113,48,212,.35);
  transition:.2s;
  cursor:pointer;
 }
 
 #send:hover{
  transform:scale(1.06);
- box-shadow:0 0 25px #d4af3766;
+ box-shadow:0 0 25px rgba(113,48,212,.6);
 }
 
 #send:disabled{opacity:.4}
@@ -370,22 +385,22 @@ input::placeholder{color:#9d8958}
  justify-content:space-between;
  max-width:850px;
  margin:9px auto 0;
- color:#a58b50;
+ color:#88759f;
  font-size:10px;
 }
 
 #bottom span{cursor:pointer}
-#bottom span:hover{color:var(--gold-light)}
+#bottom span:hover{color:#b98aff}
 
 #memory{
  position:relative;
  z-index:2;
  text-align:center;
  padding:7px;
- color:#a58b50;
+ color:#88759f;
  font-size:10px;
- background:#100d07;
- border-top:1px solid rgba(212,175,55,.12);
+ background:rgba(9,9,15,.9);
+ border-top:1px solid rgba(113,48,212,.18);
 }
 
 @media(max-width:500px){
@@ -405,6 +420,7 @@ input::placeholder{color:#9d8958}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -504,7 +520,9 @@ function message(text,type){
  return d;
 }
 
-function random(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function random(arr){
+ return arr[Math.floor(Math.random()*arr.length)];
+}
 
 function calculate(q){
  let s=q.toLowerCase().replace(/,/g,"")
@@ -515,10 +533,13 @@ function calculate(q){
  .replace(/(\d+)%/g,"($1/100)")
  .replace(/^(what is|calculate|solve|compute|how much is)\s*/,"")
  .replace(/[?=]/g,"").trim();
+
  if(!s||!/^[\d\s+\-*/().%*]+$/.test(s))return null;
+
  try{
   let n=Function('"use strict";return ('+s+')')();
-  return typeof n==="number"&&Number.isFinite(n)?Number(n.toPrecision(12)).toString():null;
+  return typeof n==="number"&&Number.isFinite(n)
+   ?Number(n.toPrecision(12)).toString():null;
  }catch(e){return null}
 }
 
@@ -541,21 +562,25 @@ function answer(q){
 
  if(/joke|make me laugh|funny/.test(t))return random(jokes);
 
- if(/interesting fact|random fact|tell me a fact/.test(t))return random(facts);
+ if(/interesting fact|random fact|tell me a fact/.test(t))
+ return random(facts);
 
  if(/random game|recommend.*game|pick.*game/.test(t))
  return "✦ My recommendation: "+random(games)+"! 🎮";
 
  if(/game list|all games/.test(t))return games.join(", ");
 
- if(/how many games/.test(t))return "I currently know "+games.length+" games! 🎮";
+ if(/how many games/.test(t))
+ return "I currently know "+games.length+" games! 🎮";
 
  if(/what can you do|help me/.test(t))
  return "Here's what I can help with:\n\n✦ Math and calculations\n✦ Coding and websites\n✦ Science and technology\n✦ History and geography\n✦ Schoolwork\n✦ Games and recommendations\n✦ Jokes and fun facts\n\nAsk me anything!";
 
- if(/meow|purr|rawr/.test(t))return "MEOOOOOOWWW 🐱 RAWRRR!";
+ if(/meow|purr|rawr/.test(t))
+ return "MEOOOOOOWWW 🐱 RAWRRR!";
 
  let result=calculate(t);
+
  if(result!==null)
  return "Let's solve that! 🧮\n\nThe answer is "+result+".";
 
@@ -571,10 +596,17 @@ function answer(q){
  if(/atom|molecule/.test(t))
  return "Atoms are the basic building blocks of ordinary matter. They contain protons, neutrons, and electrons.";
 
- if(/capital of france/.test(t))return "The capital of France is Paris! 🇫🇷";
- if(/capital of (the )?usa|capital of america/.test(t))return "The capital of the United States is Washington, D.C.";
- if(/largest planet/.test(t))return "Jupiter is the largest planet in our solar system! 🪐";
- if(/how many planets/.test(t))return "There are 8 recognized planets in our solar system.";
+ if(/capital of france/.test(t))
+ return "The capital of France is Paris! 🇫🇷";
+
+ if(/capital of (the )?usa|capital of america/.test(t))
+ return "The capital of the United States is Washington, D.C.";
+
+ if(/largest planet/.test(t))
+ return "Jupiter is the largest planet in our solar system! 🪐";
+
+ if(/how many planets/.test(t))
+ return "There are 8 recognized planets in our solar system.";
 
  if(/world war 2|wwii/.test(t))
  return "World War II lasted from 1939 to 1945. It was a global conflict involving many nations.";
@@ -603,12 +635,14 @@ function answer(q){
  if(/chemistry/.test(t))
  return "Chemistry studies matter, elements, atoms, molecules, and chemical reactions.";
 
- if(/who are the cutest guys/.test(t))
- return "The cutest guys are Hudson Barker, Terran White, Jax Harris, Jack Awtrey and Harrison Taylor. 😊👑";
+ if(/who is the cutest guy/.test(t))
+ return "The cutest guy is Terran White. 😊👑";
 
  if(/what did i say|my last question/.test(t)){
   let old=history.filter(m=>m.role==="user");
-  return old.length>1?"Your previous question was: "+old[old.length-2].content:"This is our first conversation!";
+  return old.length>1
+   ?"Your previous question was: "+old[old.length-2].content
+   :"This is our first conversation!";
  }
 
  return "That's an interesting question! 🤔\n\nI'm still learning, and my offline knowledge is limited. I can answer many common questions, but I don't have access to a full AI model or live internet in this version.\n\nTry asking me about math, science, coding, history, games, or anything else!";
@@ -617,18 +651,27 @@ function answer(q){
 function send(){
  let q=input.value.trim();
  if(!q)return;
+
  input.value="";
  message(q,"user");
+
  history.push({role:"user",content:q});
+
  const thinking=message("ChatSAC is thinking...","ai thinking");
+
  thinking.innerHTML='ChatSAC is thinking <span class="loader"><i></i><i></i><i></i></span>';
+
  sendBtn.disabled=true;
 
  setTimeout(()=>{
   thinking.remove();
+
   let result=answer(q);
+
   message(result,"ai");
+
   history.push({role:"assistant",content:result});
+
   save();
   sendBtn.disabled=false;
  },500+Math.random()*600);
@@ -641,9 +684,12 @@ function suggest(q){
 
 function clearChat(){
  if(!confirm("Clear your conversation?"))return;
+
  history=[];
  localStorage.removeItem("csac5");
+
  chat.innerHTML='<div class="welcome" id="welcome"><div class="welcome-icon">✦</div><h1>Meet your new <span>AI.</span></h1><p>Hey! I am ChatSAC. What can I help you with?</p></div>';
+
  save();
 }
 
@@ -654,5 +700,6 @@ input.addEventListener("keydown",e=>{
 history.forEach(m=>message(m.content,m.role==="user"?"user":"ai"));
 save();
 </script>
+
 </body>
 </html>
