@@ -31,7 +31,7 @@ body{
   align-items:flex-start;
   font-family:'Inter',Arial,sans-serif;
   color:var(--text);
-  background:#07070b;
+  background:transparent !important;
   background-size:cover;
   background-position:center;
   background-attachment:fixed;
@@ -450,40 +450,7 @@ button:disabled{opacity:.5;cursor:wait}
 
 </form>
 
-<button id="adminBtn" type="button">Admin Login</button>
-
-<div id="adminLoginBox">
-  <h2>Admin Login</h2>
-  <label>Admin Password</label>
-  <input type="password" id="adminPassword" placeholder="Enter admin password">
-  <button type="button" id="adminSubmit">Unlock Admin Panel</button>
-</div>
-
-<div id="adminPanel">
-  <h2>Admin Dashboard</h2>
-
-  <div class="stats">
-    <div class="stat-card">
-      <span>Total Accounts</span>
-      <strong id="totalAccounts">0</strong>
-    </div>
-    <div class="stat-card">
-      <span>Current Session</span>
-      <strong id="signedInCount">0</strong>
-    </div>
-  </div>
-
-  <h2>Registered Accounts</h2>
-
-  <div class="controls">
-    <input type="text" id="search" placeholder="Search accounts...">
-    <button id="refreshBtn" type="button">Refresh</button>
-  </div>
-
-  <div id="feedbackList">
-    <div class="empty">No accounts yet.</div>
-  </div>
-</div>
+<a class="secondary" id="adminBtn" href="admin.html" style="display:block;text-align:center;text-decoration:none;padding:13px;border-radius:11px;margin-top:12px">Open Admin Portal</a>
 
 <div class="footer">SAVNAC ACCOUNT SYSTEM</div>
 
@@ -558,7 +525,8 @@ const backgrounds = {
     radial-gradient(ellipse at 15% 10%,#125a79 0%,transparent 45%),
     radial-gradient(ellipse at 85% 85%,#174e85 0%,transparent 45%),
     #07111b
-  `
+  `,
+  "teal-stars": `radial-gradient(ellipse at center,#07313a 0%,#03151c 48%,#010609 100%)`
 };
 
 function findBackground(value){
@@ -639,19 +607,8 @@ function applySavnacBackground(){
     console.warn("Could not read Savnac settings:",error);
   }
 
-  if(selected && backgrounds[selected]){
-    document.body.style.background=backgrounds[selected];
-    document.body.style.backgroundSize="cover";
-    document.body.style.backgroundPosition="center";
-    document.body.style.backgroundAttachment="fixed";
-  }else{
-    /* Default Savnac purple background */
-    document.body.style.background=`
-      radial-gradient(ellipse at 15% 10%,rgba(113,48,212,.24),transparent 45%),
-      radial-gradient(ellipse at 85% 85%,rgba(77,21,158,.22),transparent 45%),
-      #07070b
-    `;
-  }
+  /* Transparent iframe: the Savnac parent workspace supplies the selected background. */
+  document.body.style.background="transparent";
 }
 
 /* Apply background when page loads */
@@ -681,19 +638,9 @@ const passwordInput = document.getElementById("message");
 const authMode = document.getElementById("authMode");
 const submitBtn = document.getElementById("submitBtn");
 
-const adminBtn = document.getElementById("adminBtn");
-const adminLoginBox = document.getElementById("adminLoginBox");
-const adminPassword = document.getElementById("adminPassword");
-const adminSubmit = document.getElementById("adminSubmit");
 
-const adminPanel = document.getElementById("adminPanel");
-const feedbackList = document.getElementById("feedbackList");
-const searchInput = document.getElementById("search");
-const refreshBtn = document.getElementById("refreshBtn");
 const notification = document.getElementById("notification");
 
-const totalAccounts = document.getElementById("totalAccounts");
-const signedInCount = document.getElementById("signedInCount");
 
 /* HOME BUTTON */
 
@@ -718,105 +665,47 @@ function notify(message,success=true){
   },3000);
 }
 
-/* STORAGE */
-
+/* LOCAL ACCOUNT STORAGE
+   This is browser-local only. Cross-device accounts require a server/database API. */
 function getUsers(){
-  try{
-    const stored=localStorage.getItem("canvas_users");
-    const users=stored?JSON.parse(stored):[];
-
-    if(!Array.isArray(users)){
-      throw new Error("Invalid account data");
-    }
-
-    return users;
-  }catch(error){
-    notify("Could not access account storage.",false);
-    return null;
-  }
+  try{const stored=localStorage.getItem("canvas_users");const users=stored?JSON.parse(stored):[];return Array.isArray(users)?users:[];}
+  catch(error){notify("Could not access account storage.",false);return null;}
 }
-
 function saveUsers(users){
-  try{
-    localStorage.setItem("canvas_users",JSON.stringify(users));
-    return true;
-  }catch(error){
-    notify("Could not save account. Browser storage is blocked.",false);
-    return false;
-  }
+  try{localStorage.setItem("canvas_users",JSON.stringify(users));return true;}
+  catch(error){notify("Could not save account. Browser storage is blocked.",false);return false;}
 }
-
-/* ACCOUNT CREATION AND SIGN IN */
-
-form.addEventListener("submit",function(event){
+async function hashPassword(value){
+  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function recordLogin(email){
+  try{const logs=JSON.parse(localStorage.getItem("savnac_login_activity")||"[]");logs.push({email,time:new Date().toISOString()});localStorage.setItem("savnac_login_activity",JSON.stringify(logs.slice(-200)));}catch(error){}
+}
+form.addEventListener("submit",async function(event){
   event.preventDefault();
-
   const email=nameInput.value.trim().toLowerCase();
   const password=passwordInput.value;
-
-  if(!email||!password){
-    notify("Please enter your email and password.",false);
-    return;
-  }
-
-  if(password.length<6){
-    notify("Password must be at least 6 characters.",false);
-    return;
-  }
-
-  const users=getUsers();
-
-  if(users===null)return;
-
+  if(!email||!password){notify("Please enter your email and password.",false);return;}
+  if(password.length<8){notify("Use a password with at least 8 characters.",false);return;}
+  if(!window.crypto?.subtle){notify("Secure password hashing is unavailable in this browser.",false);return;}
+  const users=getUsers();if(users===null)return;
+  const passwordHash=await hashPassword(password);
   if(authMode.value==="signup"){
-
-    if(users.some(user=>user.email===email)){
-      notify("An account with this email already exists.",false);
-      return;
-    }
-
-    users.push({
-      email:email,
-      password:password
-    });
-
+    if(users.some(user=>user.email===email)){notify("An account with this email already exists.",false);return;}
+    users.push({email,passwordHash,createdAt:new Date().toISOString()});
     if(!saveUsers(users))return;
-
-    try{
-      sessionStorage.setItem("canvas_logged_in",email);
-    }catch(error){
-      notify("Account created, but session storage is blocked.",false);
-      return;
-    }
-
-    notify("Account created successfully!");
-
+    try{sessionStorage.setItem("canvas_logged_in",email);}catch(error){notify("Account created, but session storage is blocked.",false);return;}
+    recordLogin(email);notify("Account created on this browser.");
   }else{
-
-    const user=users.find(user=>
-      user.email===email&&user.password===password
-    );
-
-    if(!user){
-      notify("Incorrect email or password.",false);
-      return;
-    }
-
-    try{
-      sessionStorage.setItem("canvas_logged_in",email);
-    }catch(error){
-      notify("Could not save your login session.",false);
-      return;
-    }
-
-    notify("Successfully signed in!");
+    const user=users.find(user=>user.email===email&&((user.passwordHash&&user.passwordHash===passwordHash)||(!user.passwordHash&&user.password===password)));
+    if(!user){notify("Incorrect email or password.",false);return;}
+    // Upgrade older local records so their password is no longer stored as readable text.
+    if(!user.passwordHash){user.passwordHash=passwordHash;delete user.password;if(!saveUsers(users))return;}
+    try{sessionStorage.setItem("canvas_logged_in",email);}catch(error){notify("Could not save your login session.",false);return;}
+    recordLogin(email);notify("Successfully signed in on this browser!");
   }
-
   passwordInput.value="";
-
-  if(adminPanel.style.display==="block"){
-    loadAccounts();
-  }
 });
 
 /* CHANGE BUTTON TEXT */
@@ -828,116 +717,7 @@ authMode.addEventListener("change",function(){
   passwordInput.autocomplete=signingUp?"new-password":"current-password";
 });
 
-/* ADMIN LOGIN */
-
-adminBtn.addEventListener("click",function(){
-  const visible=adminLoginBox.style.display==="block";
-
-  adminLoginBox.style.display=visible?"none":"block";
-
-  if(!visible)adminPassword.focus();
-});
-
-function checkAdminPassword(){
-  if(adminPassword.value===ADMIN_PASSWORD){
-
-    adminPanel.style.display="block";
-    adminLoginBox.style.display="none";
-    adminPassword.value="";
-
-    notify("Admin access granted!");
-    loadAccounts();
-
-  }else{
-
-    notify("Wrong admin password!",false);
-    adminPassword.value="";
-    adminPassword.focus();
-  }
-}
-
-adminSubmit.addEventListener("click",checkAdminPassword);
-
-adminPassword.addEventListener("keydown",function(event){
-  if(event.key==="Enter"){
-    event.preventDefault();
-    checkAdminPassword();
-  }
-});
-
-/* ADMIN ACCOUNT DISPLAY */
-
-function loadAccounts(){
-  refreshBtn.disabled=true;
-  refreshBtn.textContent="Loading...";
-
-  try{
-    const users=getUsers();
-
-    if(users===null)return;
-
-    const query=searchInput.value.trim().toLowerCase();
-
-    totalAccounts.textContent=users.length;
-
-    let loggedInEmail="";
-
-    try{
-      loggedInEmail=sessionStorage.getItem("canvas_logged_in")||"";
-    }catch(error){}
-
-    signedInCount.textContent=loggedInEmail?"1":"0";
-
-    const filtered=users.filter(user=>
-      String(user.email||"").toLowerCase().includes(query)
-    );
-
-    feedbackList.replaceChildren();
-
-    if(filtered.length===0){
-      const empty=document.createElement("div");
-      empty.className="empty";
-      empty.textContent="No accounts found.";
-      feedbackList.appendChild(empty);
-      return;
-    }
-
-    filtered.slice().reverse().forEach(user=>{
-
-      const div=document.createElement("div");
-      div.className="feedback-item";
-
-      const email=document.createElement("strong");
-      email.textContent="Email: "+(user.email||"");
-
-      const password=document.createElement("small");
-      password.textContent="Password: "+(user.password||"");
-
-      div.append(email,password);
-      feedbackList.appendChild(div);
-    });
-
-  }catch(error){
-
-    feedbackList.textContent="Could not load accounts.";
-    console.error(error);
-
-  }finally{
-
-    refreshBtn.disabled=false;
-    refreshBtn.textContent="Refresh";
-  }
-}
-
-searchInput.addEventListener("input",loadAccounts);
-
-refreshBtn.addEventListener("click",loadAccounts);
-
-window.addEventListener("storage",function(event){
-  if(event.key==="canvas_users"){
-    loadAccounts();
-  }
-});
+/* Admin tools are on the dedicated admin.html page. */
 </script>
 
 </body>
