@@ -1,1 +1,110 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #000;
+}
+
+/* Animated Background */
+#background {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle, rgb(0, 0, 0), rgb(1, 44, 42));
+    z-index: 0;
+}
+
+/* Stars */
+.star {
+    position: absolute;
+    background: rgb(57, 255, 215);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: sparkle 2s infinite, drift linear infinite;
+    box-shadow: 0 0 6px rgba(57, 255, 215, 0.8);
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes drift {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 50px -50px;
+    }
+}
+
+/* Bottom Left Text */
+.bottom-left {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    z-index: 2;
+}
+</style>
+</head>
+
+<body>
+
+<div id="background"></div>
+
+<div class="bottom-left"></div>
+
+<script>
+const numStars = 300;
+const background = document.getElementById('background');
+
+for (let i = 0; i < numStars; i++) {
+    const star = document.createElement('div');
+    star.classList.add('star');
+
+    const size = Math.random() * 3;
+
+    star.style.width = `${size}px`;
+    star.style.height = `${size}px`;
+    star.style.left = `${Math.random() * 100}vw`;
+    star.style.top = `${Math.random() * 100}vh`;
+
+    star.style.animationDuration =
+        `${1 + Math.random() * 3}s, ${5 + Math.random() * 10}s`;
+
+    star.style.animationDelay =
+        `${Math.random() * 3}s, ${Math.random() * 5}s`;
+
+    background.appendChild(star);
+}
+</script>
+
+</body>
+</html>
