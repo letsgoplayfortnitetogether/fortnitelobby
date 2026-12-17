@@ -1,48 +1,724 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Savnac | Admin Portal</title>
+<title>Savnac | Account</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box} :root{--accent:#7130d4;--light:#f0e8ff;--muted:#a99bbd;--border:rgba(145,95,230,.28)}
-body{margin:0;min-height:100vh;padding:28px 16px;font-family:Inter,Arial,sans-serif;color:var(--light);background:transparent!important}
-.wrap{position:relative;z-index:1;width:min(980px,100%);margin:0 auto;padding:30px;background:rgba(13,13,22,.40);border:1px solid var(--border);border-radius:22px;box-shadow:0 20px 60px #0006,0 0 40px rgba(113,48,212,.08);backdrop-filter:blur(22px)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:4px;font-weight:900;color:#b98aff}.top h1{margin:7px 0 5px;font-size:30px}.sub{color:var(--muted);font-size:12px;line-height:1.6}
-button,a.btn{border:1px solid rgba(145,95,230,.38);border-radius:10px;padding:11px 15px;background:rgba(113,48,212,.18);color:#e5d5ff;font:700 12px Inter,Arial;cursor:pointer;text-decoration:none;transition:.2s}button:hover,a.btn:hover{background:#7130d4;color:white;transform:translateY(-2px)}
-.panel{padding:20px;margin-top:16px;border:1px solid var(--border);border-radius:15px;background:rgba(13,13,22,.30);backdrop-filter:blur(16px)}.panel h2{margin:0 0 14px;color:#c7a5ff;font-size:17px}
-input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:10px;background:rgba(7,7,12,.58);color:white;outline:none;font:12px Inter,Arial}input:focus{border-color:#b98aff;box-shadow:0 0 0 3px rgba(113,48,212,.15)}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row input{flex:1;min-width:180px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--border);border-radius:13px;background:rgba(113,48,212,.10)}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;margin-top:7px;color:#d6baff;font-size:25px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 3px;border-bottom:1px solid rgba(145,95,230,.15);overflow-wrap:anywhere}.item:last-child{border-bottom:0}.item strong{font-size:12px}.item small{display:block;margin-top:5px;color:var(--muted);font-size:10px}.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}
-#login{max-width:390px;margin:35px auto;text-align:center}#login h2{font-size:20px;margin:0 0 8px}#login p{color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:18px}#login input{text-align:center;letter-spacing:5px;margin-bottom:12px}#dashboard{display:none}.notice{margin-top:12px;color:#ff8797;font-size:11px;min-height:15px}.warning{margin-top:15px;padding:12px;border:1px solid rgba(255,190,80,.22);border-radius:10px;background:rgba(255,170,60,.07);color:#e8c98d;font-size:11px;line-height:1.6}
-@media(max-width:600px){.wrap{padding:20px 15px}.stats{grid-template-columns:1fr}.top h1{font-size:25px}}
+*{box-sizing:border-box}
+
+:root{
+  --accent:#7130d4;
+  --accent2:#4d159e;
+  --accent-light:#b98aff;
+  --text:#f0e8ff;
+  --muted:#a99bbd;
+  --glass:rgba(13,13,22,.48);
+  --border:rgba(145,95,230,.28);
+}
+
+body{
+  margin:0;
+  padding:25px 15px;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  font-family:'Inter',Arial,sans-serif;
+  color:var(--text);
+  background:transparent !important;
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  transition:background .4s ease;
+}
+
+/* BACKGROUND GRID */
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.13;
+  background-image:
+    linear-gradient(rgba(145,95,230,.13) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(145,95,230,.13) 1px,transparent 1px);
+  background-size:35px 35px;
+  mask-image:linear-gradient(to bottom,black,transparent);
+  z-index:0;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  background:var(--accent);
+  filter:blur(130px);
+  opacity:.17;
+  bottom:-150px;
+  right:-100px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* MAIN GLASS CONTAINER */
+
+.container{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:720px;
+  padding:35px 30px;
+  background:rgba(13,13,22,.43);
+  border:1px solid var(--border);
+  border-radius:24px;
+  box-shadow:
+    0 20px 60px #0006,
+    0 0 45px rgba(113,48,212,.08),
+    inset 0 1px rgba(255,255,255,.07);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  animation:appear .6s ease;
+}
+
+.container::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:15%;
+  width:70%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent-light),var(--accent),transparent);
+  box-shadow:0 0 18px var(--accent);
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* BRAND */
+
+.brand{
+  text-align:center;
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:7px;
+  color:var(--accent-light);
+  text-shadow:0 0 18px var(--accent);
+  margin-bottom:15px;
+}
+
+.brand span{color:white}
+
+h1{
+  text-align:center;
+  font-size:36px;
+  font-weight:900;
+  letter-spacing:-1px;
+  margin:10px 0;
+  color:var(--text);
+}
+
+h2{
+  margin-top:0;
+  color:var(--accent-light);
+}
+
+.subtitle{
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:25px;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.glow{
+  width:65px;
+  height:4px;
+  margin:0 auto 20px;
+  border-radius:10px;
+  background:linear-gradient(90deg,#e5d2ff,var(--accent-light),var(--accent));
+  box-shadow:0 0 15px var(--accent);
+}
+
+/* INPUTS */
+
+label{
+  display:block;
+  color:#c5b3df;
+  font-size:12px;
+  font-weight:700;
+  margin-top:15px;
+  letter-spacing:.3px;
+}
+
+input,select,textarea,button{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border-radius:11px;
+  font-size:15px;
+  font-family:inherit;
+}
+
+input,select,textarea{
+  background:rgba(12,12,22,.48);
+  color:var(--text);
+  border:1px solid var(--border);
+  outline:none;
+  transition:.2s;
+  backdrop-filter:blur(12px);
+}
+
+textarea{
+  resize:vertical;
+  min-height:85px;
+}
+
+input::placeholder,textarea::placeholder{
+  color:#827392;
+}
+
+input:focus,select:focus,textarea:focus{
+  border-color:var(--accent-light);
+  box-shadow:0 0 0 3px rgba(113,48,212,.15);
+}
+
+select option{
+  background:#14121e;
+  color:white;
+}
+
+/* BUTTONS */
+
+button{
+  border:1px solid var(--accent-light);
+  background:linear-gradient(110deg,#9860ed,#7130d4,#4d159e);
+  color:white;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+  box-shadow:0 4px 15px rgba(113,48,212,.2);
+}
+
+button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.15);
+  box-shadow:0 7px 22px rgba(113,48,212,.35);
+}
+
+button:active{transform:scale(.98)}
+button:disabled{opacity:.5;cursor:wait}
+
+.secondary{
+  background:rgba(113,48,212,.13);
+  border:1px solid var(--border);
+  color:var(--accent-light);
+  backdrop-filter:blur(10px);
+}
+
+#adminBtn{
+  background:rgba(113,48,212,.12);
+  border:1px solid var(--border);
+  color:var(--accent-light);
+}
+
+#adminBtn:hover{
+  background:linear-gradient(110deg,#9860ed,#7130d4);
+  color:white;
+}
+
+/* ADMIN LOGIN */
+
+#adminLoginBox{
+  display:none;
+  margin-top:15px;
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:rgba(13,13,22,.42);
+  backdrop-filter:blur(20px);
+}
+
+#adminLoginBox h2{font-size:19px}
+
+/* ADMIN PANEL */
+
+#adminPanel{
+  display:none;
+  margin-top:25px;
+  padding:22px;
+  border-radius:16px;
+  background:rgba(13,13,22,.43);
+  border:1px solid var(--border);
+  box-shadow:
+    0 12px 35px #0005,
+    0 0 25px rgba(113,48,212,.08),
+    inset 0 1px rgba(255,255,255,.06);
+  backdrop-filter:blur(20px);
+}
+
+#adminPanel h2{
+  color:var(--accent-light);
+  font-size:21px;
+  text-shadow:0 0 12px rgba(113,48,212,.2);
+}
+
+/* STATS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:18px 0 24px;
+}
+
+.stat-card{
+  padding:17px;
+  background:rgba(113,48,212,.10);
+  border:1px solid var(--border);
+  border-radius:13px;
+  box-shadow:inset 0 1px rgba(255,255,255,.05);
+  backdrop-filter:blur(12px);
+}
+
+.stat-card span{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:8px;
+  letter-spacing:.5px;
+}
+
+.stat-card strong{
+  color:var(--accent-light);
+  font-size:27px;
+  text-shadow:0 0 14px rgba(113,48,212,.25);
+}
+
+/* ADMIN CONTROLS */
+
+.controls{
+  display:flex;
+  gap:10px;
+  margin:12px 0;
+}
+
+.controls input{
+  flex:1;
+  min-width:0;
+}
+
+.controls button{
+  width:110px;
+  flex-shrink:0;
+}
+
+/* ACCOUNT ITEMS */
+
+.feedback-item{
+  padding:16px;
+  margin:12px 0;
+  background:rgba(113,48,212,.09);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow-wrap:anywhere;
+  box-shadow:inset 0 1px rgba(255,255,255,.04);
+  transition:.2s;
+  backdrop-filter:blur(12px);
+}
+
+.feedback-item:hover{
+  border-color:var(--accent-light);
+  background:rgba(113,48,212,.16);
+  transform:translateY(-2px);
+}
+
+.feedback-item strong{
+  display:block;
+  color:var(--accent-light);
+  font-size:14px;
+  letter-spacing:.2px;
+}
+
+.feedback-item small{
+  display:block;
+  color:var(--muted);
+  margin-top:7px;
+  font-size:11px;
+}
+
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+  background:rgba(113,48,212,.05);
+  border:1px dashed var(--border);
+  border-radius:12px;
+}
+
+/* NOTIFICATION */
+
+#notification{
+  position:fixed;
+  top:-100px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:14px 20px;
+  border-radius:10px;
+  background:linear-gradient(110deg,#9860ed,#7130d4);
+  color:white;
+  font-weight:800;
+  z-index:1000;
+  transition:top .35s;
+  max-width:90%;
+  overflow-wrap:anywhere;
+  box-shadow:0 8px 25px #0008;
+}
+
+#notification.error{
+  background:linear-gradient(110deg,#c83c50,#812334);
+  color:white;
+}
+
+/* FOOTER */
+
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:25px;
+  letter-spacing:2px;
+  font-weight:700;
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+  body{padding:15px 10px}
+  .container{padding:25px 16px}
+  .controls{flex-direction:column}
+  .controls button{width:100%}
+  h1{font-size:30px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="wrap">
-  <div class="top"><div><div class="eyebrow">SAVNAC • CONTROL CENTER</div><h1>Admin Portal</h1><p class="sub">Account overview and recent sign-in activity.</p></div><a class="btn" href="index.html">← Back to Savnac</a></div>
-  <section id="login" class="panel"><h2>Admin Access</h2><p>Enter your admin access code to open the dashboard.</p><input id="adminCode" type="password" inputmode="numeric" maxlength="12" placeholder="Access code" autocomplete="off"><button id="unlock">Unlock Dashboard →</button><div class="notice" id="loginNotice" role="status"></div></section>
-  <section id="dashboard">
-    <div class="stats"><div class="stat"><span>Registered on this browser</span><strong id="totalAccounts">0</strong></div><div class="stat"><span>Recorded sign-ins</span><strong id="totalLogins">0</strong></div><div class="stat"><span>Unique accounts seen</span><strong id="uniqueAccounts">0</strong></div></div>
-    <div class="panel"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:13px"><h2 style="margin:0">Registered Accounts</h2><button id="refresh">Refresh</button></div><input id="search" type="search" placeholder="Search by email..."><div id="accountsList"></div></div>
-    <div class="panel"><h2>Recent Login Activity</h2><div id="activityList"></div></div>
-    <div class="warning">Important: this version reads browser-local storage only. It cannot show accounts or sign-ins from other devices. A real cross-device admin dashboard needs a server API and database, which are not included in the uploaded files. Passwords are never displayed here.</div>
-  </section>
+
+<div class="container">
+
+<div class="brand">SAVNAC<span>.</span></div>
+<div class="glow"></div>
+
+<h1>Account</h1>
+<p class="subtitle">Sign in or create your account to continue.</p>
+
+<form id="feedbackForm">
+
+<label>Create an account or sign in</label>
+<select id="authMode">
+  <option value="signup">Create Account</option>
+  <option value="signin">Sign In</option>
+</select>
+
+<label>Email address</label>
+<input type="email" id="name" placeholder="Your email" autocomplete="email" required>
+
+<label>Password</label>
+<input type="password" id="message" placeholder="Your Password" minlength="6" autocomplete="current-password" required>
+
+<button type="submit" id="submitBtn">Create Account</button>
+<button type="button" class="secondary" id="homeButton">Home</button>
+
+</form>
+
+<a class="secondary" id="adminBtn" href="admin.html" style="display:block;text-align:center;text-decoration:none;padding:13px;border-radius:11px;margin-top:12px">Open Admin Portal</a>
+
+<div class="footer">SAVNAC ACCOUNT SYSTEM</div>
+
 </div>
+
+<div id="notification"></div>
+
 <script>
-// The existing project files only provide a local browser account store.
-// Keep the current admin access code for compatibility with the supplied page.
-const ADMIN_CODE="6741";
-const $=id=>document.getElementById(id);
-function unlock(){if($("adminCode").value===ADMIN_CODE){$("login").style.display="none";$("dashboard").style.display="block";render();}else{$("loginNotice").textContent="Incorrect access code.";$("adminCode").value="";}}
-$("unlock").addEventListener("click",unlock);$("adminCode").addEventListener("keydown",e=>{if(e.key==="Enter")unlock();});
-function read(key){try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch{return []}}
-function render(){const users=read("canvas_users"),logs=read("savnac_login_activity");const unique=new Set(logs.map(x=>x.email).filter(Boolean));$("totalAccounts").textContent=users.length;$("totalLogins").textContent=logs.length;$("uniqueAccounts").textContent=unique.size;
- const q=$("search").value.trim().toLowerCase();const matches=users.filter(u=>String(u.email||"").toLowerCase().includes(q));const list=$("accountsList");list.replaceChildren();if(!matches.length){list.innerHTML='<div class="empty">No matching accounts found on this browser.</div>';}else matches.slice().reverse().forEach(u=>{const d=document.createElement("div");d.className="item";const left=document.createElement("div");const strong=document.createElement("strong");strong.textContent=u.email||"Unknown account";const small=document.createElement("small");small.textContent=u.createdAt?"Created: "+new Date(u.createdAt).toLocaleString():"Account record";left.append(strong,small);d.append(left);list.append(d);});
- const activity=$("activityList");activity.replaceChildren();if(!logs.length){activity.innerHTML='<div class="empty">No login activity has been recorded yet.</div>';}else logs.slice().reverse().slice(0,50).forEach(log=>{const d=document.createElement("div");d.className="item";const left=document.createElement("div");const strong=document.createElement("strong");strong.textContent=log.email||"Unknown account";const small=document.createElement("small");small.textContent=log.time?new Date(log.time).toLocaleString():"Time unavailable";left.append(strong,small);d.append(left);activity.append(d);});}
-$("refresh").addEventListener("click",render);$("search").addEventListener("input",render);window.addEventListener("storage",e=>{if(["canvas_users","savnac_login_activity"].includes(e.key))render();});
+/* ==========================================
+   SAVNAC BACKGROUND SYNCHRONIZATION
+========================================== */
+
+/*
+ Reads the saved background from localStorage.
+ Supports common Savnac background setting names.
+ If your Settings page uses another storage key,
+ add it to the keys array below.
+*/
+
+const backgroundKeys = [
+  "savnacBackground",
+  "savnac-background",
+  "savnac_background",
+  "background",
+  "selectedBackground",
+  "selected_background",
+  "themeBackground",
+  "theme-background",
+  "savnacSettings",
+  "savnac-settings",
+  "settings",
+  "theme"
+];
+
+const backgrounds = {
+  aurora: `
+    radial-gradient(ellipse at 15% 10%,#176b72 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 80%,#462080 0%,transparent 45%),
+    #070b12
+  `,
+  space: `
+    radial-gradient(ellipse at 20% 15%,#292c77 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#111e48 0%,transparent 45%),
+    #050711
+  `,
+  galaxy: `
+    radial-gradient(ellipse at 15% 15%,#7130a5 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 80%,#242c85 0%,transparent 45%),
+    #090713
+  `,
+  ocean: `
+    radial-gradient(ellipse at 15% 10%,#075c82 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#063b68 0%,transparent 45%),
+    #06111c
+  `,
+  neon: `
+    radial-gradient(ellipse at 15% 10%,#64158c 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#075c79 0%,transparent 45%),
+    #080711
+  `,
+  midnight: `
+    radial-gradient(ellipse at 15% 10%,#29204c 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#171a32 0%,transparent 45%),
+    #07070b
+  `,
+  sunset: `
+    radial-gradient(ellipse at 15% 10%,#a34d39 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#6c285f 0%,transparent 45%),
+    #120b12
+  `,
+  waves: `
+    radial-gradient(ellipse at 15% 10%,#125a79 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 85%,#174e85 0%,transparent 45%),
+    #07111b
+  `,
+  "teal-stars": `radial-gradient(ellipse at center,#07313a 0%,#03151c 48%,#010609 100%)`
+};
+
+function findBackground(value){
+  if(typeof value !== "string") return null;
+
+  const normalized = value.toLowerCase().trim();
+
+  for(const name of Object.keys(backgrounds)){
+    if(normalized === name) return name;
+  }
+
+  return null;
+}
+
+function scanSettings(value,depth=0){
+  if(depth>5 || value==null) return null;
+
+  if(typeof value === "string"){
+    const found=findBackground(value);
+    if(found) return found;
+
+    try{
+      const parsed=JSON.parse(value);
+      return scanSettings(parsed,depth+1);
+    }catch(e){
+      return null;
+    }
+  }
+
+  if(typeof value === "object"){
+    for(const [key,val] of Object.entries(value)){
+      const keyName=key.toLowerCase();
+
+      if(
+        keyName.includes("background") ||
+        keyName.includes("wallpaper")
+      ){
+        const found=findBackground(val);
+        if(found) return found;
+      }
+    }
+
+    for(const val of Object.values(value)){
+      const found=scanSettings(val,depth+1);
+      if(found) return found;
+    }
+  }
+
+  return null;
+}
+
+function applySavnacBackground(){
+  let selected=null;
+
+  try{
+    for(const key of backgroundKeys){
+      const value=localStorage.getItem(key);
+      if(!value) continue;
+
+      selected=scanSettings(value);
+
+      if(selected) break;
+    }
+
+    /* Check remaining saved settings too */
+    if(!selected){
+      for(let i=0;i<localStorage.length;i++){
+        const key=localStorage.key(i);
+        if(!key) continue;
+
+        const value=localStorage.getItem(key);
+        selected=scanSettings(value);
+
+        if(selected) break;
+      }
+    }
+  }catch(error){
+    console.warn("Could not read Savnac settings:",error);
+  }
+
+  /* Transparent iframe: the Savnac parent workspace supplies the selected background. */
+  document.body.style.background="transparent";
+}
+
+/* Apply background when page loads */
+applySavnacBackground();
+
+/* Update when another page changes localStorage */
+window.addEventListener("storage",function(event){
+  applySavnacBackground();
+});
+
+/* Update when returning to the account page */
+window.addEventListener("focus",applySavnacBackground);
+
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden) applySavnacBackground();
+});
+
+/* ==========================================
+   ACCOUNT SYSTEM
+========================================== */
+
+const ADMIN_PASSWORD = "savnacsigma";
+
+const form = document.getElementById("feedbackForm");
+const nameInput = document.getElementById("name");
+const passwordInput = document.getElementById("message");
+const authMode = document.getElementById("authMode");
+const submitBtn = document.getElementById("submitBtn");
+
+
+const notification = document.getElementById("notification");
+
+
+/* HOME BUTTON */
+
+document.getElementById("homeButton").addEventListener("click",function(){
+  window.parent.postMessage(
+    {type:"SAVNAC_GO_HOME"},
+    window.location.origin
+  );
+});
+
+/* NOTIFICATIONS */
+
+function notify(message,success=true){
+  notification.textContent=message;
+  notification.classList.toggle("error",!success);
+  notification.style.top="20px";
+
+  clearTimeout(window.notifyTimer);
+
+  window.notifyTimer=setTimeout(()=>{
+    notification.style.top="-100px";
+  },3000);
+}
+
+/* LOCAL ACCOUNT STORAGE
+   This is browser-local only. Cross-device accounts require a server/database API. */
+function getUsers(){
+  try{const stored=localStorage.getItem("canvas_users");const users=stored?JSON.parse(stored):[];return Array.isArray(users)?users:[];}
+  catch(error){notify("Could not access account storage.",false);return null;}
+}
+function saveUsers(users){
+  try{localStorage.setItem("canvas_users",JSON.stringify(users));return true;}
+  catch(error){notify("Could not save account. Browser storage is blocked.",false);return false;}
+}
+async function hashPassword(value){
+  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function recordLogin(email){
+  try{const logs=JSON.parse(localStorage.getItem("savnac_login_activity")||"[]");logs.push({email,time:new Date().toISOString()});localStorage.setItem("savnac_login_activity",JSON.stringify(logs.slice(-200)));}catch(error){}
+}
+form.addEventListener("submit",async function(event){
+  event.preventDefault();
+  const email=nameInput.value.trim().toLowerCase();
+  const password=passwordInput.value;
+  if(!email||!password){notify("Please enter your email and password.",false);return;}
+  if(password.length<8){notify("Use a password with at least 8 characters.",false);return;}
+  if(!window.crypto?.subtle){notify("Secure password hashing is unavailable in this browser.",false);return;}
+  const users=getUsers();if(users===null)return;
+  const passwordHash=await hashPassword(password);
+  if(authMode.value==="signup"){
+    if(users.some(user=>user.email===email)){notify("An account with this email already exists.",false);return;}
+    users.push({email,passwordHash,createdAt:new Date().toISOString()});
+    if(!saveUsers(users))return;
+    try{sessionStorage.setItem("canvas_logged_in",email);}catch(error){notify("Account created, but session storage is blocked.",false);return;}
+    recordLogin(email);notify("Account created on this browser.");
+  }else{
+    const user=users.find(user=>user.email===email&&((user.passwordHash&&user.passwordHash===passwordHash)||(!user.passwordHash&&user.password===password)));
+    if(!user){notify("Incorrect email or password.",false);return;}
+    // Upgrade older local records so their password is no longer stored as readable text.
+    if(!user.passwordHash){user.passwordHash=passwordHash;delete user.password;if(!saveUsers(users))return;}
+    try{sessionStorage.setItem("canvas_logged_in",email);}catch(error){notify("Could not save your login session.",false);return;}
+    recordLogin(email);notify("Successfully signed in on this browser!");
+  }
+  passwordInput.value="";
+});
+
+/* CHANGE BUTTON TEXT */
+
+authMode.addEventListener("change",function(){
+  const signingUp=authMode.value==="signup";
+
+  submitBtn.textContent=signingUp?"Create Account":"Sign In";
+  passwordInput.autocomplete=signingUp?"new-password":"current-password";
+});
+
+/* Admin tools are on the dedicated admin.html page. */
 </script>
+
 </body>
 </html>
