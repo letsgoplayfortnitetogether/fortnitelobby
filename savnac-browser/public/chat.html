@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Savnac Chat</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/socket.io/socket.io.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -354,259 +355,38 @@
   </div>
 
   <script>
-    const sendBtn = document.getElementById('sendBtn');
-    const feedbackList = document.getElementById('feedbackList');
-    const privateBtn = document.getElementById('privateBtn');
-    const privateBtnText = document.getElementById('privateBtnText');
-    const deleteAllBtn = document.getElementById('deleteAllBtn');
-    const chatBody = document.getElementById('chatBody');
-    const chatTitleContainer = document.getElementById('chatTitleContainer');
-    const titleText = document.getElementById('titleText');
-    const nameInput = document.getElementById('name');
-    const feedbackInput = document.getElementById('feedback');
-
-    let privateRoom = false;
-
-    const STORAGE_KEY = 'canvas_chat_messages';
-    const PUBLIC_CODE = "Switch to Private Chat";
-    const PRIVATE_CODE = "Switch to Public Chat";
-
-    const badWordsList = [
-      'nigga','nigger','dick','shit','ass','cum','fuck','penis','vagina','bitch','slut','whore',
-      'niger','niga','ho','cumming','fag',
-      '@ss','@$$','a$$','sh!t','sh1t','d!ck','f*ck','n!gger','n1gger',
-    ];
-
-    function containsBadWords(text) {
-      const normalizedText = text.toLowerCase();
-
-      for (const word of badWordsList) {
-        const wordRegex = new RegExp(`\\b${word}\\b`, 'g');
-
-        if (wordRegex.test(normalizedText)) {
-          return true;
-        }
-
-        if (['@ss', '@$$', 'sh!t', 'sh1t', 'd!ck', 'f*ck'].includes(word) && normalizedText.includes(word)) {
-          return true;
-        }
-      }
-
-      return false;
-    }
-
-    function maskBadWords(text) {
-      let masked = text;
-
-      for (const word of badWordsList) {
-        const wordRegex = new RegExp(`\\b${word}\\b`, 'gi');
-
-        if (wordRegex.test(masked)) {
-          masked = masked.replace(wordRegex, match => '*'.repeat(match.length));
-        }
-      }
-
-      return masked;
-    }
-
-    function getMessages() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveMessages(messages) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
-    }
-
-    function updateTheme() {
-      const currentPrimary = privateRoom
-        ? 'var(--private-primary)'
-        : 'var(--public-primary)';
-
-      chatBody.classList.toggle('private-mode', privateRoom);
-
-      titleText.textContent = privateRoom ? 'Private Chat' : 'Public Chat';
-
-      titleText.style.color = currentPrimary;
-      chatTitleContainer.style.backgroundColor = currentPrimary;
-
-      sendBtn.style.backgroundColor = currentPrimary;
-
-      privateBtnText.textContent = privateRoom
-        ? PRIVATE_CODE
-        : PUBLIC_CODE;
-
-      const lockIcon = document.getElementById('lockIcon');
-
-      if (privateRoom) {
-        lockIcon.innerHTML = `
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-          d="M5 11h14a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2zm3 0V7a4 4 0 018 0v4"/>
-        `;
-      } else {
-        lockIcon.innerHTML = `
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-          d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-        `;
-      }
-    }
-
-    function loadFeedback() {
-      const allMessages = getMessages();
-      const filtered = allMessages.filter(m => m.private === privateRoom);
-
-      feedbackList.innerHTML = '';
-
-      if (filtered.length === 0) {
-        const empty = document.createElement('div');
-
-        empty.className = 'empty-state h-full min-h-48 flex flex-col items-center justify-center text-center gap-3';
-
-        empty.innerHTML = `
-          <div class="w-14 h-14 rounded-2xl bg-yellow-900/20 flex items-center justify-center">
-            <svg class="w-7 h-7 text-yellow-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-              d="M8 10h8m-8 4h5m-9 7l3.5-3H17a4 4 0 004-4V6a4 4 0 00-4-4H7a4 4 0 00-4 4v9a4 4 0 004 4z"/>
-            </svg>
-          </div>
-          <p class="font-semibold text-gray-400">No messages yet</p>
-          <p class="text-xs text-gray-600">Be the first to start the conversation!</p>
-        `;
-
-        feedbackList.appendChild(empty);
-        return;
-      }
-
-      filtered.forEach(f => {
-        const li = document.createElement('li');
-
-        li.className = 'message break-words';
-
-        const headerDiv = document.createElement('div');
-        headerDiv.className = 'flex justify-between items-baseline gap-3 mb-2';
-
-        const nameSpan = document.createElement('span');
-
-        nameSpan.className = 'message-name font-bold text-sm transition-colors';
-        nameSpan.style.color = privateRoom
-          ? 'var(--private-primary)'
-          : 'var(--public-primary)';
-
-        nameSpan.textContent = maskBadWords(f.name);
-
-        const timeSpan = document.createElement('span');
-
-        timeSpan.className = 'text-xs text-gray-500 shrink-0';
-        timeSpan.textContent = f.time || '';
-
-        const msgSpan = document.createElement('div');
-
-        msgSpan.className = 'whitespace-pre-wrap text-sm leading-relaxed text-gray-200';
-        msgSpan.textContent = maskBadWords(f.feedback);
-
-        headerDiv.appendChild(nameSpan);
-        headerDiv.appendChild(timeSpan);
-
-        li.appendChild(headerDiv);
-        li.appendChild(msgSpan);
-
-        feedbackList.appendChild(li);
-      });
-    }
-
-    function sendMessage() {
-      const name = nameInput.value.trim();
-      const feedback = feedbackInput.value.trim();
-
-      if (!name || !feedback) {
-        alert("Please fill in both your name and message.");
-        return;
-      }
-
-      if (containsBadWords(feedback)) {
-        alert("Your message contains forbidden language. Please revise it before sending.");
-        return;
-      }
-
-      const now = new Date();
-
-      const timeStr = now.toLocaleTimeString([], {
-        hour: '2-digit',
-        minute: '2-digit'
-      });
-
-      const allMessages = getMessages();
-
-      allMessages.unshift({
-        id: Date.now(),
-        name,
-        feedback,
-        time: timeStr,
-        private: privateRoom
-      });
-
-      saveMessages(allMessages);
-
-      feedbackInput.value = '';
-
-      loadFeedback();
-    }
-
-    sendBtn.addEventListener('click', sendMessage);
-
-    feedbackInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        sendMessage();
-      }
-    });
-
-    privateBtn.addEventListener('click', () => {
-      if (privateRoom) {
-        privateRoom = false;
-        updateTheme();
-        loadFeedback();
-        return;
-      }
-
-      const code = prompt("Enter private chat code:");
-
-      if (code === "savnaclive") {
-        privateRoom = true;
-        updateTheme();
-        loadFeedback();
-      } else {
-        alert("Incorrect code!");
-      }
-    });
-
-    deleteAllBtn.addEventListener('click', () => {
-      const pin = prompt("Enter PIN to delete all messages:");
-
-      if (pin !== "savnacsigma") {
-        alert("Incorrect PIN!");
-        return;
-      }
-
-      if (!confirm("Are you sure you want to delete all messages?")) return;
-
-      const remaining = getMessages().filter(m => m.private !== privateRoom);
-
-      saveMessages(remaining);
-      loadFeedback();
-    });
-
-    document.getElementById('homeBtn').addEventListener('click', () => {
-      window.location.href = "index.html";
-    });
-
-    window.addEventListener('storage', loadFeedback);
-
-    updateTheme();
-    loadFeedback();
+    const sendBtn=document.getElementById('sendBtn');
+    const feedbackList=document.getElementById('feedbackList');
+    const privateBtn=document.getElementById('privateBtn');
+    const privateBtnText=document.getElementById('privateBtnText');
+    const deleteAllBtn=document.getElementById('deleteAllBtn');
+    const chatBody=document.getElementById('chatBody');
+    const chatTitleContainer=document.getElementById('chatTitleContainer');
+    const titleText=document.getElementById('titleText');
+    const nameInput=document.getElementById('name');
+    const feedbackInput=document.getElementById('feedback');
+    let privateRoom=false;
+    let privateCode="";
+    let messages=[];
+    let socket=null;
+    const PUBLIC_CODE="Switch to Private Chat";
+    const PRIVATE_CODE="Switch to Public Chat";
+    const badWordsList=['nigga','nigger','dick','shit','ass','cum','fuck','penis','vagina','bitch','slut','whore','niger','niga','ho','cumming','fag','@ss','@$$','a$$','sh!t','sh1t','d!ck','f*ck','n!gger','n1gger'];
+    function containsBadWords(text){const lower=text.toLowerCase();return badWordsList.some(word=>new RegExp(`\\b${word}\\b`,'i').test(lower)||(['@ss','@$$','sh!t','sh1t','d!ck','f*ck'].includes(word)&&lower.includes(word)));}
+    function maskBadWords(text){let masked=text;for(const word of badWordsList){masked=masked.replace(new RegExp(`\\b${word}\\b`,'gi'),match=>'*'.repeat(match.length));}return masked;}
+    function updateTheme(){const currentPrimary=privateRoom?'var(--private-primary)':'var(--public-primary)';chatBody.classList.toggle('private-mode',privateRoom);titleText.textContent=privateRoom?'Private Chat':'Public Chat';titleText.style.color=currentPrimary;chatTitleContainer.style.backgroundColor=currentPrimary;sendBtn.style.backgroundColor=currentPrimary;privateBtnText.textContent=privateRoom?PRIVATE_CODE:PUBLIC_CODE;}
+    function renderMessages(){feedbackList.replaceChildren();if(!messages.length){const empty=document.createElement('div');empty.className='empty-state h-full min-h-48 flex flex-col items-center justify-center text-center gap-3';empty.innerHTML='<div class="w-14 h-14 rounded-2xl bg-yellow-900/20 flex items-center justify-center"><svg class="w-7 h-7 text-yellow-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h8m-8 4h5m-9 7l3.5-3H17a4 4 0 004-4V6a4 4 0 00-4-4H7a4 4 0 00-4 4v9a4 4 0 004 4z"/></svg></div><p class="font-semibold text-gray-400">No messages yet</p><p class="text-xs text-gray-600">Be the first to start the conversation!</p>';feedbackList.appendChild(empty);return;}
+      messages.forEach(message=>{const li=document.createElement('li');li.className='message break-words';const header=document.createElement('div');header.className='flex justify-between items-baseline gap-3 mb-2';const name=document.createElement('span');name.className='message-name font-bold text-sm transition-colors';name.style.color=privateRoom?'var(--private-primary)':'var(--public-primary)';name.textContent=maskBadWords(message.name||'User');const time=document.createElement('span');time.className='text-xs text-gray-500 shrink-0';time.textContent=message.time||'';const body=document.createElement('div');body.className='whitespace-pre-wrap text-sm leading-relaxed text-gray-200';body.textContent=maskBadWords(message.feedback||'');header.append(name,time);li.append(header,body);feedbackList.appendChild(li);});feedbackList.scrollTop=feedbackList.scrollHeight;}
+    async function loadFeedback(){try{const url='/api/chat?room='+(privateRoom?'private':'public')+(privateRoom?'&code='+encodeURIComponent(privateCode):'');const response=await fetch(url,{credentials:'same-origin'});const data=await response.json();if(response.status===401){location.href='sign-in.html';return;}if(!response.ok)throw new Error(data.error||'Could not load chat.');messages=data.messages||[];renderMessages();return true;}catch(error){feedbackList.innerHTML='';const notice=document.createElement('p');notice.className='text-center text-red-300 p-5';notice.textContent=error.message;feedbackList.appendChild(notice);return false;}}
+    async function sendMessage(){const feedback=feedbackInput.value.trim();if(!feedback){alert('Please enter a message.');return;}if(containsBadWords(feedback)){alert('Please revise your message before sending.');return;}sendBtn.disabled=true;try{const response=await fetch('/api/chat',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:feedback,room:privateRoom?'private':'public',code:privateCode})});const data=await response.json();if(response.status===401){location.href='sign-in.html';return;}if(!response.ok)throw new Error(data.error||'Could not send message.');feedbackInput.value='';}catch(error){alert(error.message);}finally{sendBtn.disabled=false;}}
+    sendBtn.addEventListener('click',sendMessage);
+    feedbackInput.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage();}});
+    privateBtn.addEventListener('click',async()=>{if(privateRoom){privateRoom=false;privateCode='';if(socket)socket.emit('leavePrivate');updateTheme();await loadFeedback();return;}const code=prompt('Enter private chat code:');if(!code)return;privateCode=code;privateRoom=true;updateTheme();const loaded=await loadFeedback();if(!loaded){privateRoom=false;privateCode='';updateTheme();return;}if(socket)socket.emit('joinPrivate',privateCode);});
+    // The previous local-only "delete all" control is disabled; deleting shared history needs a protected admin role.
+    if(deleteAllBtn){deleteAllBtn.disabled=true;deleteAllBtn.title='Shared message deletion will be added to protected admin controls.';deleteAllBtn.style.display='none';}
+    document.getElementById('homeBtn').addEventListener('click',()=>{window.location.href='index.html';});
+    async function startChat(){try{const response=await fetch('/api/auth/me',{credentials:'same-origin'});if(!response.ok){location.href='sign-in.html';return;}const data=await response.json();nameInput.value=(data.user.email||'').split('@')[0];nameInput.readOnly=true;nameInput.placeholder='Signed-in account';await loadFeedback();socket=io();socket.on('chatMessage',message=>{if(message.private===privateRoom){messages.push(message);if(messages.length>100)messages.shift();renderMessages();}});socket.on('connect_error',()=>{});}catch(error){location.href='sign-in.html';}}
+    updateTheme();startChat();
   </script>
 
 </body>
