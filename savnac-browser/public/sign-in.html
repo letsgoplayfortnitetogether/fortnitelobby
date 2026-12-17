@@ -443,7 +443,7 @@ button:disabled{opacity:.5;cursor:wait}
 <input type="email" id="name" placeholder="Your email" autocomplete="email" required>
 
 <label>Password</label>
-<input type="password" id="message" placeholder="Your Password" minlength="6" autocomplete="current-password" required>
+<input type="password" id="message" placeholder="Your Password" minlength="8" autocomplete="current-password" required>
 
 <button type="submit" id="submitBtn">Create Account</button>
 <button type="button" class="secondary" id="homeButton">Home</button>
@@ -665,22 +665,12 @@ function notify(message,success=true){
   },3000);
 }
 
-/* LOCAL ACCOUNT STORAGE
-   This is browser-local only. Cross-device accounts require a server/database API. */
-function getUsers(){
-  try{const stored=localStorage.getItem("canvas_users");const users=stored?JSON.parse(stored):[];return Array.isArray(users)?users:[];}
-  catch(error){notify("Could not access account storage.",false);return null;}
-}
-function saveUsers(users){
-  try{localStorage.setItem("canvas_users",JSON.stringify(users));return true;}
-  catch(error){notify("Could not save account. Browser storage is blocked.",false);return false;}
-}
-async function hashPassword(value){
-  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));
-  return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
-}
-function recordLogin(email){
-  try{const logs=JSON.parse(localStorage.getItem("savnac_login_activity")||"[]");logs.push({email,time:new Date().toISOString()});localStorage.setItem("savnac_login_activity",JSON.stringify(logs.slice(-200)));}catch(error){}
+/* Server-backed Savnac accounts: passwords are sent only to this site's HTTPS API. */
+async function accountRequest(path, payload){
+  const response=await fetch(path,{method:payload?"POST":"GET",headers:payload?{"Content-Type":"application/json"}:{},body:payload?JSON.stringify(payload):undefined,credentials:"same-origin"});
+  const data=await response.json().catch(()=>({error:"Unexpected server response."}));
+  if(!response.ok)throw new Error(data.error||"Account request failed.");
+  return data;
 }
 form.addEventListener("submit",async function(event){
   event.preventDefault();
@@ -688,24 +678,16 @@ form.addEventListener("submit",async function(event){
   const password=passwordInput.value;
   if(!email||!password){notify("Please enter your email and password.",false);return;}
   if(password.length<8){notify("Use a password with at least 8 characters.",false);return;}
-  if(!window.crypto?.subtle){notify("Secure password hashing is unavailable in this browser.",false);return;}
-  const users=getUsers();if(users===null)return;
-  const passwordHash=await hashPassword(password);
-  if(authMode.value==="signup"){
-    if(users.some(user=>user.email===email)){notify("An account with this email already exists.",false);return;}
-    users.push({email,passwordHash,createdAt:new Date().toISOString()});
-    if(!saveUsers(users))return;
-    try{sessionStorage.setItem("canvas_logged_in",email);}catch(error){notify("Account created, but session storage is blocked.",false);return;}
-    recordLogin(email);notify("Account created on this browser.");
-  }else{
-    const user=users.find(user=>user.email===email&&((user.passwordHash&&user.passwordHash===passwordHash)||(!user.passwordHash&&user.password===password)));
-    if(!user){notify("Incorrect email or password.",false);return;}
-    // Upgrade older local records so their password is no longer stored as readable text.
-    if(!user.passwordHash){user.passwordHash=passwordHash;delete user.password;if(!saveUsers(users))return;}
-    try{sessionStorage.setItem("canvas_logged_in",email);}catch(error){notify("Could not save your login session.",false);return;}
-    recordLogin(email);notify("Successfully signed in on this browser!");
-  }
-  passwordInput.value="";
+  submitBtn.disabled=true;
+  submitBtn.textContent="Please wait...";
+  try{
+    const endpoint=authMode.value==="signup"?"/api/auth/register":"/api/auth/login";
+    const result=await accountRequest(endpoint,{email,password});
+    passwordInput.value="";
+    notify(authMode.value==="signup"?"Your Savnac account was created!":"Successfully signed in!");
+    setTimeout(()=>{window.location.href="chat.html";},650);
+  }catch(error){notify(error.message,false);}
+  finally{submitBtn.disabled=false;submitBtn.textContent=authMode.value==="signup"?"Create Account":"Sign In";}
 });
 
 /* CHANGE BUTTON TEXT */
