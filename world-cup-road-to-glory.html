@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07150f">
+<title>WORLD CUP: Road to Glory</title>
+<style>
+:root{--bg:#07150f;--panel:#10271d;--panel2:#173629;--line:#315342;--gold:#ffd36b;--mint:#a5f0c0;--white:#f5fff8;--muted:#a9c1b2;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#28583d 0,transparent 48%),linear-gradient(145deg,#06120d,#0b2117 55%,#06120d);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.shell{max-width:1180px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}.brand{display:flex;gap:12px;align-items:center}.logo{height:48px;width:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe49b,#d69b32);color:#183322;font-size:27px;box-shadow:0 8px 25px #0005}.eyebrow{font-size:10px;letter-spacing:3px;font-weight:900;color:var(--mint)}h1{font-size:21px;letter-spacing:1px;margin:3px 0}.top-right{display:flex;gap:8px;align-items:center}.chip{border:1px solid var(--line);background:#10271dbb;color:var(--mint);border-radius:99px;padding:8px 12px;font-size:11px;font-weight:800}
+.screen{display:none}.screen.active{display:block}.hero{border:1px solid #4a7358;border-radius:24px;padding:clamp(22px,5vw,46px);background:linear-gradient(115deg,#17432d,#102b20 58%,#183c2b);position:relative;overflow:hidden;box-shadow:0 18px 50px #0003}.hero:after{content:"⚽";position:absolute;font-size:clamp(130px,25vw,260px);right:3%;top:50%;transform:translateY(-50%) rotate(-18deg);opacity:.10}.hero>*{position:relative;z-index:1}.hero h2{font-size:clamp(34px,6vw,62px);line-height:.98;margin:13px 0;max-width:650px}.hero p{color:#c6dccd;max-width:580px;line-height:1.65}.gold{color:var(--gold)}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:900;background:var(--gold);color:#1c2a1d;box-shadow:0 5px 0 #a87522;transition:.15s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a87522}.btn.secondary{background:#244936;color:white;box-shadow:none;border:1px solid #426b52}.btn.ghost{background:transparent;color:var(--mint);box-shadow:none;border:1px solid var(--line)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.panel{background:#10271ddd;border:1px solid var(--line);border-radius:19px;padding:20px;margin-top:16px;box-shadow:0 12px 32px #0002}.panel h3{margin:0 0 7px;font-size:19px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 15px}.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.team-card{background:linear-gradient(145deg,#193b2b,#10271e);border:1px solid var(--line);border-radius:15px;color:white;text-align:left;padding:14px;transition:.16s}.team-card:hover{transform:translateY(-3px);border-color:#8cb89a}.team-card.selected{border:2px solid var(--gold);background:#294b32;box-shadow:0 0 0 3px #ffd36b18}.flag{font-size:30px;display:block;margin-bottom:8px}.team-card strong{display:block}.team-card small{color:var(--muted);display:block;margin-top:5px}.team-rating{float:right;color:var(--gold);font-size:11px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}.stat{background:#0b2017;border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{font-size:21px;color:var(--gold);display:block}.stat small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.nav button{border:1px solid var(--line);background:#10271d;color:#c4ddce;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800}.nav button.active{background:#31583e;color:white;border-color:#6d9d77}
+.table{width:100%;border-collapse:collapse;font-size:13px}.table th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:1px;padding:9px 7px}.table td{padding:10px 7px;border-top:1px solid #294638}.table tr.you{background:#e9bd4b12}.table td:last-child,.table th:last-child{text-align:right}.badge{font-size:10px;color:var(--gold);border:1px solid #78612f;border-radius:99px;padding:3px 7px}
+.fixture{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 4px;border-bottom:1px solid #294638;font-size:13px}.fixture:last-child{border:0}.fixture .score{color:var(--gold);font-weight:1000;white-space:nowrap}.fixture .side{flex:1}.fixture .side:last-child{text-align:right}.group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}.group-box{border:1px solid var(--line);border-radius:14px;padding:13px;background:#0b2017}.group-box h4{color:var(--gold);margin:0 0 8px}
+.match-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:15px}.pitch-wrap{background:#0a2116;border:1px solid #47704f;border-radius:18px;padding:10px;position:relative}.pitch{width:100%;display:block;border-radius:10px;touch-action:none;background:#277447}.match-side{display:flex;flex-direction:column;gap:12px}.scoreboard{background:#081b12;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}.scoreline{display:flex;justify-content:space-around;align-items:center;font-weight:900;font-size:22px}.scoreline small{display:block;font-size:10px;color:var(--muted);font-weight:700}.clock{font-size:25px;color:var(--gold);font-weight:1000;margin-top:9px}.commentary{min-height:84px;background:#0b2017;border:1px solid var(--line);border-radius:13px;padding:12px;color:#c7ddcf;font-size:12px;line-height:1.5}.controls{background:#0b2017;border:1px solid var(--line);border-radius:13px;padding:12px}.controls h4{margin:0 0 9px;color:var(--gold)}.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.control-key{background:#183a29;border:1px solid #42684d;border-radius:9px;padding:8px 4px;text-align:center;font-size:10px;color:#d8e9dc}.control-key b{display:block;color:var(--gold);font-size:13px;margin-bottom:3px}.mobile-controls{display:none;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.mobile-controls button{padding:13px 5px;border-radius:10px;background:#234b34;color:white;border:1px solid #527b5b;font-weight:900}.mobile-controls .shoot{background:#846021;color:#fff0c6}.mobile-controls .pass{background:#235c79}
+.bracket{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.round-card{background:#0b2017;border:1px solid var(--line);border-radius:14px;padding:14px}.round-card h4{margin:0 0 9px;color:var(--gold)}.winner{color:var(--mint);font-weight:900}
+.trophy{text-align:center;padding:25px;background:linear-gradient(145deg,#294c31,#10291e);border:1px solid var(--gold);border-radius:20px}.trophy-icon{font-size:70px}.trophy h2{font-size:clamp(30px,5vw,48px);margin:8px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#f4d37d;color:#18271d;padding:11px 17px;border-radius:99px;font-weight:900;font-size:12px;box-shadow:0 8px 25px #0007;display:none;z-index:5}
+.footer{text-align:center;color:#718e7c;font-size:10px;padding:22px}
+@media(max-width:800px){.match-layout{grid-template-columns:1fr}.match-side{display:grid;grid-template-columns:1fr 1fr}.scoreboard{grid-column:1/-1}.mobile-controls{display:grid}.control-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.shell{padding:11px}.top-right .chip{display:none}.hero{padding:23px}.hero:after{right:-35px}.stats{gap:6px}.stat{padding:10px}.match-side{display:flex}.control-grid{display:none}.table{font-size:11px}.table th,.table td{padding:8px 4px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">⚽</div><div><div class="eyebrow">INTERNATIONAL FOOTBALL</div><h1>WORLD CUP <span class="gold">· ROAD TO GLORY</span></h1></div></div>
+ <div class="top-right"><span class="chip">🏆 TOURNAMENT MODE</span><span class="chip" id="saveStatus">AUTO-SAVE ON</span></div>
+</header>
+
+<main>
+<section id="home" class="screen active">
+ <div class="hero"><div class="eyebrow">THE BIGGEST STAGE IN FOOTBALL</div><h2>ONE DREAM.<br><span class="gold">ONE TROPHY.</span></h2><p>Build your campaign, take control on the pitch, outplay the opposition and write your own World Cup story.</p><div class="actions"><button class="btn" id="newGame">START YOUR CAMPAIGN →</button><button class="btn secondary" id="continueGame">CONTINUE SAVE</button></div></div>
+ <div class="stats"><div class="stat"><b>8</b><small>NATIONAL TEAMS</small></div><div class="stat"><b>2</b><small>GROUPS</small></div><div class="stat"><b>1</b><small>WORLD CHAMPION</small></div></div>
+ <div class="panel"><div class="row"><div><h3>Game features</h3><p class="sub">A mini football tournament with live playable matches.</p></div><span class="badge">FEATURE PACK</span></div><div class="group-grid"><div class="group-box">🎮 <b>Play the match</b><p class="sub">Move your player, pass, shoot and defend against the AI.</p></div><div class="group-box">🏆 <b>Tournament journey</b><p class="sub">Group tables, qualification, semi-finals and a grand final.</p></div><div class="group-box">⚡ <b>Match moments</b><p class="sub">Goals, saves, tackles, match clock and commentary.</p></div></div></div>
+</section>
+
+<section id="select" class="screen">
+ <div class="panel"><div class="eyebrow">STEP 01 / CHOOSE YOUR SIDE</div><h3>Who are you taking to glory?</h3><p class="sub">Choose your national team. Each team has its own strength rating.</p><div class="team-grid" id="teamGrid"></div><div class="actions"><button class="btn" id="confirmTeam" disabled>CONFIRM TEAM →</button><button class="btn ghost" data-go="home">BACK</button></div></div>
+</section>
+
+<section id="hub" class="screen">
+ <div class="hero" style="padding:25px"><div class="eyebrow">YOUR CAMPAIGN</div><h2 id="hubTitle">Welcome</h2><p id="hubText">Your journey begins now.</p><div class="actions"><button class="btn" id="playNext">PLAY NEXT MATCH →</button></div></div>
+ <div class="nav"><button class="active" data-tab="overview">OVERVIEW</button><button data-tab="table">GROUP TABLES</button><button data-tab="fixtures">FIXTURES</button><button data-tab="bracket">KNOCKOUT</button></div>
+ <div id="hubContent" class="panel"></div>
+</section>
+
+<section id="matchScreen" class="screen">
+ <div class="row" style="margin:12px 0"><div><div class="eyebrow">MATCH DAY</div><h3 id="matchHeading">Group match</h3></div><button class="btn ghost" id="exitMatch">EXIT MATCH</button></div>
+ <div class="match-layout">
+  <div class="pitch-wrap"><canvas id="pitch" class="pitch" width="900" height="540"></canvas><div class="mobile-controls">
+   <button data-move="up">▲</button><button data-move="down">▼</button><button data-move="right">▶</button>
+   <button data-move="left">◀</button><button class="pass" id="mobilePass">PASS</button><button class="shoot" id="mobileShoot">SHOOT</button>
+  </div></div>
+  <aside class="match-side">
+   <div class="scoreboard"><div class="eyebrow">LIVE MATCH</div><div class="scoreline"><div><span id="homeFlag">🏴</span><small id="homeName">HOME</small></div><strong><span id="homeScore">0</span> : <span id="awayScore">0</span></strong><div><span id="awayFlag">🏳️</span><small id="awayName">AWAY</small></div></div><div class="clock" id="clock">00:00</div></div>
+   <div class="commentary" id="commentary">Kick-off! Move your player and attack!</div>
+   <div class="controls"><h4>⌨ CONTROLS</h4><div class="control-grid"><div class="control-key"><b>W A S D</b>Move</div><div class="control-key"><b>SPACE</b>Shoot</div><div class="control-key"><b>J</b>Pass</div><div class="control-key"><b>SHIFT</b>Sprint</div><div class="control-key"><b>K</b>Tackle</div><div class="control-key"><b>R</b>Switch player</div></div><p class="sub" style="margin:10px 0 0">On mobile, use the buttons below the pitch. Aim toward the opponent's goal.</p></div>
+   <div class="panel" style="margin:0;padding:13px"><div class="row"><span class="sub" style="margin:0">MATCH LENGTH</span><b class="gold">90 MIN</b></div><div class="row"><span class="sub" style="margin:0">YOUR TEAM</span><b id="myTeamLabel">—</b></div></div>
+  </aside>
+ </div>
+</section>
+
+<section id="result" class="screen">
+ <div class="panel"><div class="eyebrow">FULL TIME</div><h2 style="margin:8px 0">MATCH COMPLETE</h2><div class="scoreboard"><div class="scoreline"><div><span id="resHomeFlag">⚽</span><small id="resHome">HOME</small></div><strong><span id="resHomeScore">0</span> : <span id="resAwayScore">0</span></strong><div><span id="resAwayFlag">⚽</span><small id="resAway">AWAY</small></div></div></div><div id="resultMessage" class="commentary" style="margin-top:14px"></div><div class="actions"><button class="btn" id="backHub">BACK TO CAMPAIGN →</button></div></div>
+</section>
+
+<section id="champion" class="screen">
+ <div class="trophy"><div class="trophy-icon">🏆</div><div class="eyebrow">WORLD CUP WINNERS</div><h2 id="champName">CHAMPIONS!</h2><p id="champMessage">You made history.</p><button class="btn" id="restart">PLAY AGAIN</button></div>
+</section>
+</main>
+<div class="footer">FAN-MADE MINI FOOTBALL GAME · NOT AN OFFICIAL FIFA PRODUCT</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+"use strict";
+const teams=[
+ {name:"Argentina",flag:"🇦🇷",rating:92,group:"A",color:"#75a9dc"},
+ {name:"France",flag:"🇫🇷",rating:93,group:"A",color:"#2855a6"},
+ {name:"Spain",flag:"🇪🇸",rating:91,group:"A",color:"#d83d35"},
+ {name:"Morocco",flag:"🇲🇦",rating:85,group:"A",color:"#c63a3a"},
+ {name:"Brazil",flag:"🇧🇷",rating:92,group:"B",color:"#e6c83f"},
+ {name:"England",flag:"🏴",rating:90,group:"B",color:"#d9e4e7"},
+ {name:"Portugal",flag:"🇵🇹",rating:88,group:"B",color:"#bd3434"},
+ {name:"Japan",flag:"🇯🇵",rating:86,group:"B",color:"#e7e7e7"}
+];
+const $=id=>document.getElementById(id);
+const state={team:null,groups:{},fixtures:[],stage:"groups",next:0,knockout:[],champion:null,save:null};
+let selectedTeam=null,match=null,raf=0,lastTime=0,keys={},moveTouch={};
+const canvas=$("pitch"),ctx=canvas.getContext("2d");
+const W=900,H=540;
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");}
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",1900);}
+function save(){try{localStorage.setItem("wcRoadSave",JSON.stringify({team:state.team.name,stage:state.stage,next:state.next,groups:state.groups,fixtures:state.fixtures,knockout:state.knockout,champion:state.champion}));$("saveStatus").textContent="AUTO-SAVE ON";}catch(e){}}
+function teamByName(n){return teams.find(t=>t.name===n)||teams[0];}
+function teamCard(t){return `<button class="team-card ${selectedTeam?.name===t.name?"selected":""}" data-team="${t.name}"><span class="team-rating">★ ${t.rating}</span><span class="flag">${t.flag}</span><strong>${t.name}</strong><small>Group ${t.group} · ${t.rating} OVR</small></button>`;}
+function buildSelect(){selectedTeam=null;$("teamGrid").innerHTML=teams.map(teamCard).join("");$("confirmTeam").disabled=true;document.querySelectorAll("[data-team]").forEach(b=>b.onclick=()=>{selectedTeam=teamByName(b.dataset.team);buildSelect();$("confirmTeam").disabled=false;});}
+function newTournament(){
+ state.team=selectedTeam;state.stage="groups";state.next=0;state.champion=null;state.knockout=[];
+ state.groups={A:teams.filter(t=>t.group==="A").map(makeStanding),B:teams.filter(t=>t.group==="B").map(makeStanding)};
+ state.fixtures=[];
+ for(const g of ["A","B"]){const a=state.groups[g];for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)state.fixtures.push({group:g,home:a[i].name,away:a[j].name,played:false,result:null});}
+ // Put the user's first match first, so the opening is playable immediately.
+ state.fixtures.sort((a,b)=>Number((b.home===state.team.name||b.away===state.team.name))-Number((a.home===state.team.name||a.away===state.team.name)));
+ save();renderHub();show("hub");
+}
+function makeStanding(t){return {name:t.name,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0};}
+function standings(g){return [...state.groups[g]].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);}
+function nextFixture(){return state.fixtures.find(f=>!f.played);}
+function playNext(){if(state.stage==="groups"){const f=nextFixture();if(!f){qualify();return;}startMatch(f);}else if(state.stage==="semis"){const f=state.knockout.find(x=>!x.played);if(f)startMatch(f);else makeFinal();}else if(state.stage==="final"){const f=state.knockout.find(x=>!x.played);if(f)startMatch(f);}}
+function renderHub(tab="overview"){
+ const played=state.fixtures.filter(f=>f.played).length,remaining=state.fixtures.length-played;
+ $("hubTitle").textContent=state.stage==="groups"?"The group stage":state.stage==="semis"?"Semi-finals":state.stage==="final"?"The grand final":"Tournament complete";
+ $("hubText").textContent=state.stage==="groups"?`${state.team.flag} ${state.team.name} · ${played} of ${state.fixtures.length} group matches played.`:state.stage==="semis"?"Two matches separate you from the final.":state.stage==="final"?"One match. One trophy. Make it count.":"The tournament has reached its conclusion.";
+ $("playNext").textContent=state.stage==="groups"?(remaining?"PLAY NEXT MATCH →":"VIEW KNOCKOUT →"):state.stage==="semis"?"PLAY NEXT SEMI-FINAL →":state.stage==="final"?"PLAY THE FINAL →":"VIEW RESULTS";
+ $("playNext").disabled=state.stage==="done";
+ const content=$("hubContent");
+ if(tab==="overview"){
+  const f=state.stage==="groups"?nextFixture():state.knockout.find(x=>!x.played);
+  content.innerHTML=`<div class="row"><div><h3>Campaign dashboard</h3><p class="sub">Your tournament at a glance.</p></div><span class="badge">${state.stage.toUpperCase()}</span></div><div class="stats"><div class="stat"><b>${played}</b><small>GROUP MATCHES PLAYED</small></div><div class="stat"><b>${remaining}</b><small>GROUP MATCHES LEFT</small></div><div class="stat"><b>${state.team.rating}</b><small>TEAM RATING</small></div></div><div class="group-box" style="margin-top:14px"><h4>NEXT FIXTURE</h4>${f?fixtureHTML(f):"All scheduled matches complete."}</div><div class="actions"><button class="btn" id="dashPlay">ENTER MATCH →</button><button class="btn secondary" id="dashTable">VIEW STANDINGS</button></div>`;
+  $("dashPlay").onclick=playNext;$("dashTable").onclick=()=>renderHub("table");
+ }else if(tab==="table"){
+  content.innerHTML=`<h3>Group standings</h3><p class="sub">Top two teams from each group qualify.</p><div class="group-grid">${["A","B"].map(g=>`<div class="group-box"><h4>GROUP ${g}</h4><table class="table"><thead><tr><th>TEAM</th><th>P</th><th>GD</th><th>PTS</th></tr></thead><tbody>${standings(g).map((t,i)=>`<tr class="${t.name===state.team.name?"you":""}"><td>${i<2?"🟢":"⚪"} ${teamByName(t.name).flag} ${t.name}</td><td>${t.played}</td><td>${t.gf-t.ga}</td><td><b>${t.pts}</b></td></tr>`).join("")}</tbody></table></div>`).join("")}</div>`;
+ }else if(tab==="fixtures"){
+  content.innerHTML=`<h3>All fixtures</h3><p class="sub">Group-stage results and upcoming matches.</p>${state.fixtures.map(f=>fixtureHTML(f)).join("")}`;
+ }else{
+  content.innerHTML=`<h3>Knockout bracket</h3><p class="sub">Win your way to the trophy.</p>${state.knockout.length?`<div class="bracket">${state.knockout.map(f=>`<div class="round-card"><h4>${f.round}</h4>${fixtureHTML(f)}</div>`).join("")}</div>`:"<p class='sub'>The knockout bracket appears after the group stage.</p>"}`;
+ }
+ document.querySelectorAll("[data-tab]").forEach(b=>{b.classList.toggle("active",b.dataset.tab===tab);b.onclick=()=>renderHub(b.dataset.tab);});
+}
+function fixtureHTML(f){const a=teamByName(f.home),b=teamByName(f.away);return `<div class="fixture"><span class="side">${a.flag} ${a.name}</span><span class="score">${f.played?`${f.result.home} - ${f.result.away}`:"VS"}</span><span class="side">${b.name} ${b.flag}</span></div>`;}
+function simulate(f){const a=teamByName(f.home),b=teamByName(f.away);let score=()=>Math.min(5,Math.max(0,Math.floor(Math.random()*2.1+Math.random()*1.2)));let x=score(),y=score();if(a.rating>b.rating&&Math.random()<.28)y=Math.max(0,y-1);if(b.rating>a.rating&&Math.random()<.28)x=Math.max(0,x-1);return {home:x,away:y};}
+function updateTable(f,r){let a=state.groups[f.group]?.find(t=>t.name===f.home),b=state.groups[f.group]?.find(t=>t.name===f.away);if(!a||!b)return;a.played++;b.played++;a.gf+=r.home;a.ga+=r.away;b.gf+=r.away;b.ga+=r.home;if(r.home>r.away){a.w++;a.pts+=3;b.l++;}else if(r.home<r.away){b.w++;b.pts+=3;a.l++;}else{a.d++;b.d++;a.pts++;b.pts++;}}
+function qualify(){const a=standings("A").slice(0,2),b=standings("B").slice(0,2);state.knockout=[{round:"Semi-final 1",home:a[0].name,away:b[1].name,played:false,result:null},{round:"Semi-final 2",home:b[0].name,away:a[1].name,played:false,result:null}];state.stage="semis";save();renderHub("bracket");toast("Knockout stage unlocked!");}
+function makeFinal(){const winners=state.knockout.filter(f=>f.round.startsWith("Semi")).map(f=>f.winner);state.knockout.push({round:"WORLD CUP FINAL",home:winners[0],away:winners[1],played:false,result:null});state.stage="final";save();renderHub("bracket");toast("THE FINAL IS SET!");}
+function finishTournament(){state.stage="done";state.champion=state.knockout.find(f=>f.round==="WORLD CUP FINAL").winner;save();$("champName").textContent=teamByName(state.champion).flag+" "+state.champion.toUpperCase();$("champMessage").textContent=state.champion===state.team.name?"YOU ARE WORLD CHAMPIONS. WHAT A CAMPAIGN!":"The trophy goes to "+state.champion+". Start again and chase glory!";show("champion");}
+function startMatch(f){
+ const userHome=f.home===state.team.name;
+ match={fixture:f,userHome,home:teamByName(f.home),away:teamByName(f.away),homeScore:0,awayScore:0,seconds:0,duration:90,finished:false,players:[],ball:{x:W/2,y:H/2,vx:0,vy:0,owner:null},controlled:0,lastComment:"Kick-off! Find space and attack.",goalCooldown:0};
+ createPlayers();$("matchHeading").textContent=`${match.home.name} vs ${match.away.name}`;$("homeFlag").textContent=match.home.flag;$("awayFlag").textContent=match.away.flag;$("homeName").textContent=match.home.name;$("awayName").textContent=match.away.name;$("homeScore").textContent="0";$("awayScore").textContent="0";$("clock").textContent="00:00";$("commentary").textContent=match.lastComment;$("myTeamLabel").textContent=state.team.name;
+ show("matchScreen");lastTime=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+function createPlayers(){
+ match.players=[];const userIsHome=match.userHome;
+ for(let teamIndex=0;teamIndex<2;teamIndex++){let isHome=teamIndex===0;let userSide=isHome===userIsHome;for(let i=0;i<5;i++){let x=isHome?145+(i%2)*75:755-(i%2)*75;let y=100+i*83;match.players.push({team:teamIndex,x,y,vx:0,vy:0,homeX:x,homeY:y,user:userSide,keeper:i===0,number:i+1});}}
+ match.controlled=match.players.findIndex(p=>p.user&&!p.keeper);match.ball.owner=match.controlled;match.ball.x=match.players[match.controlled].x+12;match.ball.y=match.players[match.controlled].y;
+}
+function userTeamIndex(){return match.userHome?0:1;}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function movePlayer(p,dx,dy,speed){let len=Math.hypot(dx,dy)||1;p.vx=dx/len*speed;p.vy=dy/len*speed;p.x=clamp(p.x+p.vx,24,W-24);p.y=clamp(p.y+p.vy,24,H-24);}
+function nearestOpponent(p){return match.players.filter(q=>q.team!==p.team).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];}
+function kick(kind){if(!match||match.finished)return;const p=match.players[match.controlled],ball=match.ball;if(kind==="pass"){let target=match.players.filter(q=>q.team===p.team&&q!==p&&!q.keeper).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];if(target){ball.owner=null;ball.x=p.x;ball.y=p.y;let dx=target.x-p.x,dy=target.y-p.y,len=Math.hypot(dx,dy)||1;ball.vx=dx/len*470;ball.vy=dy/len*470;match.lastComment="A sharp pass into space!";} }
+ if(kind==="shoot"){let direction=p.team===0?1:-1;let goalY=H/2;ball.owner=null;ball.x=p.x;ball.y=p.y;let dx=(direction>0?W-10:10)-p.x,dy=goalY-p.y;let len=Math.hypot(dx,dy)||1;ball.vx=dx/len*690;ball.vy=dy/len*690+(Math.random()-.5)*90;match.lastComment="A shot on goal!";toast("SHOOT!");}
+ if(kind==="tackle"){const opp=nearestOpponent(p);if(opp&&Math.hypot(opp.x-p.x,opp.y-p.y)<75){if(Math.random()<.65){ball.owner=match.players.indexOf(p);match.lastComment="Brilliant tackle! You win the ball.";toast("BALL WON!");}else{match.lastComment="The opponent got away!";}}}
+ $("commentary").textContent=match.lastComment;
+}
+function switchPlayer(){let list=match.players.map((p,i)=>({p,i})).filter(o=>o.p.user&&!o.p.keeper);let next=list.find(o=>o.i!==match.controlled);if(next)match.controlled=next.i;}
+function aiUpdate(dt){const ball=match.ball;match.players.forEach((p,i)=>{if(p.user){if(i!==match.controlled){let targetX=p.homeX+(ball.x-W/2)*.12,targetY=p.homeY+(ball.y-H/2)*.12;movePlayer(p,targetX-p.x,targetY-p.y,75*dt); }return;}
+ let targetX=p.homeX,targetY=p.homeY;if(p.team=== (ball.owner===null?1-userTeamIndex():match.players[ball.owner]?.team)){targetX=ball.x+(p.team===0?-25:25);targetY=ball.y+(p.homeY-H/2)*.12;}else{targetX=p.homeX+(ball.x-W/2)*.1;targetY=p.homeY+(ball.y-H/2)*.08;}
+ const d=Math.hypot(targetX-p.x,targetY-p.y);if(d>8)movePlayer(p,targetX-p.x,targetY-p.y,105*dt);
+ if(ball.owner===null&&Math.hypot(ball.x-p.x,ball.y-p.y)<20){ball.owner=i;ball.vx=ball.vy=0;}
+ if(ball.owner===i){let dir=p.team===0?1:-1;let towardGoal=dir>0?W-p.x:p.x;if(towardGoal<250&&Math.random()<dt*.8)kickAIShot(p);else if(Math.random()<dt*.4){let mate=match.players.find(q=>q.team===p.team&&q!==p&&!q.keeper);if(mate){ball.owner=null;ball.vx=(mate.x-p.x)*1.5;ball.vy=(mate.y-p.y)*1.5;}}}
+ });}
+function kickAIShot(p){let dir=p.team===0?1:-1;let dx=(dir>0?W:0)-p.x,dy=H/2-p.y,len=Math.hypot(dx,dy)||1;match.ball.owner=null;match.ball.x=p.x;match.ball.y=p.y;match.ball.vx=dx/len*560;match.ball.vy=dy/len*560;match.lastComment="The opposition takes a shot!";$("commentary").textContent=match.lastComment;}
+function update(dt){
+ if(!match||match.finished)return;
+ match.seconds+=dt;let elapsed=Math.min(90,Math.floor(match.seconds*1.5));$("clock").textContent=`${String(Math.floor(elapsed)).padStart(2,"0")}:00`;
+ const p=match.players[match.controlled];let dx=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0),dy=(keys.s||keys.ArrowDown?1:0)-(keys.w||keys.ArrowUp?1:0),speed=(keys.Shift?260:190);
+ if(dx||dy)movePlayer(p,dx,dy,speed*dt);else{p.vx=0;p.vy=0;}
+ if(match.ball.owner===match.controlled){match.ball.x=p.x+(p.team===0?15:-15);match.ball.y=p.y;}
+ else if(match.ball.owner===null){match.ball.x+=match.ball.vx*dt;match.ball.y+=match.ball.vy*dt;match.ball.vx*=Math.pow(.985,dt*60);match.ball.vy*=Math.pow(.985,dt*60);if(match.ball.x<12||match.ball.x>W-12){let goal=match.ball.y>H/2-70&&match.ball.y<H/2+70;if(goal&&match.goalCooldown<=0){let scorerTeam=match.ball.x<12?0:1; // left goal belongs to team 1; right goal belongs to team 0
+ let scoring=scorerTeam===0?1:0;if(scoring===0)match.homeScore++;else match.awayScore++;$("homeScore").textContent=match.homeScore;$("awayScore").textContent=match.awayScore;match.lastComment="GOOOAL! The crowd erupts!";$("commentary").textContent=match.lastComment;toast("⚽ GOAL!");match.goalCooldown=1.3;match.ball.x=W/2;match.ball.y=H/2;match.ball.vx=match.ball.vy=0;match.ball.owner=null;}else{match.ball.x=clamp(match.ball.x,12,W-12);match.ball.vx*=-.55;}}
+ if(match.ball.y<12||match.ball.y>H-12){match.ball.y=clamp(match.ball.y,12,H-12);match.ball.vy*=-.6;}
+ if(match.goalCooldown>0){match.goalCooldown-=dt;if(match.goalCooldown<=0){match.ball.owner=null;let closest=match.players.map((p,i)=>({p,i})).sort((a,b)=>Math.hypot(a.p.x-W/2,a.p.y-H/2)-Math.hypot(b.p.x-W/2,b.p.y-H/2))[0];match.ball.owner=closest.i;}}
+ }
+ if(match.ball.owner===null){let closest=match.players.map((p,i)=>({p,i,d:Math.hypot(p.x-match.ball.x,p.y-match.ball.y)})).filter(o=>o.d<19).sort((a,b)=>a.d-b.d)[0];if(closest){match.ball.owner=closest.i;match.ball.vx=match.ball.vy=0;}}
+ aiUpdate(dt);
+ if(elapsed>=90){endMatch();return;}
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);ctx.fillStyle="#247144";ctx.fillRect(0,0,W,H);
+ for(let i=0;i<10;i++){ctx.fillStyle=i%2?"#ffffff08":"#092b1b0b";ctx.fillRect(i*90,0,90,H);}
+ ctx.strokeStyle="#eaffeeaa";ctx.lineWidth=3;ctx.strokeRect(12,12,W-24,H-24);ctx.beginPath();ctx.moveTo(W/2,12);ctx.lineTo(W/2,H-12);ctx.stroke();ctx.beginPath();ctx.arc(W/2,H/2,78,0,Math.PI*2);ctx.stroke();ctx.strokeRect(12,H/2-115,105,230);ctx.strokeRect(W-117,H/2-115,105,230);ctx.strokeRect(12,H/2-65,35,130);ctx.strokeRect(W-47,H/2-65,35,130);
+ ctx.fillStyle="#eaf7ef";ctx.fillRect(0,H/2-70,13,140);ctx.fillRect(W-13,H/2-70,13,140);
+ match.players.forEach((p,i)=>{let t=p.team===0?match.home:match.away;ctx.beginPath();ctx.fillStyle=t.color;ctx.arc(p.x,p.y,p.keeper?15:13,0,Math.PI*2);ctx.fill();ctx.lineWidth=i===match.controlled?4:2;ctx.strokeStyle=i===match.controlled?"#ffd36b":"#ffffffcc";ctx.stroke();ctx.fillStyle=p.team===0?"#101b13":"#101b13";ctx.font="bold 11px Arial";ctx.textAlign="center";ctx.fillText(p.number,p.x,p.y+4);if(i===match.controlled){ctx.fillStyle="#ffe08a";ctx.font="bold 13px Arial";ctx.fillText("▼",p.x,p.y-21);}});
+ ctx.beginPath();ctx.fillStyle="#fff";ctx.arc(match.ball.x,match.ball.y,8,0,Math.PI*2);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle="#1b3024";ctx.stroke();ctx.beginPath();ctx.strokeStyle="#263d2d";ctx.lineWidth=2;ctx.moveTo(match.ball.x-4,match.ball.y-4);ctx.lineTo(match.ball.x+4,match.ball.y+4);ctx.moveTo(match.ball.x+4,match.ball.y-4);ctx.lineTo(match.ball.x-4,match.ball.y+4);ctx.stroke();
+}
+function loop(now){if(!match||match.finished)return;let dt=Math.min(.04,(now-lastTime)/1000||0);lastTime=now;update(dt);draw();raf=requestAnimationFrame(loop);}
+function endMatch(){if(match.finished)return;match.finished=true;cancelAnimationFrame(raf);let f=match.fixture,r={home:match.homeScore,away:match.awayScore};f.played=true;f.result=r;
+ if(state.stage==="groups")updateTable(f,r);
+ else{let winner;if(r.home===r.away)winner=Math.random()<.5?f.home:f.away;else winner=r.home>r.away?f.home:f.away;f.winner=winner;if(f.round==="WORLD CUP FINAL"){finishTournament();return;}}
+ $("resHomeFlag").textContent=match.home.flag;$("resAwayFlag").textContent=match.away.flag;$("resHome").textContent=match.home.name;$("resAway").textContent=match.away.name;$("resHomeScore").textContent=r.home;$("resAwayScore").textContent=r.away;
+ let myScore=match.userHome?r.home:r.away,oppScore=match.userHome?r.away:r.home;$("resultMessage").textContent=myScore>oppScore?"Fantastic win! You earned three points.":myScore===oppScore?"A hard-fought draw. Every point matters.":"Tough result. Reset, regroup and fight back in the next match.";
+ save();show("result");
+}
+function pressKey(k,on){keys[k]=on;}
+document.addEventListener("keydown",e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();keys[k]=true;if(!match||match.finished)return;if(e.key===" "){kick("shoot");}if(k==="j")kick("pass");if(k==="k")kick("tackle");if(k==="r")switchPlayer();});
+document.addEventListener("keyup",e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false;});
+$("mobileShoot").onclick=()=>kick("shoot");$("mobilePass").onclick=()=>kick("pass");
+document.querySelectorAll("[data-move]").forEach(b=>{const k={up:"w",down:"s",left:"a",right:"d"}[b.dataset.move];b.addEventListener("pointerdown",e=>{e.preventDefault();pressKey(k,true);});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>pressKey(k,false)));});
+$("newGame").onclick=()=>{buildSelect();show("select");};
+$("confirmTeam").onclick=()=>{if(selectedTeam)newTournament();};
+$("playNext").onclick=playNext;$("exitMatch").onclick=()=>{cancelAnimationFrame(raf);match.finished=true;renderHub();show("hub");};
+$("backHub").onclick=()=>{if(state.stage==="groups"&&!state.fixtures.some(f=>!f.played))qualify();else if(state.stage==="semis"&&!state.knockout.some(f=>f.round.startsWith("Semi")&&!f.played))makeFinal();else renderHub();show("hub");};
+$("restart").onclick=()=>{localStorage.removeItem("wcRoadSave");buildSelect();show("select");};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+$("continueGame").onclick=()=>{try{let s=JSON.parse(localStorage.getItem("wcRoadSave"));if(!s){toast("No saved campaign yet.");return;}state.team=teamByName(s.team);state.stage=s.stage;state.next=s.next;state.groups=s.groups;state.fixtures=s.fixtures;state.knockout=s.knockout||[];state.champion=s.champion;renderHub();show("hub");}catch(e){toast("Could not load saved game.");}};
+})();
+</script>
+</body>
+</html>
