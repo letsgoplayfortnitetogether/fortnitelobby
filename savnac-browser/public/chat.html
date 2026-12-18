@@ -18,12 +18,17 @@
     --accent: #00ffd5;
     --accent2: #7130d4;
     --gold: #e0b84f;
-    --panel: rgba(15, 19, 27, 0.78);
+    --panel: rgba(7, 7, 11, 0.18);
     --border: rgba(255,255,255,0.10);
 }
 
 * {
     box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: transparent !important;
 }
 
 body {
@@ -32,12 +37,8 @@ body {
     overflow-x: hidden;
     font-family: 'Inter', sans-serif;
     color: #f7f7fb;
-    background-color: #07070b;
-    background-image:
-        radial-gradient(circle at 20% 20%, rgba(0,255,213,.10), transparent 35%),
-        radial-gradient(circle at 80% 80%, rgba(113,48,212,.14), transparent 40%);
-    background-image: var(--savnac-background-image, none);
-    background-color: var(--savnac-background-color, #07070b);
+    background-color: var(--savnac-background-color, #07070b) !important;
+    background-image: var(--savnac-background-image, none) !important;
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -49,7 +50,7 @@ body::before {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: -1;
+    z-index: 0;
     background-image:
         radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,.8), transparent),
         radial-gradient(1px 1px at 100px 150px, rgba(255,255,255,.65), transparent),
@@ -57,20 +58,25 @@ body::before {
         radial-gradient(1px 1px at 350px 220px, rgba(255,255,255,.7), transparent),
         radial-gradient(1px 1px at 500px 100px, rgba(255,255,255,.55), transparent);
     background-size: 550px 300px;
-    opacity: .55;
+    opacity: .35;
 }
 
 body.private-mode::before {
     filter: saturate(1.5);
 }
 
+main {
+    position: relative;
+    z-index: 1;
+}
+
 .panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
+    background: rgba(7, 7, 11, 0.16) !important;
+    border: 1px solid rgba(255,255,255,0.10);
     border-radius: 20px;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 15px 45px rgba(0,0,0,.22);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 15px 45px rgba(0,0,0,.12);
 }
 
 .chat-panel {
@@ -94,6 +100,7 @@ body.private-mode::before {
     border-bottom: 1px solid rgba(255,255,255,.07);
     animation: messageIn .25s ease;
     overflow-wrap: anywhere;
+    background: rgba(0,0,0,.06);
 }
 
 @keyframes messageIn {
@@ -114,12 +121,12 @@ body.private-mode::before {
 }
 
 .message-time {
-    color: rgba(255,255,255,.42);
+    color: rgba(255,255,255,.55);
     font-size: 11px;
 }
 
 .message-text {
-    color: rgba(255,255,255,.9);
+    color: rgba(255,255,255,.95);
     font-size: 14px;
     line-height: 1.6;
     margin-top: 5px;
@@ -130,7 +137,7 @@ body.private-mode::before {
 input, textarea {
     width: 100%;
     color: white;
-    background: rgba(0,0,0,.28);
+    background: rgba(0,0,0,.20);
     border: 1px solid rgba(255,255,255,.12);
     border-radius: 12px;
     padding: 13px 14px;
@@ -205,7 +212,7 @@ button:disabled {
 .status-message {
     padding: 30px 15px;
     text-align: center;
-    color: rgba(255,255,255,.55);
+    color: rgba(255,255,255,.65);
     font-size: 13px;
 }
 
@@ -423,52 +430,72 @@ function showNotice(message, isError = false) {
     }, 4000);
 }
 
+/* SAVNAC BACKGROUND SYNC */
+
+const backgrounds = {
+    aurora: "radial-gradient(ellipse at 20% 20%, #164e63, transparent 55%), radial-gradient(ellipse at 80% 70%, #4c1d95, transparent 55%), #07070b",
+    space: "radial-gradient(circle at 20% 30%, #312e81, transparent 45%), radial-gradient(circle at 80% 70%, #1e1b4b, transparent 50%), #050510",
+    galaxy: "radial-gradient(ellipse at 25% 20%, #581c87, transparent 50%), radial-gradient(ellipse at 75% 75%, #312e81, transparent 55%), #080512",
+    ocean: "radial-gradient(ellipse at 30% 20%, #075985, transparent 55%), radial-gradient(ellipse at 80% 80%, #164e63, transparent 55%), #04121c",
+    neon: "radial-gradient(circle at 20% 20%, #701a75, transparent 45%), radial-gradient(circle at 80% 80%, #164e63, transparent 45%), #08050e",
+    midnight: "linear-gradient(135deg, #07070b, #111827, #07070b)",
+    sunset: "radial-gradient(ellipse at 20% 20%, #9a3412, transparent 55%), radial-gradient(ellipse at 80% 80%, #7c2d12, transparent 55%), #120a0a",
+    waves: "radial-gradient(ellipse at 20% 30%, #155e75, transparent 55%), radial-gradient(ellipse at 80% 70%, #1e3a8a, transparent 55%), #06101c",
+    "teal-stars": "radial-gradient(ellipse at 20% 20%, #064e50, transparent 55%), radial-gradient(ellipse at 80% 80%, #164e63, transparent 55%), #030b10"
+};
+
 function applySavedBackground() {
     try {
         let backgroundImage = "";
         let backgroundColor = "#07070b";
 
-        // When chat is inside the Savnac browser, copy its workspace background.
+        // Read the actual background from the parent Savnac workspace.
         try {
             if (window.parent && window.parent !== window) {
                 const parentDoc = window.parent.document;
                 const workspace = parentDoc.querySelector(".workspace");
 
                 if (workspace) {
-                    const workspaceStyle = window.parent.getComputedStyle(workspace);
-                    backgroundColor = workspaceStyle.backgroundColor || backgroundColor;
+                    const workspaceStyle =
+                        window.parent.getComputedStyle(workspace);
 
-                    const beforeStyle = window.parent.getComputedStyle(workspace, "::before");
+                    const beforeStyle =
+                        window.parent.getComputedStyle(workspace, "::before");
+
+                    const afterStyle =
+                        window.parent.getComputedStyle(workspace, "::after");
+
+                    backgroundColor =
+                        workspaceStyle.backgroundColor || backgroundColor;
 
                     if (beforeStyle.backgroundImage &&
                         beforeStyle.backgroundImage !== "none") {
                         backgroundImage = beforeStyle.backgroundImage;
                     }
+
+                    if ((!backgroundImage || backgroundImage === "none") &&
+                        afterStyle.backgroundImage &&
+                        afterStyle.backgroundImage !== "none") {
+                        backgroundImage = afterStyle.backgroundImage;
+                    }
+
+                    // Use the actual workspace background image if available.
+                    if (!backgroundImage || backgroundImage === "none") {
+                        backgroundImage = workspaceStyle.backgroundImage || "";
+                    }
                 }
             }
         } catch (error) {
-            // Cross-origin parent access is not available.
+            // Parent access may be restricted.
         }
 
-        // Fallback to the saved Savnac settings.
+        // Use saved settings if the parent background is unavailable.
         if (!backgroundImage || backgroundImage === "none") {
             const saved = localStorage.getItem("savnacSettings");
 
             if (saved) {
                 const settings = JSON.parse(saved);
                 const selected = settings.background || "midnight";
-
-                const backgrounds = {
-                    aurora: "radial-gradient(ellipse at 20% 20%, #164e63, transparent 55%), radial-gradient(ellipse at 80% 70%, #4c1d95, transparent 55%), #07070b",
-                    space: "radial-gradient(circle at 20% 30%, #312e81, transparent 45%), radial-gradient(circle at 80% 70%, #1e1b4b, transparent 50%), #050510",
-                    galaxy: "radial-gradient(ellipse at 25% 20%, #581c87, transparent 50%), radial-gradient(ellipse at 75% 75%, #312e81, transparent 55%), #080512",
-                    ocean: "radial-gradient(ellipse at 30% 20%, #075985, transparent 55%), radial-gradient(ellipse at 80% 80%, #164e63, transparent 55%), #04121c",
-                    neon: "radial-gradient(circle at 20% 20%, #701a75, transparent 45%), radial-gradient(circle at 80% 80%, #164e63, transparent 45%), #08050e",
-                    midnight: "linear-gradient(135deg, #07070b, #111827, #07070b)",
-                    sunset: "radial-gradient(ellipse at 20% 20%, #9a3412, transparent 55%), radial-gradient(ellipse at 80% 80%, #7c2d12, transparent 55%), #120a0a",
-                    waves: "radial-gradient(ellipse at 20% 30%, #155e75, transparent 55%), radial-gradient(ellipse at 80% 70%, #1e3a8a, transparent 55%), #06101c",
-                    "teal-stars": "radial-gradient(ellipse at 20% 20%, #064e50, transparent 55%), radial-gradient(ellipse at 80% 80%, #164e63, transparent 55%), #030b10"
-                };
 
                 if (backgrounds[selected]) {
                     backgroundImage = backgrounds[selected];
@@ -477,13 +504,13 @@ function applySavedBackground() {
         }
 
         if (backgroundImage && backgroundImage !== "none") {
-            document.body.style.setProperty(
+            chatBody.style.setProperty(
                 "--savnac-background-image",
                 backgroundImage
             );
         }
 
-        document.body.style.setProperty(
+        chatBody.style.setProperty(
             "--savnac-background-color",
             backgroundColor
         );
@@ -496,6 +523,7 @@ function applySavedBackground() {
 function watchParentBackground() {
     applySavedBackground();
 
+    // Watch for changes to the parent workspace.
     try {
         if (window.parent && window.parent !== window) {
             const parentDoc = window.parent.document;
@@ -511,6 +539,16 @@ function watchParentBackground() {
                     attributeFilter: ["class", "style"]
                 });
             }
+
+            // Watch the parent document for background changes.
+            const parentObserver = new MutationObserver(() => {
+                applySavedBackground();
+            });
+
+            parentObserver.observe(parentDoc.documentElement, {
+                attributes: true,
+                attributeFilter: ["class", "style"]
+            });
         }
     } catch (error) {
         // Parent page may be unavailable.
@@ -522,6 +560,7 @@ function watchParentBackground() {
         }
     });
 
+    // Also refresh periodically in case the settings change without a storage event.
     window.setInterval(applySavedBackground, 1500);
 }
 
@@ -703,7 +742,6 @@ async function checkAccount() {
     } catch (error) {}
 
     const user = data.user || data;
-
     const savedName = localStorage.getItem(STORAGE_NAME);
 
     if (savedName) {
@@ -836,13 +874,33 @@ async function deleteAllMessages() {
     deleteAllBtn.textContent = "Deleting...";
 
     try {
-        await apiRequest("/api/chat/clear", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ room })
-        });
+        let result;
+
+        try {
+            result = await apiRequest("/api/chat/clear", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ room })
+            });
+        } catch (error) {
+            // Support the server's DELETE compatibility route if needed.
+            if (
+                error.message === "The request failed." ||
+                error.message.toLowerCase().includes("not found")
+            ) {
+                result = await apiRequest(API, {
+                    method: "DELETE",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ room })
+                });
+            } else {
+                throw error;
+            }
+        }
 
         messages = [];
         renderMessages();
@@ -858,10 +916,12 @@ async function deleteAllMessages() {
 }
 
 function goHome() {
-    // Ask the parent Savnac browser to return to its home screen.
     try {
         if (window.parent && window.parent !== window) {
-            window.parent.postMessage("SAVNAC_GO_HOME", window.location.origin);
+            window.parent.postMessage(
+                "SAVNAC_GO_HOME",
+                window.location.origin
+            );
             return;
         }
     } catch (error) {}
