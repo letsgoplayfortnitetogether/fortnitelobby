@@ -1,48 +1,1665 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Savnac | Admin Portal</title>
+<meta name="theme-color" content="#080710">
+<title>Savnac | Admin Control Center</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 <style>
-*{box-sizing:border-box} :root{--accent:#7130d4;--light:#f0e8ff;--muted:#a99bbd;--border:rgba(145,95,230,.28)}
-body{margin:0;min-height:100vh;padding:28px 16px;font-family:Inter,Arial,sans-serif;color:var(--light);background:transparent!important}
-.wrap{position:relative;z-index:1;width:min(980px,100%);margin:0 auto;padding:30px;background:rgba(13,13,22,.40);border:1px solid var(--border);border-radius:22px;box-shadow:0 20px 60px #0006,0 0 40px rgba(113,48,212,.08);backdrop-filter:blur(22px)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:4px;font-weight:900;color:#b98aff}.top h1{margin:7px 0 5px;font-size:30px}.sub{color:var(--muted);font-size:12px;line-height:1.6}
-button,a.btn{border:1px solid rgba(145,95,230,.38);border-radius:10px;padding:11px 15px;background:rgba(113,48,212,.18);color:#e5d5ff;font:700 12px Inter,Arial;cursor:pointer;text-decoration:none;transition:.2s}button:hover,a.btn:hover{background:#7130d4;color:white;transform:translateY(-2px)}
-.panel{padding:20px;margin-top:16px;border:1px solid var(--border);border-radius:15px;background:rgba(13,13,22,.30);backdrop-filter:blur(16px)}.panel h2{margin:0 0 14px;color:#c7a5ff;font-size:17px}
-input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:10px;background:rgba(7,7,12,.58);color:white;outline:none;font:12px Inter,Arial}input:focus{border-color:#b98aff;box-shadow:0 0 0 3px rgba(113,48,212,.15)}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row input{flex:1;min-width:180px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--border);border-radius:13px;background:rgba(113,48,212,.10)}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;margin-top:7px;color:#d6baff;font-size:25px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 3px;border-bottom:1px solid rgba(145,95,230,.15);overflow-wrap:anywhere}.item:last-child{border-bottom:0}.item strong{font-size:12px}.item small{display:block;margin-top:5px;color:var(--muted);font-size:10px}.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}
-#login{max-width:390px;margin:35px auto;text-align:center}#login h2{font-size:20px;margin:0 0 8px}#login p{color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:18px}#login input{text-align:center;letter-spacing:5px;margin-bottom:12px}#dashboard{display:none}.notice{margin-top:12px;color:#ff8797;font-size:11px;min-height:15px}.warning{margin-top:15px;padding:12px;border:1px solid rgba(255,190,80,.22);border-radius:10px;background:rgba(255,170,60,.07);color:#e8c98d;font-size:11px;line-height:1.6}
-@media(max-width:600px){.wrap{padding:20px 15px}.stats{grid-template-columns:1fr}.top h1{font-size:25px}}
+:root{
+  --accent:#8952ed;
+  --accent2:#6024c5;
+  --text:#f4efff;
+  --muted:#9c92ad;
+  --border:rgba(164,119,255,.18);
+  --panel:rgba(19,16,30,.68);
+  --panel2:rgba(32,25,47,.58);
+  --green:#4ade9a;
+  --red:#ff647c;
+  --gold:#e9bd6d;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,Arial,sans-serif;
+  background:transparent!important;
+  color:var(--text);
+}
+
+button,input,textarea,select{font:inherit}
+
+button{cursor:pointer}
+
+.app{
+  display:none;
+  min-height:100vh;
+}
+
+/* LOGIN */
+
+#loginScreen{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.login-card{
+  width:100%;
+  max-width:390px;
+  padding:35px;
+  text-align:center;
+  border:1px solid var(--border);
+  border-radius:23px;
+  background:rgba(13,11,22,.82);
+  backdrop-filter:blur(25px);
+  box-shadow:0 20px 80px #0008;
+}
+
+.logo{
+  width:62px;
+  height:62px;
+  margin:0 auto 20px;
+  border-radius:19px;
+  display:grid;
+  place-items:center;
+  font-size:28px;
+  font-weight:900;
+  background:linear-gradient(135deg,#9b65ff,#5421b5);
+  box-shadow:0 0 35px #8749ee55;
+}
+
+.login-card h1{font-size:25px;margin:0 0 8px}
+.login-card p{color:var(--muted);font-size:12px;line-height:1.7}
+
+input,textarea,select{
+  width:100%;
+  padding:13px;
+  color:white;
+  background:rgba(5,4,10,.65);
+  border:1px solid var(--border);
+  border-radius:10px;
+  outline:none;
+}
+
+input:focus,textarea:focus,select:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #8952ed22;
+}
+
+.login-card input{
+  margin:17px 0 12px;
+  text-align:center;
+  letter-spacing:5px;
+}
+
+.primary{
+  border:0;
+  border-radius:10px;
+  padding:12px 17px;
+  color:white;
+  font-weight:700;
+  font-size:12px;
+  background:linear-gradient(135deg,#9259f5,#6024bd);
+  box-shadow:0 5px 20px #7130d433;
+  transition:.2s;
+}
+
+.primary:hover{transform:translateY(-2px);filter:brightness(1.15)}
+
+.secondary{
+  padding:11px 15px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:rgba(137,82,237,.12);
+  color:#ddcaff;
+  font-size:12px;
+  font-weight:700;
+}
+
+.danger{
+  padding:10px 13px;
+  border:1px solid #ff647c44;
+  border-radius:9px;
+  background:#ff647c12;
+  color:#ff91a2;
+  font-size:11px;
+  font-weight:700;
+}
+
+.notice{color:var(--red);font-size:11px;min-height:17px}
+
+/* SIDEBAR */
+
+.sidebar{
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:0;
+  width:245px;
+  padding:22px 15px;
+  display:flex;
+  flex-direction:column;
+  background:rgba(10,8,17,.86);
+  backdrop-filter:blur(25px);
+  border-right:1px solid var(--border);
+  z-index:10;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:5px 10px 25px;
+}
+
+.brand-icon{
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:linear-gradient(135deg,#9b65ff,#5421b5);
+  font-size:19px;
+  font-weight:900;
+}
+
+.brand strong{font-size:16px;letter-spacing:1px}
+.brand small{display:block;color:var(--muted);font-size:9px;margin-top:4px;letter-spacing:2px}
+
+.nav-label{
+  padding:14px 11px 8px;
+  color:#796e8c;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.nav button{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:12px;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:transparent;
+  color:#a99eb9;
+  text-align:left;
+  font-size:12px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.nav button:hover{
+  color:white;
+  background:#ffffff09;
+}
+
+.nav button.active{
+  color:white;
+  background:linear-gradient(100deg,#8145e833,#8145e808);
+  border-color:#9b68ed35;
+}
+
+.nav button.active .nav-icon{color:#bd98ff}
+
+.nav-icon{
+  width:20px;
+  text-align:center;
+  font-size:16px;
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+}
+
+.admin-profile{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 9px;
+  border-top:1px solid var(--border);
+}
+
+.avatar{
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:#7540ce;
+  font-weight:800;
+}
+
+.admin-profile strong{font-size:11px}
+.admin-profile small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+
+/* MAIN */
+
+.main{
+  margin-left:245px;
+  min-height:100vh;
+  padding:30px 34px 50px;
+  max-width:1700px;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:28px;
+}
+
+.page-title h1{
+  margin:0;
+  font-size:25px;
+  letter-spacing:-.8px;
+}
+
+.page-title p{
+  margin:7px 0 0;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.top-actions{display:flex;align-items:center;gap:10px}
+
+.status{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:9px 12px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  background:var(--panel);
+  color:#c6b9d9;
+  font-size:10px;
+}
+
+.dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 10px var(--green);
+}
+
+.page{display:none}
+.page.active{display:block}
+
+/* CARDS */
+
+.welcome{
+  padding:25px;
+  margin-bottom:20px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  background:linear-gradient(115deg,#7438c52b,#21153155);
+  position:relative;
+  overflow:hidden;
+}
+
+.welcome:after{
+  content:"✦";
+  position:absolute;
+  right:40px;
+  top:-28px;
+  font-size:150px;
+  color:#ad82ff12;
+}
+
+.welcome h2{margin:0 0 8px;font-size:20px}
+.welcome p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:19px;
+}
+
+.stat{
+  padding:19px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--panel);
+  backdrop-filter:blur(15px);
+}
+
+.stat-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.stat-label{font-size:10px;color:var(--muted)}
+.stat-icon{
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:#8952ed20;
+  color:#c7a4ff;
+}
+
+.stat strong{
+  display:block;
+  margin-top:14px;
+  font-size:27px;
+  letter-spacing:-1px;
+}
+
+.stat small{
+  display:block;
+  margin-top:6px;
+  color:var(--muted);
+  font-size:9px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:15px;
+}
+
+.panel{
+  min-width:0;
+  padding:20px;
+  margin-bottom:16px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:var(--panel);
+  backdrop-filter:blur(18px);
+}
+
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:17px;
+}
+
+.panel-head h3{margin:0;font-size:13px}
+.panel-head span{font-size:10px;color:var(--muted)}
+
+.chart-wrap{height:230px;position:relative}
+
+.activity{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid #ffffff0b;
+}
+
+.activity:last-child{border:0}
+
+.activity-icon{
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  border-radius:10px;
+  background:#8952ed20;
+}
+
+.activity strong{font-size:11px}
+.activity small{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+
+.empty{
+  padding:28px 10px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* TABLES */
+
+.table-wrap{overflow-x:auto}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  text-align:left;
+}
+
+th{
+  padding:13px 10px;
+  color:#9386a7;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-weight:700;
+  border-bottom:1px solid var(--border);
+}
+
+td{
+  padding:14px 10px;
+  font-size:11px;
+  border-bottom:1px solid #ffffff0b;
+  overflow-wrap:anywhere;
+}
+
+td small{display:block;color:var(--muted);margin-top:4px;font-size:9px}
+
+.tag{
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:20px;
+  font-size:9px;
+  background:#8952ed20;
+  color:#c9aaff;
+}
+
+.tag.green{background:#4ade9a15;color:#72e9b2}
+.tag.red{background:#ff647c15;color:#ff91a2}
+
+.search-row{
+  display:flex;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.search-row input{flex:1;min-width:100px}
+
+/* OTHER SECTIONS */
+
+.section-intro{margin-bottom:20px}
+.section-intro h2{font-size:18px;margin:0 0 7px}
+.section-intro p{font-size:11px;color:var(--muted);margin:0;line-height:1.7}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+}
+
+.field label{
+  display:block;
+  color:#a99bbd;
+  font-size:10px;
+  margin-bottom:8px;
+}
+
+.field.full{grid-column:1/-1}
+textarea{min-height:110px;resize:vertical}
+
+.game-item,.announcement{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid #ffffff0c;
+}
+
+.game-item strong,.announcement strong{font-size:11px}
+.game-item small,.announcement small{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+
+.action-row{display:flex;gap:7px;flex-wrap:wrap}
+
+.server-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.server-card{
+  padding:18px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:13px;
+}
+
+.server-card span{font-size:10px;color:var(--muted)}
+.server-card strong{display:block;font-size:17px;margin-top:10px}
+
+.setting-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:17px 0;
+  border-bottom:1px solid #ffffff0c;
+}
+
+.setting-row strong{font-size:11px}
+.setting-row small{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+
+.switch{
+  width:39px;
+  height:22px;
+  border:0;
+  border-radius:20px;
+  background:#51475f;
+  position:relative;
+}
+
+.switch:after{
+  content:"";
+  position:absolute;
+  left:3px;
+  top:3px;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:white;
+  transition:.2s;
+}
+
+.switch.on{background:#8952ed}
+.switch.on:after{left:20px}
+
+.toast{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  padding:13px 18px;
+  background:#211532;
+  border:1px solid #8952ed66;
+  border-radius:11px;
+  color:white;
+  font-size:11px;
+  opacity:0;
+  transform:translateY(15px);
+  transition:.25s;
+  pointer-events:none;
+  z-index:100;
+}
+
+.toast.show{opacity:1;transform:translateY(0)}
+
+.mobile-menu{display:none}
+
+@media(max-width:1000px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+}
+
+@media(max-width:700px){
+  .sidebar{
+    width:245px;
+    transform:translateX(-100%);
+    transition:.25s;
+    box-shadow:20px 0 60px #0008;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;padding:22px 15px 40px}
+  .mobile-menu{display:block}
+  .page-title h1{font-size:21px}
+  .status{display:none}
+  .stats{gap:9px}
+  .stat{padding:14px}
+  .stat strong{font-size:23px}
+  .panel{padding:15px}
+  .form-grid,.server-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+}
+
+@media(max-width:380px){
+  .stats{grid-template-columns:1fr 1fr}
+  .topbar{align-items:flex-start}
+}
 </style>
 </head>
+
 <body>
-<div class="wrap">
-  <div class="top"><div><div class="eyebrow">SAVNAC • CONTROL CENTER</div><h1>Admin Portal</h1><p class="sub">Account overview and recent sign-in activity.</p></div>
-  <section id="login" class="panel"><h2>Admin Access</h2><p>Enter your admin access code to open the dashboard.</p><input id="adminCode" type="password" inputmode="numeric" maxlength="12" placeholder="Access code" autocomplete="off"><button id="unlock">Unlock Dashboard →</button><div class="notice" id="loginNotice" role="status"></div></section>
-  <section id="dashboard">
-    <div class="stats"><div class="stat"><span>Registered on this browser</span><strong id="totalAccounts">0</strong></div><div class="stat"><span>Recorded sign-ins</span><strong id="totalLogins">0</strong></div><div class="stat"><span>Unique accounts seen</span><strong id="uniqueAccounts">0</strong></div></div>
-    <div class="panel"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:13px"><h2 style="margin:0">Registered Accounts</h2><button id="refresh">Refresh</button></div><input id="search" type="search" placeholder="Search by email..."><div id="accountsList"></div></div>
-    <div class="panel"><h2>Recent Login Activity</h2><div id="activityList"></div></div>
-    <div class="warning">Important: this version reads browser-local storage only. It cannot show accounts or sign-ins from other devices. A real cross-device admin dashboard needs a server API and database, which are not included in the uploaded files. Passwords are never displayed here.</div>
-  </section>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="logo">S</div>
+    <h1>Savnac Admin</h1>
+    <p>Welcome to your website control center. Sign in to manage your Savnac platform.</p>
+    <input id="adminCode" type="password" placeholder="ADMIN ACCESS CODE" maxlength="20" autocomplete="off">
+    <button class="primary" style="width:100%" id="loginButton">Enter Control Center →</button>
+    <div class="notice" id="loginNotice"></div>
+  </div>
 </div>
+
+<div class="app" id="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">S</div>
+    <div>
+      <strong>SAVNAC</strong>
+      <small>ADMIN CONTROL</small>
+    </div>
+  </div>
+
+  <div class="nav-label">MAIN MENU</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span class="nav-icon">◈</span> Overview</button>
+    <button data-page="users"><span class="nav-icon">♙</span> User Management</button>
+    <button data-page="activity"><span class="nav-icon">◷</span> Login Activity</button>
+  </nav>
+
+  <div class="nav-label">MANAGEMENT</div>
+  <nav class="nav">
+    <button data-page="chat"><span class="nav-icon">▤</span> Chat Manager</button>
+    <button data-page="games"><span class="nav-icon">🎮</span> Games Manager</button>
+    <button data-page="announcements"><span class="nav-icon">⚑</span> Announcements</button>
+  </nav>
+
+  <div class="nav-label">SYSTEM</div>
+  <nav class="nav">
+    <button data-page="analytics"><span class="nav-icon">▥</span> Analytics</button>
+    <button data-page="server"><span class="nav-icon">⌘</span> Server Status</button>
+    <button data-page="settings"><span class="nav-icon">⚙</span> Admin Settings</button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="admin-profile">
+      <div class="avatar">A</div>
+      <div>
+        <strong>Administrator</strong>
+        <small>Control Center</small>
+      </div>
+    </div>
+    <button class="secondary" style="width:100%" id="logoutButton">↪ Sign Out</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="secondary mobile-menu" id="menuButton">☰</button>
+    <div class="page-title">
+      <h1 id="pageHeading">Overview</h1>
+      <p id="pageSubtitle">Your Savnac platform at a glance.</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="status"><span class="dot"></span> Admin session active</div>
+    <button class="secondary" id="refreshButton">↻ Refresh</button>
+  </div>
+</header>
+
+<!-- OVERVIEW -->
+<section class="page active" id="page-overview">
+
+  <div class="welcome">
+    <h2>Welcome to Savnac Control Center.</h2>
+    <p>Manage your website, review accounts, monitor activity, and organize your community from one place.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-top"><span class="stat-label">Registered Accounts</span><span class="stat-icon">♙</span></div>
+      <strong id="totalAccounts">0</strong>
+      <small>Accounts stored in this browser</small>
+    </div>
+    <div class="stat">
+      <div class="stat-top"><span class="stat-label">Recorded Sign-ins</span><span class="stat-icon">↗</span></div>
+      <strong id="totalLogins">0</strong>
+      <small>Available login records</small>
+    </div>
+    <div class="stat">
+      <div class="stat-top"><span class="stat-label">Unique Accounts</span><span class="stat-icon">◎</span></div>
+      <strong id="uniqueAccounts">0</strong>
+      <small>Accounts with recorded sign-ins</small>
+    </div>
+    <div class="stat">
+      <div class="stat-top"><span class="stat-label">Announcements</span><span class="stat-icon">⚑</span></div>
+      <strong id="totalAnnouncements">0</strong>
+      <small>Saved on this browser</small>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Login Activity</h3>
+        <span>Recent records</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="activityChart"></canvas>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Recent Activity</h3>
+        <span>Latest records</span>
+      </div>
+      <div id="recentActivity"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Quick Actions</h3>
+      <span>Shortcuts</span>
+    </div>
+    <div class="action-row">
+      <button class="secondary" data-goto="users">Manage Users</button>
+      <button class="secondary" data-goto="games">Manage Games</button>
+      <button class="secondary" data-goto="announcements">New Announcement</button>
+      <button class="secondary" data-goto="server">Check Server</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- USERS -->
+<section class="page" id="page-users">
+  <div class="section-intro">
+    <h2>User Management</h2>
+    <p>Review accounts registered through your Savnac account system.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-label">Total Accounts</span><strong id="userCount">0</strong></div>
+    <div class="stat"><span class="stat-label">Matching Results</span><strong id="matchingCount">0</strong></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Registered Accounts</h3>
+      <button class="secondary" id="exportUsers">Export CSV</button>
+    </div>
+    <div class="search-row">
+      <input id="userSearch" placeholder="Search accounts by email...">
+      <button class="secondary" id="userRefresh">Refresh</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Account</th><th>Created</th><th>Status</th></tr></thead>
+        <tbody id="usersTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITY -->
+<section class="page" id="page-activity">
+  <div class="section-intro">
+    <h2>Login Activity</h2>
+    <p>Review the sign-in history recorded by the account system.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Sign-in Records</h3>
+      <button class="secondary" id="exportLogs">Export CSV</button>
+    </div>
+    <input id="logSearch" placeholder="Search login activity...">
+    <div class="table-wrap" style="margin-top:15px">
+      <table>
+        <thead><tr><th>Account</th><th>Date</th><th>Time</th></tr></thead>
+        <tbody id="logsTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section class="page" id="page-chat">
+  <div class="section-intro">
+    <h2>Chat Manager</h2>
+    <p>Chat moderation tools and community management.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-label">Chat Connection</span><strong style="font-size:18px">Not connected</strong><small>Requires chat server integration</small></div>
+    <div class="stat"><span class="stat-label">Moderation</span><strong style="font-size:18px">Pending</strong><small>Server permissions required</small></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Chat Moderation</h3><span>Server integration required</span></div>
+    <div class="empty">
+      <div style="font-size:30px;margin-bottom:12px">▤</div>
+      <strong>Connect Savnac Chat</strong>
+      <p>Message management must connect to your existing Socket.IO server and its actual message storage.</p>
+      <p>This page does not currently delete, mute, or modify real chat messages.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 style="font-size:13px">Planned Moderation Tools</h3>
+    <div class="activity"><div class="activity-icon">⌫</div><div><strong>Delete Individual Messages</strong><small>Remove messages through a server-authorized action.</small></div></div>
+    <div class="activity"><div class="activity-icon">♙</div><div><strong>Manage Chat Permissions</strong><small>Manage approved moderator and user permissions.</small></div></div>
+    <div class="activity"><div class="activity-icon">◉</div><div><strong>Public and Private Rooms</strong><small>Review room activity using authorized admin access.</small></div></div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section class="page" id="page-games">
+  <div class="section-intro">
+    <h2>Games Manager</h2>
+    <p>Add and organize games for your Savnac Games page.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Add a Game</h3><span>Saved locally</span></div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Game Name</label>
+        <input id="gameName" placeholder="Example: Minecraft">
+      </div>
+      <div class="field">
+        <label>Game URL</label>
+        <input id="gameUrl" placeholder="https://example.com/game">
+      </div>
+      <div class="field">
+        <label>Category</label>
+        <select id="gameCategory">
+          <option>Action</option>
+          <option>Adventure</option>
+          <option>Strategy</option>
+          <option>Arcade</option>
+          <option>Puzzle</option>
+          <option>Sports</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Image URL (optional)</label>
+        <input id="gameImage" placeholder="https://example.com/image.png">
+      </div>
+    </div>
+    <button class="primary" style="margin-top:15px" id="addGame">+ Add Game</button>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Game Library</h3><span id="gameCount">0 games</span></div>
+    <div id="gamesList"></div>
+  </div>
+</section>
+
+<!-- ANNOUNCEMENTS -->
+<section class="page" id="page-announcements">
+  <div class="section-intro">
+    <h2>Announcements</h2>
+    <p>Create and organize messages for the Savnac community.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Create Announcement</h3><span>Local draft storage</span></div>
+    <div class="field">
+      <label>Announcement Title</label>
+      <input id="announcementTitle" placeholder="What's new on Savnac?">
+    </div>
+    <div class="field" style="margin-top:13px">
+      <label>Message</label>
+      <textarea id="announcementMessage" placeholder="Write your announcement..."></textarea>
+    </div>
+    <button class="primary" style="margin-top:14px" id="publishAnnouncement">Publish Announcement</button>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Saved Announcements</h3><span>Current browser</span></div>
+    <div id="announcementsList"></div>
+  </div>
+</section>
+
+<!-- ANALYTICS -->
+<section class="page" id="page-analytics">
+  <div class="section-intro">
+    <h2>Website Analytics</h2>
+    <p>Statistics based on information currently available to this browser.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-label">Account Records</span><strong id="analyticsUsers">0</strong></div>
+    <div class="stat"><span class="stat-label">Login Records</span><strong id="analyticsLogins">0</strong></div>
+    <div class="stat"><span class="stat-label">Unique Accounts</span><strong id="analyticsUnique">0</strong></div>
+    <div class="stat"><span class="stat-label">Announcements</span><strong id="analyticsAnnouncements">0</strong></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Login Records by Date</h3></div>
+    <div class="chart-wrap"><canvas id="analyticsChart"></canvas></div>
+  </div>
+
+  <div class="panel">
+    <h3 style="font-size:13px">Analytics Limitations</h3>
+    <p style="color:var(--muted);font-size:11px;line-height:1.8">
+      Real visitor counts, page views, popular games, and cross-device analytics require server-side tracking. Account and login counts here only represent records accessible in this browser.
+    </p>
+  </div>
+</section>
+
+<!-- SERVER -->
+<section class="page" id="page-server">
+  <div class="section-intro">
+    <h2>Server Status</h2>
+    <p>Check the availability of your Savnac server.</p>
+  </div>
+
+  <div class="server-grid">
+    <div class="server-card"><span>Web Server</span><strong id="serverStatus">Checking...</strong></div>
+    <div class="server-card"><span>Health Endpoint</span><strong id="healthStatus">Not checked</strong></div>
+    <div class="server-card"><span>Database</span><strong>Not verified</strong></div>
+    <div class="server-card"><span>Last Check</span><strong id="lastCheck">Never</strong></div>
+  </div>
+
+  <div class="panel" style="margin-top:17px">
+    <div class="panel-head"><h3>Server Diagnostics</h3><button class="primary" id="checkServer">Run Check</button></div>
+    <div id="serverDetails" class="empty">Run a server check to see the results.</div>
+  </div>
+
+  <div class="panel">
+    <h3 style="font-size:13px">Server Information</h3>
+    <p style="font-size:11px;color:var(--muted);line-height:1.8">
+      The health endpoint is checked at <strong>/api/health</strong>. A successful response confirms that the endpoint is reachable, but does not automatically verify database health.
+    </p>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="page-settings">
+  <div class="section-intro">
+    <h2>Admin Settings</h2>
+    <p>Manage preferences for this control center.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Interface Preferences</h3></div>
+    <div class="setting-row">
+      <div><strong>Compact Layout</strong><small>Reduce spacing in the dashboard.</small></div>
+      <button class="switch" id="compactSwitch" aria-label="Toggle compact layout"></button>
+    </div>
+    <div class="setting-row">
+      <div><strong>Refresh on Navigation</strong><small>Refresh account information when changing pages.</small></div>
+      <button class="switch on" id="refreshSwitch" aria-label="Toggle automatic refresh"></button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Data Information</h3></div>
+    <p style="font-size:11px;color:var(--muted);line-height:1.8">
+      Account records use your existing canvas_users and savnac_login_activity browser storage keys. Games and announcements created here are saved separately in this browser and are not automatically published to your public website.
+    </p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Session</h3></div>
+    <button class="danger" id="settingsLogout">Sign Out of Admin</button>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-// The existing project files only provide a local browser account store.
-// Keep the current admin access code for compatibility with the supplied page.
-const ADMIN_CODE="6741";
-const $=id=>document.getElementById(id);
-function unlock(){if($("adminCode").value===ADMIN_CODE){$("login").style.display="none";$("dashboard").style.display="block";render();}else{$("loginNotice").textContent="Incorrect access code.";$("adminCode").value="";}}
-$("unlock").addEventListener("click",unlock);$("adminCode").addEventListener("keydown",e=>{if(e.key==="Enter")unlock();});
-function read(key){try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch{return []}}
-function render(){const users=read("canvas_users"),logs=read("savnac_login_activity");const unique=new Set(logs.map(x=>x.email).filter(Boolean));$("totalAccounts").textContent=users.length;$("totalLogins").textContent=logs.length;$("uniqueAccounts").textContent=unique.size;
- const q=$("search").value.trim().toLowerCase();const matches=users.filter(u=>String(u.email||"").toLowerCase().includes(q));const list=$("accountsList");list.replaceChildren();if(!matches.length){list.innerHTML='<div class="empty">No matching accounts found on this browser.</div>';}else matches.slice().reverse().forEach(u=>{const d=document.createElement("div");d.className="item";const left=document.createElement("div");const strong=document.createElement("strong");strong.textContent=u.email||"Unknown account";const small=document.createElement("small");small.textContent=u.createdAt?"Created: "+new Date(u.createdAt).toLocaleString():"Account record";left.append(strong,small);d.append(left);list.append(d);});
- const activity=$("activityList");activity.replaceChildren();if(!logs.length){activity.innerHTML='<div class="empty">No login activity has been recorded yet.</div>';}else logs.slice().reverse().slice(0,50).forEach(log=>{const d=document.createElement("div");d.className="item";const left=document.createElement("div");const strong=document.createElement("strong");strong.textContent=log.email||"Unknown account";const small=document.createElement("small");small.textContent=log.time?new Date(log.time).toLocaleString():"Time unavailable";left.append(strong,small);d.append(left);activity.append(d);});}
-$("refresh").addEventListener("click",render);$("search").addEventListener("input",render);window.addEventListener("storage",e=>{if(["canvas_users","savnac_login_activity"].includes(e.key))render();});
+/* ----------------------------------
+   CONFIGURATION
+---------------------------------- */
+
+// This is a demonstration-only browser gate.
+// A real admin login must be authenticated by your server.
+const ADMIN_CODE = "6741";
+
+const $ = id => document.getElementById(id);
+
+let activityChart = null;
+let analyticsChart = null;
+let refreshOnNavigation = true;
+
+const pageNames = {
+  overview:["Overview","Your Savnac platform at a glance."],
+  users:["User Management","Review registered accounts."],
+  activity:["Login Activity","Review recent sign-in records."],
+  chat:["Chat Manager","Manage your Savnac community."],
+  games:["Games Manager","Organize your game library."],
+  announcements:["Announcements","Publish community updates."],
+  analytics:["Analytics","Review available website statistics."],
+  server:["Server Status","Monitor your Savnac server."],
+  settings:["Admin Settings","Configure your control center."]
+};
+
+/* ----------------------------------
+   LOGIN
+---------------------------------- */
+
+function login(){
+  if($("adminCode").value === ADMIN_CODE){
+    sessionStorage.setItem("savnac_admin_session","active");
+    showDashboard();
+  }else{
+    $("loginNotice").textContent = "Incorrect access code.";
+    $("adminCode").value = "";
+  }
+}
+
+function showDashboard(){
+  $("loginScreen").style.display = "none";
+  $("app").style.display = "block";
+  renderAll();
+  checkServer();
+}
+
+function logout(){
+  sessionStorage.removeItem("savnac_admin_session");
+  $("app").style.display = "none";
+  $("loginScreen").style.display = "flex";
+  $("adminCode").value = "";
+  $("loginNotice").textContent = "";
+}
+
+$("loginButton").addEventListener("click",login);
+$("adminCode").addEventListener("keydown",e=>{
+  if(e.key === "Enter") login();
+});
+
+$("logoutButton").addEventListener("click",logout);
+$("settingsLogout").addEventListener("click",logout);
+
+if(sessionStorage.getItem("savnac_admin_session")==="active"){
+  showDashboard();
+}
+
+/* ----------------------------------
+   NAVIGATION
+---------------------------------- */
+
+function navigate(page){
+  if(!pageNames[page]) return;
+
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+
+  $("page-"+page).classList.add("active");
+
+  const navButton = document.querySelector('[data-page="'+page+'"]');
+  if(navButton) navButton.classList.add("active");
+
+  $("pageHeading").textContent = pageNames[page][0];
+  $("pageSubtitle").textContent = pageNames[page][1];
+
+  $("sidebar").classList.remove("open");
+
+  if(refreshOnNavigation) renderAll();
+
+  if(page==="server") checkServer();
+}
+
+document.querySelectorAll("[data-page]").forEach(button=>{
+  button.addEventListener("click",()=>navigate(button.dataset.page));
+});
+
+document.querySelectorAll("[data-goto]").forEach(button=>{
+  button.addEventListener("click",()=>navigate(button.dataset.goto));
+});
+
+$("menuButton").addEventListener("click",()=>{
+  $("sidebar").classList.toggle("open");
+});
+
+$("refreshButton").addEventListener("click",()=>{
+  renderAll();
+  checkServer();
+  toast("Dashboard refreshed");
+});
+
+$("userRefresh").addEventListener("click",renderUsers);
+
+/* ----------------------------------
+   STORAGE
+---------------------------------- */
+
+function read(key){
+  try{
+    const data = JSON.parse(localStorage.getItem(key)||"[]");
+    return Array.isArray(data)?data:[];
+  }catch{
+    return [];
+  }
+}
+
+function save(key,data){
+  localStorage.setItem(key,JSON.stringify(data));
+}
+
+function safeDate(value){
+  if(!value) return "Unknown";
+  const date = new Date(value);
+  return isNaN(date.getTime()) ? "Unknown" : date.toLocaleString();
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+/* ----------------------------------
+   OVERVIEW
+---------------------------------- */
+
+function renderOverview(){
+  const users = read("canvas_users");
+  const logs = read("savnac_login_activity");
+  const announcements = read("savnac_announcements");
+
+  const unique = new Set(logs.map(x=>x.email).filter(Boolean));
+
+  $("totalAccounts").textContent = users.length;
+  $("totalLogins").textContent = logs.length;
+  $("uniqueAccounts").textContent = unique.size;
+  $("totalAnnouncements").textContent = announcements.length;
+
+  const recent = $("recentActivity");
+  recent.replaceChildren();
+
+  if(!logs.length){
+    recent.innerHTML='<div class="empty">No recent activity found.</div>';
+  }else{
+    logs.slice().reverse().slice(0,5).forEach(log=>{
+      const item=document.createElement("div");
+      item.className="activity";
+      item.innerHTML=`
+        <div class="activity-icon">↗</div>
+        <div>
+          <strong>${escapeHTML(log.email||"Unknown account")}</strong>
+          <small>${escapeHTML(safeDate(log.time))}</small>
+        </div>`;
+      recent.append(item);
+    });
+  }
+
+  const grouped = {};
+
+  logs.forEach(log=>{
+    if(!log.time) return;
+    const date = new Date(log.time);
+    if(isNaN(date.getTime())) return;
+    const key = date.toLocaleDateString();
+    grouped[key]=(grouped[key]||0)+1;
+  });
+
+  const labels = Object.keys(grouped).slice(-7);
+  const values = labels.map(x=>grouped[x]);
+
+  if(activityChart) activityChart.destroy();
+
+  activityChart = new Chart($("activityChart"),{
+    type:"line",
+    data:{
+      labels,
+      datasets:[{
+        label:"Sign-ins",
+        data:values,
+        borderColor:"#a77aff",
+        backgroundColor:"rgba(137,82,237,.13)",
+        fill:true,
+        tension:.4,
+        pointRadius:4
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{grid:{display:false},ticks:{color:"#9589a8"}},
+        y:{beginAtZero:true,grid:{color:"#ffffff0c"},ticks:{color:"#9589a8",precision:0}}
+      }
+    }
+  });
+}
+
+/* ----------------------------------
+   USERS
+---------------------------------- */
+
+function renderUsers(){
+  const users = read("canvas_users");
+  const q = $("userSearch").value.trim().toLowerCase();
+
+  const matches = users.filter(user=>
+    String(user.email||"").toLowerCase().includes(q)
+  );
+
+  $("userCount").textContent=users.length;
+  $("matchingCount").textContent=matches.length;
+
+  const tbody=$("usersTable");
+  tbody.replaceChildren();
+
+  if(!matches.length){
+    tbody.innerHTML='<tr><td colspan="3"><div class="empty">No matching accounts found.</div></td></tr>';
+    return;
+  }
+
+  matches.slice().reverse().forEach(user=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`
+      <td><strong>${escapeHTML(user.email||"Unknown account")}</strong></td>
+      <td>${escapeHTML(safeDate(user.createdAt))}</td>
+      <td><span class="tag green">Registered</span></td>
+    `;
+    tbody.append(tr);
+  });
+}
+
+$("userSearch").addEventListener("input",renderUsers);
+
+/* ----------------------------------
+   LOGIN ACTIVITY
+---------------------------------- */
+
+function renderLogs(){
+  const logs=read("savnac_login_activity");
+  const q=$("logSearch").value.trim().toLowerCase();
+
+  const filtered=logs.filter(log=>
+    String(log.email||"").toLowerCase().includes(q)
+  );
+
+  const tbody=$("logsTable");
+  tbody.replaceChildren();
+
+  if(!filtered.length){
+    tbody.innerHTML='<tr><td colspan="3"><div class="empty">No login records found.</div></td></tr>';
+    return;
+  }
+
+  filtered.slice().reverse().forEach(log=>{
+    const date=log.time?new Date(log.time):null;
+    const valid=date&&!isNaN(date.getTime());
+
+    const tr=document.createElement("tr");
+    tr.innerHTML=`
+      <td><strong>${escapeHTML(log.email||"Unknown account")}</strong></td>
+      <td>${valid?escapeHTML(date.toLocaleDateString()):"Unknown"}</td>
+      <td>${valid?escapeHTML(date.toLocaleTimeString()):"Unknown"}</td>
+    `;
+    tbody.append(tr);
+  });
+}
+
+$("logSearch").addEventListener("input",renderLogs);
+
+/* ----------------------------------
+   CSV EXPORT
+---------------------------------- */
+
+function downloadCSV(filename,rows){
+  if(!rows.length){
+    toast("No records to export");
+    return;
+  }
+
+  const csv=rows.map(row=>
+    row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")
+  ).join("\n");
+
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+$("exportUsers").addEventListener("click",()=>{
+  const users=read("canvas_users");
+  downloadCSV("savnac-users.csv",[
+    ["Email","Created"],
+    ...users.map(u=>[u.email,safeDate(u.createdAt)])
+  ]);
+});
+
+$("exportLogs").addEventListener("click",()=>{
+  const logs=read("savnac_login_activity");
+  downloadCSV("savnac-login-activity.csv",[
+    ["Email","Time"],
+    ...logs.map(l=>[l.email,safeDate(l.time)])
+  ]);
+});
+
+/* ----------------------------------
+   GAMES MANAGER
+---------------------------------- */
+
+function getGames(){
+  return read("savnac_admin_games");
+}
+
+function renderGames(){
+  const games=getGames();
+  $("gameCount").textContent=games.length+" games";
+
+  const list=$("gamesList");
+  list.replaceChildren();
+
+  if(!games.length){
+    list.innerHTML='<div class="empty">No games added yet. Add your first game above.</div>';
+    return;
+  }
+
+  games.forEach(game=>{
+    const item=document.createElement("div");
+    item.className="game-item";
+
+    const info=document.createElement("div");
+    const title=document.createElement("strong");
+    title.textContent=game.name;
+    const small=document.createElement("small");
+    small.textContent=game.category+" • "+game.url;
+    info.append(title,small);
+
+    const remove=document.createElement("button");
+    remove.className="danger";
+    remove.textContent="Remove";
+    remove.addEventListener("click",()=>{
+      save("savnac_admin_games",getGames().filter(g=>g.id!==game.id));
+      renderGames();
+      toast("Game removed from this admin list");
+    });
+
+    item.append(info,remove);
+    list.append(item);
+  });
+}
+
+$("addGame").addEventListener("click",()=>{
+  const name=$("gameName").value.trim();
+  const url=$("gameUrl").value.trim();
+  const category=$("gameCategory").value;
+  const image=$("gameImage").value.trim();
+
+  if(!name||!url){
+    toast("Enter a game name and URL");
+    return;
+  }
+
+  try{
+    const parsed=new URL(url);
+    if(!["https:","http:"].includes(parsed.protocol)) throw new Error();
+    if(image){
+      const imageUrl=new URL(image);
+      if(!["https:","http:"].includes(imageUrl.protocol)) throw new Error();
+    }
+  }catch{
+    toast("Please enter valid HTTP or HTTPS URLs");
+    return;
+  }
+
+  const games=getGames();
+
+  games.push({
+    id:Date.now().toString(),
+    name,
+    url,
+    category,
+    image
+  });
+
+  save("savnac_admin_games",games);
+
+  $("gameName").value="";
+  $("gameUrl").value="";
+  $("gameImage").value="";
+
+  renderGames();
+  toast("Game added to admin list");
+});
+
+/* ----------------------------------
+   ANNOUNCEMENTS
+---------------------------------- */
+
+function getAnnouncements(){
+  return read("savnac_announcements");
+}
+
+function renderAnnouncements(){
+  const announcements=getAnnouncements();
+  const list=$("announcementsList");
+  list.replaceChildren();
+
+  if(!announcements.length){
+    list.innerHTML='<div class="empty">No announcements created yet.</div>';
+    return;
+  }
+
+  announcements.slice().reverse().forEach(item=>{
+    const el=document.createElement("div");
+    el.className="announcement";
+
+    const info=document.createElement("div");
+    const title=document.createElement("strong");
+    title.textContent=item.title;
+    const message=document.createElement("small");
+    message.textContent=item.message+" • "+safeDate(item.date);
+    info.append(title,message);
+
+    const remove=document.createElement("button");
+    remove.className="danger";
+    remove.textContent="Delete";
+    remove.addEventListener("click",()=>{
+      save("savnac_announcements",getAnnouncements().filter(x=>x.id!==item.id));
+      renderAnnouncements();
+      renderOverview();
+      toast("Announcement deleted");
+    });
+
+    el.append(info,remove);
+    list.append(el);
+  });
+}
+
+$("publishAnnouncement").addEventListener("click",()=>{
+  const title=$("announcementTitle").value.trim();
+  const message=$("announcementMessage").value.trim();
+
+  if(!title||!message){
+    toast("Enter an announcement title and message");
+    return;
+  }
+
+  const announcements=getAnnouncements();
+
+  announcements.push({
+    id:Date.now().toString(),
+    title,
+    message,
+    date:new Date().toISOString()
+  });
+
+  save("savnac_announcements",announcements);
+
+  $("announcementTitle").value="";
+  $("announcementMessage").value="";
+
+  renderAnnouncements();
+  renderOverview();
+  toast("Announcement saved locally");
+});
+
+/* ----------------------------------
+   ANALYTICS
+---------------------------------- */
+
+function renderAnalytics(){
+  const users=read("canvas_users");
+  const logs=read("savnac_login_activity");
+  const unique=new Set(logs.map(x=>x.email).filter(Boolean));
+
+  $("analyticsUsers").textContent=users.length;
+  $("analyticsLogins").textContent=logs.length;
+  $("analyticsUnique").textContent=unique.size;
+  $("analyticsAnnouncements").textContent=getAnnouncements().length;
+
+  const grouped={};
+
+  logs.forEach(log=>{
+    if(!log.time)return;
+    const date=new Date(log.time);
+    if(isNaN(date.getTime()))return;
+    const key=date.toLocaleDateString();
+    grouped[key]=(grouped[key]||0)+1;
+  });
+
+  if(analyticsChart)analyticsChart.destroy();
+
+  analyticsChart=new Chart($("analyticsChart"),{
+    type:"bar",
+    data:{
+      labels:Object.keys(grouped),
+      datasets:[{
+        label:"Sign-ins",
+        data:Object.values(grouped),
+        backgroundColor:"#8952ed",
+        borderRadius:6
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{grid:{display:false},ticks:{color:"#9589a8"}},
+        y:{beginAtZero:true,grid:{color:"#ffffff0c"},ticks:{color:"#9589a8",precision:0}}
+      }
+    }
+  });
+}
+
+/* ----------------------------------
+   SERVER HEALTH
+---------------------------------- */
+
+async function checkServer(){
+  $("serverStatus").textContent="Checking...";
+  $("healthStatus").textContent="Checking...";
+  $("serverDetails").textContent="Contacting /api/health...";
+
+  try{
+    const response=await fetch("/api/health",{
+      method:"GET",
+      cache:"no-store"
+    });
+
+    const data=await response.json();
+
+    if(!response.ok)throw new Error("HTTP "+response.status);
+
+    $("serverStatus").textContent="Online";
+    $("healthStatus").textContent="Healthy";
+    $("serverDetails").innerHTML=
+      '<span class="tag green">Endpoint reachable</span><p style="font-size:11px;color:var(--muted);margin-top:12px">Health endpoint responded successfully.</p>';
+
+  }catch(error){
+    $("serverStatus").textContent="Unavailable";
+    $("healthStatus").textContent="Failed";
+    $("serverDetails").innerHTML=
+      '<span class="tag red">Health check failed</span><p style="font-size:11px;color:var(--muted);margin-top:12px">'+
+      escapeHTML(error.message||"Unable to reach health endpoint")+
+      '</p>';
+  }
+
+  $("lastCheck").textContent=new Date().toLocaleTimeString();
+}
+
+$("checkServer").addEventListener("click",checkServer);
+
+/* ----------------------------------
+   SETTINGS
+---------------------------------- */
+
+function setupSwitch(id,initial,callback){
+  const button=$(id);
+  let enabled=initial;
+
+  function update(){
+    button.classList.toggle("on",enabled);
+    callback(enabled);
+  }
+
+  button.addEventListener("click",()=>{
+    enabled=!enabled;
+    update();
+  });
+
+  update();
+}
+
+setupSwitch("compactSwitch",false,enabled=>{
+  document.body.classList.toggle("compact",enabled);
+  document.querySelectorAll(".panel").forEach(panel=>{
+    panel.style.padding=enabled?"13px":"";
+  });
+});
+
+setupSwitch("refreshSwitch",true,enabled=>{
+  refreshOnNavigation=enabled;
+});
+
+/* ----------------------------------
+   GENERAL
+---------------------------------- */
+
+function renderUsersAndLogs(){
+  renderUsers();
+  renderLogs();
+}
+
+function renderAll(){
+  renderOverview();
+  renderUsersAndLogs();
+  renderGames();
+  renderAnnouncements();
+  renderAnalytics();
+}
+
+function toast(message){
+  const el=$("toast");
+  el.textContent=message;
+  el.classList.add("show");
+
+  clearTimeout(window.savnacToastTimer);
+  window.savnacToastTimer=setTimeout(()=>{
+    el.classList.remove("show");
+  },2600);
+}
+
+// Update when another tab on the same browser changes account storage.
+window.addEventListener("storage",event=>{
+  if([
+    "canvas_users",
+    "savnac_login_activity",
+    "savnac_announcements"
+  ].includes(event.key)){
+    if($("app").style.display!=="none")renderAll();
+  }
+});
 </script>
+
 </body>
 </html>
