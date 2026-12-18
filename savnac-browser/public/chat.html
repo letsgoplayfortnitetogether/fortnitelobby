@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,1003 +6,946 @@
 <meta name="theme-color" content="#07070b">
 <title>Savnac Chat</title>
 
+<script src="https://cdn.tailwindcss.com"></script>
 <script src="/socket.io/socket.io.js"></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --accent: #00e6d0;
-  --accent-rgb: 0,230,208;
-  --text: #f4f7f8;
-  --muted: #9ba8ad;
-  --panel: rgba(8,15,20,.72);
-  --border: rgba(255,255,255,.10);
-  --gold: #e5b64b;
+    --accent: #00ffd5;
+    --accent2: #7130d4;
+    --gold: #e0b84f;
+    --panel: rgba(15, 19, 27, 0.78);
+    --border: rgba(255,255,255,0.10);
 }
 
 * {
-  box-sizing: border-box;
-}
-
-html, body {
-  width: 100%;
-  min-height: 100%;
-  margin: 0;
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  font-family: Inter, Arial, sans-serif;
-  color: var(--text);
-  background: #070b10;
-  position: relative;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    color: #f7f7fb;
+    background-color: #07070b;
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(0,255,213,.10), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(113,48,212,.14), transparent 40%);
+    background-image: var(--savnac-background-image, none);
+    background-color: var(--savnac-background-color, #07070b);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
 }
 
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(ellipse at 20% 15%, rgba(0,230,208,.15), transparent 42%),
-    radial-gradient(ellipse at 85% 80%, rgba(0,110,180,.16), transparent 42%),
-    linear-gradient(135deg,#05090d,#09131b 55%,#05090d);
-  background-image: var(--savnac-background, none);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,.8), transparent),
+        radial-gradient(1px 1px at 100px 150px, rgba(255,255,255,.65), transparent),
+        radial-gradient(2px 2px at 220px 80px, rgba(255,255,255,.55), transparent),
+        radial-gradient(1px 1px at 350px 220px, rgba(255,255,255,.7), transparent),
+        radial-gradient(1px 1px at 500px 100px, rgba(255,255,255,.55), transparent);
+    background-size: 550px 300px;
+    opacity: .55;
 }
 
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: .42;
-  background-image:
-    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
-    radial-gradient(1px 1px at 30% 70%, white 99%, transparent),
-    radial-gradient(2px 2px at 55% 35%, #8ffff4 99%, transparent),
-    radial-gradient(1px 1px at 80% 15%, white 99%, transparent),
-    radial-gradient(1px 1px at 90% 75%, white 99%, transparent),
-    radial-gradient(1px 1px at 65% 90%, white 99%, transparent);
-  background-size: 240px 220px, 300px 280px, 370px 320px, 260px 240px, 320px 290px, 400px 350px;
+body.private-mode::before {
+    filter: saturate(1.5);
 }
 
-button, input, textarea {
-  font: inherit;
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 15px 45px rgba(0,0,0,.22);
 }
 
-button {
-  cursor: pointer;
+.chat-panel {
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
 }
 
-.page {
-  width: min(1150px, calc(100% - 32px));
-  margin: 0 auto;
-  padding: 30px 0;
+#feedbackList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 350px;
+    max-height: 550px;
 }
 
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 22px;
+.message-item {
+    padding: 14px 15px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    animation: messageIn .25s ease;
+    overflow-wrap: anywhere;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-icon {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  border-radius: 13px;
-  color: #001b19;
-  font-size: 20px;
-  font-weight: 900;
-  background: linear-gradient(135deg,#00f0d8,#00a99e);
-  box-shadow: 0 0 25px rgba(0,230,208,.22);
-}
-
-.brand h1 {
-  margin: 0;
-  font-size: 21px;
-  letter-spacing: -.7px;
-}
-
-.brand p {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.top-actions {
-  display: flex;
-  gap: 9px;
-}
-
-.btn {
-  border: 1px solid var(--border);
-  color: var(--text);
-  background: rgba(255,255,255,.055);
-  padding: 10px 14px;
-  border-radius: 10px;
-  transition: .2s;
-}
-
-.btn:hover {
-  border-color: rgba(0,230,208,.55);
-  background: rgba(0,230,208,.10);
-  transform: translateY(-1px);
-}
-
-.btn.primary {
-  color: #001b19;
-  border-color: transparent;
-  background: linear-gradient(135deg,#00efd7,#00b9aa);
-  font-weight: 800;
-}
-
-.btn.danger {
-  color: #ffb8b8;
-  border-color: rgba(255,90,90,.25);
-  background: rgba(255,70,70,.08);
-}
-
-.chat-shell {
-  min-height: 650px;
-  display: grid;
-  grid-template-columns: 285px minmax(0,1fr);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: rgba(5,12,17,.66);
-  backdrop-filter: blur(22px);
-  box-shadow: 0 25px 80px rgba(0,0,0,.28);
-}
-
-.sidebar {
-  padding: 22px;
-  border-right: 1px solid var(--border);
-  background: rgba(0,0,0,.16);
-}
-
-.sidebar h2 {
-  margin: 0 0 8px;
-  font-size: 16px;
-}
-
-.sidebar .description {
-  margin: 0 0 24px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #9fffe9;
-  font-size: 12px;
-  margin-bottom: 22px;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #00e6a8;
-  box-shadow: 0 0 12px #00e6a8;
-}
-
-.field-label {
-  display: block;
-  margin: 16px 0 8px;
-  color: #bdc8cc;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.field {
-  width: 100%;
-  padding: 12px 13px;
-  border: 1px solid var(--border);
-  outline: none;
-  border-radius: 10px;
-  color: white;
-  background: rgba(255,255,255,.055);
-}
-
-.field:focus {
-  border-color: rgba(0,230,208,.65);
-  box-shadow: 0 0 0 3px rgba(0,230,208,.08);
-}
-
-textarea.field {
-  min-height: 115px;
-  resize: vertical;
-  line-height: 1.5;
-}
-
-.send-button {
-  width: 100%;
-  margin-top: 12px;
-}
-
-.sidebar-divider {
-  height: 1px;
-  margin: 23px 0;
-  background: var(--border);
-}
-
-.room-button {
-  width: 100%;
-  padding: 13px;
-  margin-bottom: 9px;
-  text-align: left;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: #dce7e9;
-  background: rgba(255,255,255,.035);
-}
-
-.room-button.active {
-  color: #a6fff5;
-  border-color: rgba(0,230,208,.42);
-  background: rgba(0,230,208,.10);
-}
-
-.room-button.private.active {
-  color: #ffe4a3;
-  border-color: rgba(229,182,75,.45);
-  background: rgba(229,182,75,.10);
-}
-
-.sidebar-note {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-.main-chat {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.chat-heading {
-  min-height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 18px 22px;
-  border-bottom: 1px solid var(--border);
-}
-
-.chat-heading h2 {
-  margin: 0;
-  font-size: 17px;
-}
-
-.chat-heading p {
-  margin: 5px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.room-label {
-  padding: 7px 11px;
-  border: 1px solid rgba(0,230,208,.25);
-  border-radius: 20px;
-  color: #9efff3;
-  background: rgba(0,230,208,.08);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.room-label.private {
-  color: #ffe4a3;
-  border-color: rgba(229,182,75,.3);
-  background: rgba(229,182,75,.09);
-}
-
-.messages {
-  flex: 1;
-  min-height: 390px;
-  max-height: 570px;
-  overflow-y: auto;
-  padding: 22px;
-}
-
-.empty {
-  min-height: 330px;
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  text-align: center;
-  font-size: 13px;
-}
-
-.message {
-  max-width: 85%;
-  margin-bottom: 14px;
-  padding: 12px 14px;
-  border: 1px solid rgba(255,255,255,.075);
-  border-radius: 13px;
-  background: rgba(255,255,255,.045);
-  overflow-wrap: anywhere;
-}
-
-.message-top {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-bottom: 7px;
+@keyframes messageIn {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .message-name {
-  color: #8ffff0;
-  font-size: 12px;
-  font-weight: 800;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 800;
 }
 
 .message-time {
-  color: #849398;
-  font-size: 10px;
-}
-
-.message-body {
-  color: #edf5f5;
-  font-size: 13px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-}
-
-.chat-footer {
-  padding: 12px 22px;
-  border-top: 1px solid var(--border);
-  color: #839397;
-  font-size: 10px;
-  text-align: center;
-}
-
-.notice {
-  display: none;
-  margin: 12px 22px 0;
-  padding: 11px 13px;
-  border: 1px solid rgba(255,100,100,.25);
-  border-radius: 9px;
-  color: #ffc2c2;
-  background: rgba(255,70,70,.08);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.notice.show {
-  display: block;
-}
-
-@media(max-width:760px) {
-  .page {
-    width: min(100% - 18px, 600px);
-    padding: 15px 0;
-  }
-
-  .top {
-    align-items: flex-start;
-  }
-
-  .brand h1 {
-    font-size: 18px;
-  }
-
-  .top-actions {
-    flex-direction: column;
-  }
-
-  .top-actions .btn {
-    padding: 8px 10px;
+    color: rgba(255,255,255,.42);
     font-size: 11px;
-  }
+}
 
-  .chat-shell {
-    grid-template-columns: 1fr;
-  }
+.message-text {
+    color: rgba(255,255,255,.9);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 5px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
 
-  .sidebar {
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
+input, textarea {
+    width: 100%;
+    color: white;
+    background: rgba(0,0,0,.28);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    padding: 13px 14px;
+    outline: none;
+    font-family: inherit;
+    transition: .2s;
+}
 
-  .messages {
-    min-height: 350px;
-    max-height: 55vh;
-  }
+input:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,255,213,.09);
+}
 
-  .message {
-    max-width: 96%;
-  }
+textarea {
+    resize: vertical;
+    min-height: 125px;
+}
+
+button {
+    transition: .2s ease;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, var(--accent), #00bfa5);
+    color: #06100f;
+    font-weight: 800;
+    border-radius: 12px;
+    padding: 13px 18px;
+}
+
+.primary-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,255,213,.2);
+}
+
+.secondary-btn {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    color: white;
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-weight: 700;
+}
+
+.secondary-btn:hover:not(:disabled) {
+    background: rgba(255,255,255,.12);
+    transform: translateY(-1px);
+}
+
+.private-mode {
+    --accent: #e0b84f;
+    --accent2: #b78627;
+}
+
+.private-mode .primary-btn {
+    background: linear-gradient(135deg, #e0b84f, #b78627);
+    color: #1a1204;
+}
+
+.private-mode input:focus,
+.private-mode textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(224,184,79,.10);
+}
+
+.status-message {
+    padding: 30px 15px;
+    text-align: center;
+    color: rgba(255,255,255,.55);
+    font-size: 13px;
+}
+
+.empty-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 14px;
+    }
+
+    .chat-panel {
+        min-height: 420px;
+    }
+
+    #feedbackList {
+        min-height: 260px;
+        max-height: 420px;
+    }
 }
 </style>
 </head>
 
-<body id="chatBody">
-<div class="page">
+<body id="chatBody" class="min-h-screen p-5">
 
-  <header class="top">
-    <div class="brand">
-      <div class="brand-icon">S</div>
-      <div>
-        <h1>Savnac Community</h1>
-        <p>Public Chat</p>
-      </div>
-    </div>
+<main class="w-full max-w-5xl mx-auto py-8">
 
-    <div class="top-actions">
-      <button class="btn" id="homeBtn">← Home</button>
-      <button class="btn" id="deleteAllBtn">Delete All</button>
-    </div>
-  </header>
-
-  <section class="chat-shell">
-
-    <aside class="sidebar">
-      <h2>Chat controls</h2>
-      <p class="description">Send messages and talk with other Savnac users.</p>
-
-      <div class="status">
-        <span class="status-dot"></span>
-        <span id="connectionStatus">Connecting...</span>
-      </div>
-
-      <label class="field-label" for="name">Display name</label>
-      <input class="field" id="name" maxlength="30" placeholder="Your name">
-
-      <label class="field-label" for="feedback">Your message</label>
-      <textarea class="field" id="feedback" maxlength="200" placeholder="Write a message..."></textarea>
-
-      <button class="btn primary send-button" id="sendBtn">Send message</button>
-
-      <div class="sidebar-divider"></div>
-
-      <label class="field-label">Chat rooms</label>
-      <button class="room-button active" id="publicRoomBtn">◉ Public Chat</button>
-      <button class="room-button private" id="privateBtn">◆ Private Chat</button>
-
-      <p class="sidebar-note">
-        Private Chat is available to signed-in Savnac users. It is a shared room, not an individually addressed private message.
-      </p>
-    </aside>
-
-    <main class="main-chat">
-      <div class="chat-heading">
-        <div>
-          <h2 id="roomTitle">Public Chat</h2>
-          <p id="roomDescription">Messages shared with the Savnac community</p>
+    <header class="text-center mb-9">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 text-cyan-300 text-xs font-extrabold tracking-widest mb-5">
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            SAVNAC COMMUNITY
         </div>
-        <span class="room-label" id="roomLabel">PUBLIC</span>
-      </div>
 
-      <div class="notice" id="notice"></div>
-      <div class="messages" id="feedbackList">
-        <div class="empty">Loading messages...</div>
-      </div>
+        <h1 id="titleText" class="text-4xl sm:text-5xl font-black tracking-tight mb-3">
+            Public Chat
+        </h1>
 
-      <div class="chat-footer">
-        Savnac Community Chat
-      </div>
-    </main>
+        <p class="text-white/50 text-sm sm:text-base">
+            Connect, chat, and share your thoughts.
+        </p>
+    </header>
 
-  </section>
-</div>
+    <div class="flex flex-col lg:flex-row gap-5">
+
+        <!-- Messages panel -->
+        <section class="panel chat-panel flex-1 overflow-hidden">
+
+            <div class="p-5 border-b border-white/10 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-400/10 flex items-center justify-center text-xl">
+                        💬
+                    </div>
+
+                    <div>
+                        <h2 class="font-extrabold text-lg">Messages</h2>
+                        <p class="text-xs text-white/40">Community conversation</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs text-cyan-300 font-bold">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    Live chat
+                </div>
+            </div>
+
+            <ul id="feedbackList">
+                <li class="status-message">
+                    <div class="empty-icon">💬</div>
+                    Loading messages...
+                </li>
+            </ul>
+
+            <div class="px-5 py-3 border-t border-white/10 text-xs text-white/35">
+                Keep conversations friendly and respectful.
+            </div>
+
+        </section>
+
+        <!-- Send message panel -->
+        <section class="panel lg:w-96 p-5 h-fit">
+
+            <div class="mb-5">
+                <h2 class="text-xl font-extrabold mb-1">Send a message</h2>
+                <p class="text-xs text-white/45">
+                    Share something with the community.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+
+                <div>
+                    <label for="name" class="block text-xs font-bold text-white/65 mb-2">
+                        Display name
+                    </label>
+
+                    <input
+                        id="name"
+                        type="text"
+                        maxlength="30"
+                        placeholder="Your name"
+                        autocomplete="nickname"
+                    >
+                </div>
+
+                <div>
+                    <label for="feedback" class="block text-xs font-bold text-white/65 mb-2">
+                        Message
+                    </label>
+
+                    <textarea
+                        id="feedback"
+                        maxlength="200"
+                        placeholder="Write your message..."
+                    ></textarea>
+
+                    <div class="text-right text-xs text-white/35 mt-1">
+                        Maximum 200 characters
+                    </div>
+                </div>
+
+                <button id="sendBtn" class="primary-btn w-full">
+                    Send Message
+                </button>
+
+                <button id="privateBtn" class="secondary-btn w-full">
+                    <span id="privateBtnText">Switch to Private Chat</span>
+                </button>
+
+                <div class="border-t border-white/10 pt-4 grid grid-cols-2 gap-3">
+
+                    <button id="homeBtn" class="secondary-btn text-sm">
+                        ← Home
+                    </button>
+
+                    <button id="deleteAllBtn" class="secondary-btn text-sm">
+                        Delete All
+                    </button>
+
+                </div>
+
+                <p id="notice" class="hidden text-xs text-center text-white/60"></p>
+
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 text-center">
+                <p class="text-xs text-white/35">
+                    Made for the Savnac community
+                </p>
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer class="text-center mt-8 text-xs text-white/30">
+        SAVNAC COMMUNITY CHAT
+    </footer>
+
+</main>
 
 <script>
-(() => {
-  const $ = (id) => document.getElementById(id);
+const API = "/api/chat";
 
-  let privateRoom = false;
-  let socket = null;
-  let messages = [];
-  let signedIn = false;
+const feedbackList = document.getElementById("feedbackList");
+const nameInput = document.getElementById("name");
+const feedbackInput = document.getElementById("feedback");
+const sendBtn = document.getElementById("sendBtn");
+const privateBtn = document.getElementById("privateBtn");
+const privateBtnText = document.getElementById("privateBtnText");
+const deleteAllBtn = document.getElementById("deleteAllBtn");
+const homeBtn = document.getElementById("homeBtn");
+const chatBody = document.getElementById("chatBody");
+const titleText = document.getElementById("titleText");
+const notice = document.getElementById("notice");
 
-  const STORAGE_NAME = "savnac_chat_display_name";
+let privateRoom = false;
+let messages = [];
+let socket = null;
+let loading = false;
 
-  // ---------------- BACKGROUND SETTINGS ----------------
+const STORAGE_NAME = "savnac_chat_display_name";
 
-  const backgrounds = {
-    aurora: "radial-gradient(ellipse at 20% 20%,#164b52,transparent 45%),linear-gradient(135deg,#071014,#101b2c)",
-    space: "radial-gradient(ellipse at 20% 20%,#27366e,transparent 45%),linear-gradient(135deg,#050713,#11152e)",
-    galaxy: "radial-gradient(ellipse at 20% 20%,#603b88,transparent 45%),linear-gradient(135deg,#090513,#1c1030)",
-    ocean: "radial-gradient(ellipse at 20% 20%,#087e91,transparent 45%),linear-gradient(135deg,#03121b,#062b3a)",
-    neon: "radial-gradient(ellipse at 20% 20%,#63217d,transparent 45%),linear-gradient(135deg,#090512,#1a0927)",
-    midnight: "linear-gradient(135deg,#030407,#10131b)",
-    sunset: "radial-gradient(ellipse at 20% 20%,#96532b,transparent 45%),linear-gradient(135deg,#160b0b,#24101c)",
-    waves: "repeating-linear-gradient(145deg,#06151b,#06151b 25px,#0b2930 27px,#06151b 50px)",
-    "teal-stars": "radial-gradient(ellipse at 20% 20%,#075b5c,transparent 45%),linear-gradient(135deg,#030c11,#071e25)"
-  };
+const badWords = [
+    "fuck", "shit", "bitch", "asshole", "bastard",
+    "dick", "piss", "cunt", "nigger", "faggot"
+];
 
-  function getSavedBackground() {
-    try {
-      const raw = localStorage.getItem("savnacSettings");
-      if (!raw) return null;
+function maskWords(value) {
+    let result = String(value || "");
 
-      const settings = JSON.parse(raw);
-      return settings.background ||
-             settings.backgroundChoice ||
-             settings.wallpaper ||
-             settings.themeBackground ||
-             null;
-    } catch {
-      return null;
-    }
-  }
-
-  function applySavedBackground() {
-    const selected = getSavedBackground();
-
-    if (selected && backgrounds[selected]) {
-      document.documentElement.style.setProperty(
-        "--savnac-background",
-        backgrounds[selected]
-      );
-    } else {
-      document.documentElement.style.removeProperty("--savnac-background");
+    for (const word of badWords) {
+        const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp("\\b" + escaped + "\\b", "gi");
+        result = result.replace(regex, "*".repeat(word.length));
     }
 
-    // If the page is inside the Savnac browser iframe, try its settings too.
-    try {
-      if (window.parent && window.parent !== window) {
-        const parentSettings = window.parent.localStorage.getItem("savnacSettings");
+    return result;
+}
 
-        if (parentSettings) {
-          const parsed = JSON.parse(parentSettings);
-          const parentBackground =
-            parsed.background ||
-            parsed.backgroundChoice ||
-            parsed.wallpaper ||
-            parsed.themeBackground;
-
-          if (parentBackground && backgrounds[parentBackground]) {
-            document.documentElement.style.setProperty(
-              "--savnac-background",
-              backgrounds[parentBackground]
-            );
-          }
-        }
-      }
-    } catch {
-      // Cross-origin parent access is intentionally ignored.
-    }
-  }
-
-  applySavedBackground();
-  window.addEventListener("storage", applySavedBackground);
-
-  // ---------------- UI HELPERS ----------------
-
-  function showNotice(message) {
-    const notice = $("notice");
-    notice.textContent = message;
-    notice.classList.add("show");
-  }
-
-  function clearNotice() {
-    $("notice").textContent = "";
-    $("notice").classList.remove("show");
-  }
-
-  function currentRoom() {
+function currentRoom() {
     return privateRoom ? "private" : "public";
-  }
+}
 
-  function setConnection(text) {
-    $("connectionStatus").textContent = text;
-  }
+function showNotice(message, isError = false) {
+    notice.textContent = message;
+    notice.classList.remove("hidden");
+    notice.style.color = isError ? "#ff8888" : "rgba(255,255,255,.65)";
 
-  function updateRoomUI() {
-    $("roomTitle").textContent = privateRoom ? "Private Chat" : "Public Chat";
-    $("roomDescription").textContent = privateRoom
-      ? "Shared messages in the private room"
-      : "Messages shared with the Savnac community";
+    window.clearTimeout(showNotice.timer);
 
-    $("roomLabel").textContent = privateRoom ? "PRIVATE" : "PUBLIC";
-    $("roomLabel").classList.toggle("private", privateRoom);
+    showNotice.timer = window.setTimeout(() => {
+        notice.classList.add("hidden");
+    }, 4000);
+}
 
-    $("publicRoomBtn").classList.toggle("active", !privateRoom);
-    $("privateBtn").classList.toggle("active", privateRoom);
-  }
+function applySavedBackground() {
+    try {
+        let backgroundImage = "";
+        let backgroundColor = "#07070b";
 
-  function formatTime(value) {
+        // When chat is inside the Savnac browser, copy its workspace background.
+        try {
+            if (window.parent && window.parent !== window) {
+                const parentDoc = window.parent.document;
+                const workspace = parentDoc.querySelector(".workspace");
+
+                if (workspace) {
+                    const workspaceStyle = window.parent.getComputedStyle(workspace);
+                    backgroundColor = workspaceStyle.backgroundColor || backgroundColor;
+
+                    const beforeStyle = window.parent.getComputedStyle(workspace, "::before");
+
+                    if (beforeStyle.backgroundImage &&
+                        beforeStyle.backgroundImage !== "none") {
+                        backgroundImage = beforeStyle.backgroundImage;
+                    }
+                }
+            }
+        } catch (error) {
+            // Cross-origin parent access is not available.
+        }
+
+        // Fallback to the saved Savnac settings.
+        if (!backgroundImage || backgroundImage === "none") {
+            const saved = localStorage.getItem("savnacSettings");
+
+            if (saved) {
+                const settings = JSON.parse(saved);
+                const selected = settings.background || "midnight";
+
+                const backgrounds = {
+                    aurora: "radial-gradient(ellipse at 20% 20%, #164e63, transparent 55%), radial-gradient(ellipse at 80% 70%, #4c1d95, transparent 55%), #07070b",
+                    space: "radial-gradient(circle at 20% 30%, #312e81, transparent 45%), radial-gradient(circle at 80% 70%, #1e1b4b, transparent 50%), #050510",
+                    galaxy: "radial-gradient(ellipse at 25% 20%, #581c87, transparent 50%), radial-gradient(ellipse at 75% 75%, #312e81, transparent 55%), #080512",
+                    ocean: "radial-gradient(ellipse at 30% 20%, #075985, transparent 55%), radial-gradient(ellipse at 80% 80%, #164e63, transparent 55%), #04121c",
+                    neon: "radial-gradient(circle at 20% 20%, #701a75, transparent 45%), radial-gradient(circle at 80% 80%, #164e63, transparent 45%), #08050e",
+                    midnight: "linear-gradient(135deg, #07070b, #111827, #07070b)",
+                    sunset: "radial-gradient(ellipse at 20% 20%, #9a3412, transparent 55%), radial-gradient(ellipse at 80% 80%, #7c2d12, transparent 55%), #120a0a",
+                    waves: "radial-gradient(ellipse at 20% 30%, #155e75, transparent 55%), radial-gradient(ellipse at 80% 70%, #1e3a8a, transparent 55%), #06101c",
+                    "teal-stars": "radial-gradient(ellipse at 20% 20%, #064e50, transparent 55%), radial-gradient(ellipse at 80% 80%, #164e63, transparent 55%), #030b10"
+                };
+
+                if (backgrounds[selected]) {
+                    backgroundImage = backgrounds[selected];
+                }
+            }
+        }
+
+        if (backgroundImage && backgroundImage !== "none") {
+            document.body.style.setProperty(
+                "--savnac-background-image",
+                backgroundImage
+            );
+        }
+
+        document.body.style.setProperty(
+            "--savnac-background-color",
+            backgroundColor
+        );
+
+    } catch (error) {
+        console.warn("Could not apply Savnac background:", error);
+    }
+}
+
+function watchParentBackground() {
+    applySavedBackground();
+
+    try {
+        if (window.parent && window.parent !== window) {
+            const parentDoc = window.parent.document;
+            const workspace = parentDoc.querySelector(".workspace");
+
+            if (workspace) {
+                const observer = new MutationObserver(() => {
+                    applySavedBackground();
+                });
+
+                observer.observe(workspace, {
+                    attributes: true,
+                    attributeFilter: ["class", "style"]
+                });
+            }
+        }
+    } catch (error) {
+        // Parent page may be unavailable.
+    }
+
+    window.addEventListener("storage", event => {
+        if (event.key === "savnacSettings") {
+            applySavedBackground();
+        }
+    });
+
+    window.setInterval(applySavedBackground, 1500);
+}
+
+function updateTheme() {
+    chatBody.classList.toggle("private-mode", privateRoom);
+
+    if (privateRoom) {
+        titleText.textContent = "Private Chat";
+        titleText.style.color = "#e0b84f";
+        privateBtnText.textContent = "Switch to Public Chat";
+    } else {
+        titleText.textContent = "Public Chat";
+        titleText.style.color = "#00ffd5";
+        privateBtnText.textContent = "Switch to Private Chat";
+    }
+}
+
+function showEmpty(message) {
+    feedbackList.innerHTML = "";
+
+    const item = document.createElement("li");
+    item.className = "status-message";
+
+    const icon = document.createElement("div");
+    icon.className = "empty-icon";
+    icon.textContent = "💬";
+
+    const text = document.createElement("div");
+    text.textContent = message;
+
+    item.append(icon, text);
+    feedbackList.appendChild(item);
+}
+
+function formatTime(value) {
+    if (!value) return "";
+
     const date = new Date(value);
 
-    if (Number.isNaN(date.getTime())) return "";
+    if (Number.isNaN(date.getTime())) {
+        return String(value);
+    }
 
     return date.toLocaleTimeString([], {
-      hour: "numeric",
-      minute: "2-digit"
+        hour: "numeric",
+        minute: "2-digit"
     });
-  }
+}
 
-  // ---------------- MESSAGE DISPLAY ----------------
+function getMessageName(message) {
+    return message.display_name ||
+           message.displayName ||
+           message.name ||
+           message.email ||
+           "User";
+}
 
-  function renderMessages() {
-    const list = $("feedbackList");
-    list.replaceChildren();
+function getMessageBody(message) {
+    return message.body ||
+           message.feedback ||
+           message.message ||
+           "";
+}
+
+function renderMessages() {
+    feedbackList.innerHTML = "";
 
     if (!messages.length) {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = "No messages yet. Start the conversation!";
-      list.appendChild(empty);
-      return;
+        showEmpty("No messages yet. Be the first to say something!");
+        return;
     }
 
     for (const message of messages) {
-      const item = document.createElement("article");
-      item.className = "message";
+        const item = document.createElement("li");
+        item.className = "message-item";
 
-      const top = document.createElement("div");
-      top.className = "message-top";
+        const header = document.createElement("div");
+        header.className = "flex items-center justify-between gap-3";
 
-      const name = document.createElement("span");
-      name.className = "message-name";
-      name.textContent =
-        message.display_name ||
-        message.name ||
-        message.email ||
-        "Savnac User";
+        const name = document.createElement("span");
+        name.className = "message-name";
+        name.textContent = maskWords(getMessageName(message));
 
-      const time = document.createElement("span");
-      time.className = "message-time";
-      time.textContent = formatTime(
-        message.created_at || message.time || Date.now()
-      );
+        const time = document.createElement("span");
+        time.className = "message-time";
+        time.textContent = formatTime(
+            message.created_at || message.time
+        );
 
-      const body = document.createElement("div");
-      body.className = "message-body";
-      body.textContent = message.body || message.feedback || message.message || "";
+        header.append(name, time);
 
-      top.append(name, time);
-      item.append(top, body);
-      list.appendChild(item);
+        const body = document.createElement("p");
+        body.className = "message-text";
+        body.textContent = maskWords(getMessageBody(message));
+
+        item.append(header, body);
+        feedbackList.appendChild(item);
     }
 
-    list.scrollTop = list.scrollHeight;
-  }
+    feedbackList.scrollTop = feedbackList.scrollHeight;
+}
 
-  function addMessage(message) {
+function normalizeMessages(data) {
+    if (Array.isArray(data)) return data;
+
+    if (data && Array.isArray(data.messages)) {
+        return data.messages;
+    }
+
+    return [];
+}
+
+function addMessage(message) {
     if (!message) return;
 
-    if (message.room && message.room !== currentRoom()) return;
+    const id = message.id;
 
-    const id = String(message.id || "");
-
-    if (id && messages.some(item => String(item.id) === id)) return;
+    if (id && messages.some(item => String(item.id) === String(id))) {
+        return;
+    }
 
     messages.push(message);
 
     if (messages.length > 150) {
-      messages = messages.slice(-150);
+        messages = messages.slice(-150);
     }
 
     renderMessages();
-  }
+}
 
-  // ---------------- ACCOUNT CHECK ----------------
+async function apiRequest(url, options = {}) {
+    const response = await fetch(url, {
+        credentials: "same-origin",
+        ...options,
+        headers: {
+            ...(options.headers || {})
+        }
+    });
 
-  async function checkAccount() {
+    let data = {};
+
     try {
-      const response = await fetch("/api/auth/me", {
+        data = await response.json();
+    } catch (error) {
+        data = {};
+    }
+
+    if (response.status === 401) {
+        window.location.href = "sign-in.html";
+        throw new Error("Please sign in to use Savnac Chat.");
+    }
+
+    if (!response.ok) {
+        throw new Error(data.error || data.message || "The request failed.");
+    }
+
+    return data;
+}
+
+async function checkAccount() {
+    const response = await fetch("/api/auth/me", {
         credentials: "same-origin"
-      });
+    });
 
-      if (response.status === 401) {
-        signedIn = false;
-        showNotice("Please sign in to your Savnac account before using chat.");
-        setConnection("Sign-in required");
+    if (response.status === 401) {
+        window.location.href = "sign-in.html";
         return false;
-      }
-
-      const data = await response.json();
-
-      if (!response.ok || !data.ok) {
-        throw new Error(data.error || "Could not check your account.");
-      }
-
-      signedIn = true;
-      clearNotice();
-      return true;
-    } catch (error) {
-      showNotice(error.message || "Could not connect to your account.");
-      setConnection("Connection error");
-      return false;
     }
-  }
 
-  // ---------------- LOAD MESSAGES ----------------
+    if (!response.ok) {
+        showNotice("Could not verify your account.", true);
+        return false;
+    }
 
-  async function loadMessages() {
-    if (!signedIn) return;
+    let data = {};
 
     try {
-      const response = await fetch(
-        `/api/chat?room=${encodeURIComponent(currentRoom())}`,
-        { credentials: "same-origin" }
-      );
+        data = await response.json();
+    } catch (error) {}
 
-      const data = await response.json();
+    const user = data.user || data;
 
-      if (response.status === 401) {
-        signedIn = false;
-        showNotice("Your sign-in session expired. Please sign in again.");
-        return;
-      }
-
-      if (!response.ok || !data.ok) {
-        throw new Error(data.error || "Could not load messages.");
-      }
-
-      messages = Array.isArray(data.messages) ? data.messages : [];
-      renderMessages();
-      clearNotice();
-    } catch (error) {
-      showNotice(error.message || "Could not load chat messages.");
-    }
-  }
-
-  // ---------------- SEND MESSAGE ----------------
-
-  async function sendMessage() {
-    if (!signedIn) {
-      showNotice("Please sign in before sending a message.");
-      return;
-    }
-
-    const body = $("feedback").value.trim();
-    const displayName = $("name").value.trim();
-
-    if (!body) {
-      showNotice("Write a message first.");
-      $("feedback").focus();
-      return;
-    }
-
-    if (body.length > 200) {
-      showNotice("Messages must be 200 characters or fewer.");
-      return;
-    }
-
-    $("sendBtn").disabled = true;
-    $("sendBtn").textContent = "Sending...";
-
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          body,
-          displayName: displayName || "Savnac User",
-          room: currentRoom()
-        })
-      });
-
-      const data = await response.json();
-
-      if (response.status === 401) {
-        signedIn = false;
-        throw new Error("Please sign in again to send messages.");
-      }
-
-      if (!response.ok || !data.ok) {
-        throw new Error(data.error || "Could not send message.");
-      }
-
-      $("feedback").value = "";
-      clearNotice();
-
-      // Socket.IO normally adds it instantly. This also covers a disconnected socket.
-      if (!socket || !socket.connected) {
-        addMessage(data.message);
-      }
-    } catch (error) {
-      showNotice(error.message || "Could not send your message.");
-    } finally {
-      $("sendBtn").disabled = false;
-      $("sendBtn").textContent = "Send message";
-    }
-  }
-
-  // ---------------- SWITCH ROOMS ----------------
-
-  async function switchRoom(makePrivate) {
-    if (!signedIn) {
-      showNotice("Please sign in before opening chat rooms.");
-      return;
-    }
-
-    privateRoom = Boolean(makePrivate);
-    messages = [];
-    updateRoomUI();
-    renderMessages();
-    clearNotice();
-
-    if (socket && socket.connected) {
-      if (privateRoom) {
-        socket.emit("joinPrivate");
-      } else {
-        socket.emit("leavePrivate");
-      }
-    }
-
-    await loadMessages();
-  }
-
-  $("publicRoomBtn").addEventListener("click", () => switchRoom(false));
-  $("privateBtn").addEventListener("click", () => switchRoom(true));
-
-  // ---------------- DELETE ALL MESSAGES ----------------
-
-  async function deleteAllMessages() {
-    if (!signedIn) {
-      showNotice("Please sign in before deleting messages.");
-      return;
-    }
-
-    const room = currentRoom();
-    const roomName = privateRoom ? "Private Chat" : "Public Chat";
-
-    if (!window.confirm(`Delete every message in ${roomName}? This cannot be undone.`)) {
-      return;
-    }
-
-    $("deleteAllBtn").disabled = true;
-    $("deleteAllBtn").textContent = "Deleting...";
-
-    try {
-      const response = await fetch("/api/chat/clear", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ room })
-      });
-
-      const data = await response.json();
-
-      if (response.status === 401) {
-        signedIn = false;
-        throw new Error("Please sign in again before deleting messages.");
-      }
-
-      if (!response.ok || !data.ok) {
-        throw new Error(data.error || "Could not delete messages.");
-      }
-
-      messages = [];
-      renderMessages();
-      clearNotice();
-    } catch (error) {
-      showNotice(error.message || "Could not delete messages.");
-    } finally {
-      $("deleteAllBtn").disabled = false;
-      $("deleteAllBtn").textContent = "Delete All";
-    }
-  }
-
-  $("deleteAllBtn").addEventListener("click", deleteAllMessages);
-
-  // ---------------- HOME BUTTON ----------------
-
-  $("homeBtn").addEventListener("click", () => {
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage(
-        "SAVNAC_GO_HOME",
-        window.location.origin
-      );
-    } else {
-      window.location.href = "/";
-    }
-  });
-
-  // ---------------- SOCKET CONNECTION ----------------
-
-  function connectSocket() {
-    if (!signedIn || typeof io !== "function") {
-      setConnection("Chat connection unavailable");
-      return;
-    }
-
-    socket = io({
-      withCredentials: true,
-      reconnection: true,
-      reconnectionAttempts: 10,
-      reconnectionDelay: 1000
-    });
-
-    socket.on("connect", () => {
-      setConnection("Connected");
-      clearNotice();
-
-      if (privateRoom) {
-        socket.emit("joinPrivate");
-      } else {
-        socket.emit("leavePrivate");
-      }
-    });
-
-    socket.on("disconnect", () => {
-      setConnection("Reconnecting...");
-    });
-
-    socket.on("connect_error", (error) => {
-      setConnection("Connection error");
-      showNotice(error.message || "Could not connect to live chat.");
-    });
-
-    socket.on("chatMessage", (message) => {
-      addMessage(message);
-    });
-
-    socket.on("chatCleared", (data) => {
-      if (data && data.room === currentRoom()) {
-        messages = [];
-        renderMessages();
-      }
-    });
-  }
-
-  // ---------------- START ----------------
-
-  async function startChat() {
     const savedName = localStorage.getItem(STORAGE_NAME);
 
     if (savedName) {
-      $("name").value = savedName;
+        nameInput.value = savedName;
+    } else if (user.display_name || user.displayName) {
+        nameInput.value = user.display_name || user.displayName;
+    } else if (user.email) {
+        nameInput.value = user.email.split("@")[0];
     }
 
-    $("name").addEventListener("input", () => {
-      localStorage.setItem(STORAGE_NAME, $("name").value.slice(0, 30));
+    return true;
+}
+
+async function loadFeedback() {
+    if (loading) return;
+
+    loading = true;
+
+    try {
+        const data = await apiRequest(
+            API + "?room=" + encodeURIComponent(currentRoom())
+        );
+
+        messages = normalizeMessages(data);
+        renderMessages();
+
+    } catch (error) {
+        showEmpty(error.message || "Could not load messages.");
+        showNotice(error.message || "Could not load messages.", true);
+    } finally {
+        loading = false;
+    }
+}
+
+async function sendMessage() {
+    const displayName = nameInput.value.trim();
+    const body = feedbackInput.value.trim();
+
+    if (!displayName) {
+        showNotice("Please enter a display name.", true);
+        nameInput.focus();
+        return;
+    }
+
+    if (!body) {
+        showNotice("Please write a message first.", true);
+        feedbackInput.focus();
+        return;
+    }
+
+    if (body.length > 200) {
+        showNotice("Messages must be 200 characters or less.", true);
+        return;
+    }
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Sending...";
+
+    try {
+        localStorage.setItem(STORAGE_NAME, displayName);
+
+        const data = await apiRequest(API, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                body,
+                displayName,
+                room: currentRoom()
+            })
+        });
+
+        const sentMessage = data.message || data;
+
+        if (sentMessage && getMessageBody(sentMessage)) {
+            addMessage(sentMessage);
+        }
+
+        feedbackInput.value = "";
+        showNotice("Message sent!");
+
+        if (!socket || !socket.connected) {
+            await loadFeedback();
+        }
+
+    } catch (error) {
+        showNotice(error.message || "Could not send your message.", true);
+    } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send Message";
+    }
+}
+
+async function switchRoom() {
+    privateBtn.disabled = true;
+
+    privateRoom = !privateRoom;
+    updateTheme();
+
+    messages = [];
+    showEmpty("Loading messages...");
+
+    if (socket && socket.connected) {
+        if (privateRoom) {
+            socket.emit("joinPrivate");
+        } else {
+            socket.emit("leavePrivate");
+        }
+    }
+
+    await loadFeedback();
+
+    privateBtn.disabled = false;
+}
+
+async function deleteAllMessages() {
+    const room = currentRoom();
+    const roomName = privateRoom ? "private chat" : "public chat";
+
+    const confirmed = window.confirm(
+        "Are you sure you want to delete ALL messages in the " +
+        roomName +
+        "? This cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    deleteAllBtn.disabled = true;
+    deleteAllBtn.textContent = "Deleting...";
+
+    try {
+        await apiRequest("/api/chat/clear", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ room })
+        });
+
+        messages = [];
+        renderMessages();
+
+        showNotice("All messages in this room were deleted.");
+
+    } catch (error) {
+        showNotice(error.message || "Could not delete messages.", true);
+    } finally {
+        deleteAllBtn.disabled = false;
+        deleteAllBtn.textContent = "Delete All";
+    }
+}
+
+function goHome() {
+    // Ask the parent Savnac browser to return to its home screen.
+    try {
+        if (window.parent && window.parent !== window) {
+            window.parent.postMessage("SAVNAC_GO_HOME", window.location.origin);
+            return;
+        }
+    } catch (error) {}
+
+    window.location.href = "index.html";
+}
+
+function connectSocket() {
+    if (typeof io !== "function") {
+        showNotice("Live chat connection is unavailable.", true);
+        return;
+    }
+
+    socket = io({
+        withCredentials: true
     });
 
-    $("sendBtn").addEventListener("click", sendMessage);
+    socket.on("connect", () => {
+        if (privateRoom) {
+            socket.emit("joinPrivate");
+        } else {
+            socket.emit("leavePrivate");
+        }
+    });
 
-    $("feedback").addEventListener("keydown", (event) => {
-      if (event.key === "Enter" && !event.shiftKey) {
+    socket.on("chatMessage", message => {
+        if (!message) return;
+
+        const messageRoom = message.room ||
+            (message.private ? "private" : "public");
+
+        if (messageRoom !== currentRoom()) return;
+
+        addMessage(message);
+    });
+
+    socket.on("chatCleared", data => {
+        if (!data) return;
+
+        if (data.room === currentRoom()) {
+            messages = [];
+            renderMessages();
+            showNotice("Messages were cleared.");
+        }
+    });
+
+    socket.on("connect_error", () => {
+        showNotice("Live connection interrupted. Reconnecting...", true);
+    });
+}
+
+sendBtn.addEventListener("click", sendMessage);
+
+feedbackInput.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
         sendMessage();
-      }
-    });
+    }
+});
 
-    updateRoomUI();
+privateBtn.addEventListener("click", switchRoom);
 
-    signedIn = await checkAccount();
+deleteAllBtn.addEventListener("click", deleteAllMessages);
+
+homeBtn.addEventListener("click", goHome);
+
+nameInput.addEventListener("change", () => {
+    localStorage.setItem(STORAGE_NAME, nameInput.value.trim());
+});
+
+async function initializeChat() {
+    watchParentBackground();
+    updateTheme();
+
+    const signedIn = await checkAccount();
 
     if (!signedIn) return;
 
-    await loadMessages();
     connectSocket();
-  }
+    await loadFeedback();
+}
 
-  startChat();
-})();
+initializeChat();
 </script>
+
 </body>
 </html>
