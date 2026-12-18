@@ -412,7 +412,6 @@ function applySavedBackground() {
   ];
 
   try {
-    // The iframe and main Savnac page are same-origin.
     const parentWindow = window.parent;
 
     if (parentWindow && parentWindow !== window) {
@@ -431,7 +430,6 @@ function applySavedBackground() {
       }
     }
 
-    // Fallback for when chat.html is opened directly.
     const settings = JSON.parse(
       localStorage.getItem(SETTINGS_STORAGE_KEY) || "{}"
     );
@@ -458,6 +456,7 @@ function applySavedBackground() {
       '--savnac-background-image',
       fallbackImages[chatBody.dataset.background] || fallbackImages.aurora
     );
+
     chatBody.style.setProperty('--savnac-background-color', '#07070b');
 
   } catch (error) {
@@ -465,7 +464,6 @@ function applySavedBackground() {
   }
 }
 
-/* Refresh the copied background when the parent changes it. */
 function watchParentBackground() {
   try {
     const workspace = window.parent.document.querySelector('.workspace');
@@ -481,7 +479,6 @@ function watchParentBackground() {
       attributeFilter:['class','style','data-background']
     });
 
-    // Also check periodically in case the setting changes through CSS.
     setInterval(applySavedBackground, 1500);
 
   } catch (error) {
@@ -516,6 +513,37 @@ function showNotice(message) {
   feedbackList.appendChild(notice);
 }
 
+/* Normalize messages from the server before displaying them. */
+function normalizeMessage(message) {
+  return {
+    id: message.id,
+    name:
+      message.name ||
+      message.display_name ||
+      message.displayName ||
+      message.username ||
+      message.email?.split('@')[0] ||
+      'User',
+    feedback:
+      message.feedback ||
+      message.body ||
+      message.message ||
+      '',
+    time: message.time || (
+      message.created_at
+        ? new Date(message.created_at).toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit'
+          })
+        : ''
+    ),
+    private:
+      typeof message.private === 'boolean'
+        ? message.private
+        : message.room === 'private'
+  };
+}
+
 function renderMessages() {
   feedbackList.replaceChildren();
 
@@ -540,7 +568,9 @@ function renderMessages() {
     return;
   }
 
-  messages.forEach(message => {
+  messages.forEach(rawMessage => {
+    const message = normalizeMessage(rawMessage);
+
     const li = document.createElement('li');
     li.className = 'message break-words';
 
@@ -550,7 +580,7 @@ function renderMessages() {
     const name = document.createElement('span');
     name.className = 'message-name font-bold text-sm transition-colors';
     name.style.color = privateRoom ? 'var(--gold)' : 'var(--accent)';
-    name.textContent = maskBadWords(message.name || 'User');
+    name.textContent = maskBadWords(message.name);
 
     const time = document.createElement('span');
     time.className = 'text-xs text-gray-500 shrink-0';
@@ -558,7 +588,7 @@ function renderMessages() {
 
     const body = document.createElement('div');
     body.className = 'whitespace-pre-wrap text-sm leading-relaxed text-gray-200';
-    body.textContent = maskBadWords(message.feedback || message.body || '');
+    body.textContent = maskBadWords(message.feedback);
 
     header.append(name, time);
     li.append(header, body);
@@ -596,7 +626,10 @@ async function loadFeedback() {
       throw new Error(data.error || 'Could not load chat.');
     }
 
-    messages = Array.isArray(data.messages) ? data.messages : [];
+    messages = Array.isArray(data.messages)
+      ? data.messages.map(normalizeMessage)
+      : [];
+
     renderMessages();
 
     return true;
@@ -660,11 +693,15 @@ async function sendMessage() {
     feedbackInput.value = '';
 
     if (data.message) {
-      if (!messages.some(item => String(item.id) === String(data.message.id))) {
-        messages.push(data.message);
+      const newMessage = normalizeMessage(data.message);
+
+      if (!messages.some(item =>
+        String(item.id) === String(newMessage.id)
+      )) {
+        messages.push(newMessage);
       }
 
-      if (messages.length > 100) messages.shift();
+      if (messages.length > 150) messages.shift();
 
       renderMessages();
     } else {
@@ -747,26 +784,31 @@ privateBtn.addEventListener('click', async () => {
   }
 });
 
-/* DELETE ALL: this matches the DELETE /api/chat route in server.js. */
+/* DELETE ALL */
 deleteAllBtn.addEventListener('click', async () => {
   if (deleteAllBtn.disabled) return;
 
   const room = privateRoom ? 'private' : 'public';
   const roomName = privateRoom ? 'private chat' : 'public chat';
 
-  if (!confirm('Are you sure you want to delete every message in the ' + roomName + '?')) {
+  if (!confirm(
+    'Are you sure you want to delete every message in the ' +
+    roomName + '?'
+  )) {
     return;
   }
 
   deleteAllBtn.disabled = true;
 
   try {
-    const response = await fetch('/api/chat', {
-      method: 'DELETE',
-      credentials: 'same-origin',
-      cache: 'no-store',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ room })
+    const response = await fetch('/api/chat/clear', {
+      method:'POST',
+      credentials:'same-origin',
+      cache:'no-store',
+      headers:{
+        'Content-Type':'application/json'
+      },
+      body:JSON.stringify({ room })
     });
 
     const data = await readResponse(response);
@@ -777,12 +819,16 @@ deleteAllBtn.addEventListener('click', async () => {
     }
 
     if (!response.ok) {
-      throw new Error(data.error || `Could not delete messages (HTTP ${response.status}).`);
+      throw new Error(
+        data.error || `Could not delete messages (HTTP ${response.status}).`
+      );
     }
 
     messages = [];
     renderMessages();
+
     alert('Messages deleted successfully.');
+
   } catch (error) {
     alert(error.message || 'Could not connect to the chat server.');
   } finally {
@@ -790,7 +836,7 @@ deleteAllBtn.addEventListener('click', async () => {
   }
 });
 
-/* HOME: send the exact message shape expected by index.html. */
+/* HOME */
 document.getElementById('homeBtn').addEventListener('click', () => {
   if (window.parent && window.parent !== window) {
     window.parent.postMessage(
@@ -824,7 +870,10 @@ async function startChat() {
     }
 
     const savedName = localStorage.getItem(NAME_STORAGE_KEY);
-    nameInput.value = savedName || (data.user.email || '').split('@')[0];
+
+    nameInput.value =
+      savedName ||
+      (data.user.email || '').split('@')[0];
 
     await loadFeedback();
 
@@ -843,12 +892,16 @@ async function startChat() {
       }
     });
 
-    socket.on('chatMessage', message => {
+    socket.on('chatMessage', rawMessage => {
+      const message = normalizeMessage(rawMessage);
+
       if (message.private === privateRoom) {
-        if (!messages.some(item => String(item.id) === String(message.id))) {
+        if (!messages.some(item =>
+          String(item.id) === String(message.id)
+        )) {
           messages.push(message);
 
-          if (messages.length > 100) messages.shift();
+          if (messages.length > 150) messages.shift();
 
           renderMessages();
         }
