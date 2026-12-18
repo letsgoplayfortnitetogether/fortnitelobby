@@ -22,6 +22,7 @@ const io = new Server(server, {
 
 const PORT = process.env.PORT || 3000;
 const DATABASE_URL = process.env.DATABASE_URL;
+const ADMIN_PASSWORD = process.env.SAVNAC_ADMIN_PASSWORD;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -36,7 +37,6 @@ app.use(helmet({
 
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
-
 app.use(express.static(PUBLIC_DIR));
 
 app.get("/", (req, res) => {
@@ -57,7 +57,7 @@ const pool = DATABASE_URL
 function databaseRequired(req, res, next) {
   if (!pool) {
     return res.status(503).json({
-      error: "Database is not configured. Add DATABASE_URL in Render environment variables."
+      error: "Database is not configured."
     });
   }
 
@@ -66,7 +66,7 @@ function databaseRequired(req, res, next) {
 
 async function initializeDatabase() {
   if (!pool) {
-    console.error("DATABASE_URL is missing. Account and chat APIs will be unavailable.");
+    console.error("DATABASE_URL is missing.");
     return;
   }
 
@@ -109,13 +109,60 @@ async function initializeDatabase() {
     ON savnac_sessions(expires_at)
   `);
 
+  // Admin sessions
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS savnac_admin_sessions (
+      token_hash TEXT PRIMARY KEY,
+      expires_at TIMESTAMPTZ NOT NULL
+    )
+  `);
+
+  // Login activity
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS savnac_login_activity (
+      id BIGSERIAL PRIMARY KEY,
+      user_id INTEGER REFERENCES savnac_users(id) ON DELETE SET NULL,
+      email TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+
+  await pool.query(`
+    CREATE INDEX IF NOT EXISTS savnac_login_activity_created_idx
+    ON savnac_login_activity(created_at DESC)
+  `);
+
+  // Announcements
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS savnac_announcements (
+      id BIGSERIAL PRIMARY KEY,
+      title TEXT NOT NULL,
+      message TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+
+  // Games
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS savnac_games (
+      id BIGSERIAL PRIMARY KEY,
+      name TEXT NOT NULL,
+      url TEXT NOT NULL,
+      category TEXT NOT NULL DEFAULT 'Other',
+      image TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+
   console.log("Savnac database tables are ready.");
 }
 
-// -------------------- AUTHENTICATION HELPERS --------------------
+// -------------------- AUTH HELPERS --------------------
 
 function hashToken(token) {
-  return crypto.createHash("sha256").update(token).digest("hex");
+  return crypto.createHash("sha256")
+    .update(token)
+    .digest("hex");
 }
 
 function makePasswordHash(password) {
@@ -150,35 +197,49 @@ function getCookie(req, name) {
     const value = trimmed.slice(index + 1);
 
     if (key === name) {
-      return decodeURIComponent(value);
+      try {
+        return decodeURIComponent(value);
+      } catch {
+        return null;
+      }
     }
   }
 
   return null;
 }
 
-function setSessionCookie(res, token) {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+function setCookie(res, name, token, maxAge) {
+  const secure = process.env.NODE_ENV === "production"
+    ? "; Secure"
+    : "";
 
   res.setHeader(
     "Set-Cookie",
-    `savnac_session=${encodeURIComponent(token)}; HttpOnly; Path=/; SameSite=Lax; Max-Age=2592000${secure}`
+    `${name}=${encodeURIComponent(token)}; HttpOnly; Path=/; SameSite=Strict; Max-Age=${maxAge}${secure}`
   );
 }
 
-function clearSessionCookie(res) {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+function clearCookie(res, name) {
+  const secure = process.env.NODE_ENV === "production"
+    ? "; Secure"
+    : "";
 
   res.setHeader(
     "Set-Cookie",
-    `savnac_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0${secure}`
+    `${name}=; HttpOnly; Path=/; SameSite=Strict; Max-Age=0${secure}`
   );
+}
+
+function setSessionCookie(res, token) {
+  setCookie(res, "savnac_session", token, 2592000);
+}
+
+function clearSessionCookie(res) {
+  clearCookie(res, "savnac_session");
 }
 
 async function getUserFromToken(token) {
   if (!pool || !token) return null;
-
-  const tokenHash = hashToken(token);
 
   const result = await pool.query(
     `SELECT u.id, u.email
@@ -187,7 +248,7 @@ async function getUserFromToken(token) {
      WHERE s.token_hash = $1
        AND s.expires_at > NOW()
      LIMIT 1`,
-    [tokenHash]
+    [hashToken(token)]
   );
 
   return result.rows[0] || null;
@@ -200,7 +261,7 @@ async function requireUser(req, res, next) {
 
     if (!user) {
       return res.status(401).json({
-        error: "Please sign in to use Savnac Chat."
+        error: "Please sign in to use Savnac."
       });
     }
 
@@ -215,6 +276,154 @@ async function requireUser(req, res, next) {
     });
   }
 }
+
+// -------------------- ADMIN AUTHENTICATION --------------------
+
+const adminLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 8,
+  standardHeaders: "draft-8",
+  legacyHeaders: false
+});
+
+async function requireAdmin(req, res, next) {
+  try {
+    const token = getCookie(req, "savnac_admin_session");
+
+    if (!token || !pool) {
+      return res.status(401).json({
+        error: "Admin authentication required."
+      });
+    }
+
+    const result = await pool.query(
+      `SELECT token_hash
+       FROM savnac_admin_sessions
+       WHERE token_hash = $1
+         AND expires_at > NOW()
+       LIMIT 1`,
+      [hashToken(token)]
+    );
+
+    if (!result.rows.length) {
+      clearCookie(res, "savnac_admin_session");
+
+      return res.status(401).json({
+        error: "Admin session expired. Please sign in again."
+      });
+    }
+
+    next();
+
+  } catch (error) {
+    console.error("Admin authentication error:", error.message);
+
+    res.status(500).json({
+      error: "Could not verify admin session."
+    });
+  }
+}
+
+// Admin login
+app.post(
+  "/api/admin/login",
+  databaseRequired,
+  adminLimiter,
+  async (req, res) => {
+    try {
+      if (!ADMIN_PASSWORD) {
+        return res.status(503).json({
+          error: "SAVNAC_ADMIN_PASSWORD is not configured in Render."
+        });
+      }
+
+      const password = String(req.body.password || "");
+
+      const supplied = Buffer.from(password);
+      const expected = Buffer.from(ADMIN_PASSWORD);
+
+      const valid =
+        supplied.length === expected.length &&
+        crypto.timingSafeEqual(supplied, expected);
+
+      if (!valid) {
+        return res.status(401).json({
+          error: "Incorrect admin password."
+        });
+      }
+
+      const token = crypto.randomBytes(48).toString("hex");
+
+      await pool.query(
+        `INSERT INTO savnac_admin_sessions(token_hash, expires_at)
+         VALUES($1, NOW() + INTERVAL '8 hours')`,
+        [hashToken(token)]
+      );
+
+      setCookie(
+        res,
+        "savnac_admin_session",
+        token,
+        28800
+      );
+
+      res.json({
+        ok: true,
+        message: "Admin login successful."
+      });
+
+    } catch (error) {
+      console.error("Admin login failed:", error.message);
+
+      res.status(500).json({
+        error: "Could not sign in."
+      });
+    }
+  }
+);
+
+// Check admin session
+app.get(
+  "/api/admin/me",
+  databaseRequired,
+  requireAdmin,
+  (req, res) => {
+    res.json({
+      ok: true,
+      admin: true
+    });
+  }
+);
+
+// Admin logout
+app.post(
+  "/api/admin/logout",
+  databaseRequired,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      const token = getCookie(req, "savnac_admin_session");
+
+      if (token) {
+        await pool.query(
+          "DELETE FROM savnac_admin_sessions WHERE token_hash = $1",
+          [hashToken(token)]
+        );
+      }
+
+      clearCookie(res, "savnac_admin_session");
+
+      res.json({ ok: true });
+
+    } catch (error) {
+      console.error("Admin logout failed:", error.message);
+
+      res.status(500).json({
+        error: "Could not sign out."
+      });
+    }
+  }
+);
 
 // -------------------- RATE LIMITING --------------------
 
@@ -240,7 +449,10 @@ app.post(
   authLimiter,
   async (req, res) => {
     try {
-      const email = String(req.body.email || "").trim().toLowerCase();
+      const email = String(req.body.email || "")
+        .trim()
+        .toLowerCase();
+
       const password = String(req.body.password || "");
 
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -265,6 +477,13 @@ app.post(
       );
 
       const user = result.rows[0];
+
+      await pool.query(
+        `INSERT INTO savnac_login_activity(user_id, email)
+         VALUES($1, $2)`,
+        [user.id, user.email]
+      );
+
       const token = crypto.randomBytes(32).toString("hex");
 
       await pool.query(
@@ -302,7 +521,10 @@ app.post(
   authLimiter,
   async (req, res) => {
     try {
-      const email = String(req.body.email || "").trim().toLowerCase();
+      const email = String(req.body.email || "")
+        .trim()
+        .toLowerCase();
+
       const password = String(req.body.password || "");
 
       const result = await pool.query(
@@ -320,6 +542,12 @@ app.post(
           error: "Incorrect email or password."
         });
       }
+
+      await pool.query(
+        `INSERT INTO savnac_login_activity(user_id, email)
+         VALUES($1, $2)`,
+        [user.id, user.email]
+      );
 
       const token = crypto.randomBytes(32).toString("hex");
 
@@ -402,11 +630,13 @@ function formatMessage(message) {
       message.display_name ||
       message.email?.split("@")[0] ||
       "User",
+    email: message.email,
     feedback: message.body,
     time: new Date(message.created_at).toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit"
     }),
+    createdAt: message.created_at,
     private: message.room === "private"
   };
 }
@@ -430,13 +660,9 @@ app.get(
         [room]
       );
 
-      const messages = result.rows
-        .reverse()
-        .map(formatMessage);
-
       res.json({
         ok: true,
-        messages
+        messages: result.rows.reverse().map(formatMessage)
       });
 
     } catch (error) {
@@ -470,21 +696,9 @@ app.post(
 
       const room = cleanRoom(req.body.room);
 
-      if (!body) {
+      if (!body || body.length > 200 || !displayName) {
         return res.status(400).json({
-          error: "Write a message first."
-        });
-      }
-
-      if (body.length > 200) {
-        return res.status(400).json({
-          error: "Messages must be 200 characters or fewer."
-        });
-      }
-
-      if (!displayName) {
-        return res.status(400).json({
-          error: "Enter a chat name."
+          error: "Check your message and display name."
         });
       }
 
@@ -496,7 +710,7 @@ app.post(
         [
           req.user.id,
           req.user.email,
-          displayName || "Savnac User",
+          displayName,
           body,
           room
         ]
@@ -504,7 +718,6 @@ app.post(
 
       const message = formatMessage(result.rows[0]);
 
-      // Send the new message to everyone in the correct room.
       io.to(room).emit("chatMessage", message);
 
       res.json({
@@ -522,7 +735,7 @@ app.post(
   }
 );
 
-// -------------------- DELETE CHAT MESSAGES --------------------
+// -------------------- CLEAR CHAT --------------------
 
 async function clearChatRoom(room) {
   await pool.query(
@@ -530,7 +743,6 @@ async function clearChatRoom(room) {
     [room]
   );
 
-  // Tell every connected user in this room to clear their display.
   io.to(room).emit("chatCleared", { room });
 }
 
@@ -544,10 +756,7 @@ app.post(
 
       await clearChatRoom(room);
 
-      res.json({
-        ok: true,
-        room
-      });
+      res.json({ ok: true, room });
 
     } catch (error) {
       console.error("Clearing chat failed:", error.message);
@@ -559,11 +768,212 @@ app.post(
   }
 );
 
-// Compatibility with pages using DELETE /api/chat.
 app.delete(
   "/api/chat",
   databaseRequired,
   requireUser,
+  async (req, res) => {
+    try {
+      const room = cleanRoom(req.body.room);
+
+      await clearChatRoom(room);
+
+      res.json({ ok: true, room });
+
+    } catch (error) {
+      console.error("Deleting chat messages failed:", error.message);
+
+      res.status(500).json({
+        error: "Could not delete messages."
+      });
+    }
+  }
+);
+
+// -------------------- ADMIN DASHBOARD API --------------------
+
+// Overview statistics
+app.get(
+  "/api/admin/stats",
+  databaseRequired,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      const [users, logins, messages, announcements, games] =
+        await Promise.all([
+          pool.query("SELECT COUNT(*) FROM savnac_users"),
+          pool.query("SELECT COUNT(*) FROM savnac_login_activity"),
+          pool.query("SELECT COUNT(*) FROM savnac_messages"),
+          pool.query("SELECT COUNT(*) FROM savnac_announcements"),
+          pool.query("SELECT COUNT(*) FROM savnac_games")
+        ]);
+
+      const unique = await pool.query(
+        "SELECT COUNT(DISTINCT email) FROM savnac_login_activity"
+      );
+
+      res.json({
+        ok: true,
+        users: Number(users.rows[0].count),
+        logins: Number(logins.rows[0].count),
+        messages: Number(messages.rows[0].count),
+        announcements: Number(announcements.rows[0].count),
+        games: Number(games.rows[0].count),
+        uniqueAccounts: Number(unique.rows[0].count)
+      });
+
+    } catch (error) {
+      console.error("Admin stats failed:", error.message);
+
+      res.status(500).json({
+        error: "Could not load statistics."
+      });
+    }
+  }
+);
+
+// Registered accounts
+app.get(
+  "/api/admin/users",
+  databaseRequired,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      const result = await pool.query(
+        `SELECT id, email, created_at
+         FROM savnac_users
+         ORDER BY created_at DESC
+         LIMIT 500`
+      );
+
+      res.json({
+        ok: true,
+        users: result.rows
+      });
+
+    } catch (error) {
+      console.error("Admin users failed:", error.message);
+
+      res.status(500).json({
+        error: "Could not load accounts."
+      });
+    }
+  }
+);
+
+// Login history
+app.get(
+  "/api/admin/activity",
+  databaseRequired,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      const result = await pool.query(
+        `SELECT id, user_id, email, created_at
+         FROM savnac_login_activity
+         ORDER BY created_at DESC
+         LIMIT 200`
+      );
+
+      res.json({
+        ok: true,
+        activity: result.rows
+      });
+
+    } catch (error) {
+      console.error("Admin activity failed:", error.message);
+
+      res.status(500).json({
+        error: "Could not load activity."
+      });
+    }
+  }
+);
+
+// View chat messages
+app.get(
+  "/api/admin/chat",
+  databaseRequired,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      const room = cleanRoom(req.query.room);
+
+      const result = await pool.query(
+        `SELECT id, user_id, email, display_name, body, room, created_at
+         FROM savnac_messages
+         WHERE room = $1
+         ORDER BY created_at DESC
+         LIMIT 200`,
+        [room]
+      );
+
+      res.json({
+        ok: true,
+        messages: result.rows
+      });
+
+    } catch (error) {
+      console.error("Admin chat failed:", error.message);
+
+      res.status(500).json({
+        error: "Could not load chat messages."
+      });
+    }
+  }
+);
+
+// Delete one message
+app.delete(
+  "/api/admin/chat/:id",
+  databaseRequired,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      const id = req.params.id;
+
+      if (!/^\d+$/.test(id)) {
+        return res.status(400).json({
+          error: "Invalid message ID."
+        });
+      }
+
+      const result = await pool.query(
+        `DELETE FROM savnac_messages
+         WHERE id = $1
+         RETURNING id, room`,
+        [id]
+      );
+
+      if (!result.rowCount) {
+        return res.status(404).json({
+          error: "Message not found."
+        });
+      }
+
+      const message = result.rows[0];
+
+      io.to(message.room).emit("chatMessageDeleted", {
+        id: message.id
+      });
+
+      res.json({ ok: true });
+
+    } catch (error) {
+      console.error("Admin message deletion failed:", error.message);
+
+      res.status(500).json({
+        error: "Could not delete message."
+      });
+    }
+  }
+);
+
+// Admin-only clear all messages in a room
+app.delete(
+  "/api/admin/chat",
+  databaseRequired,
+  requireAdmin,
   async (req, res) => {
     try {
       const room = cleanRoom(req.body.room);
@@ -576,82 +986,300 @@ app.delete(
       });
 
     } catch (error) {
-      console.error("Deleting chat messages failed:", error.message);
+      console.error("Admin chat clearing failed:", error.message);
 
       res.status(500).json({
-        error: "Could not delete messages."
+        error: "Could not clear chat."
       });
     }
   }
 );
 
-// -------------------- SOCKET.IO AUTHENTICATION --------------------
+// -------------------- ADMIN ANNOUNCEMENTS --------------------
 
-io.use(async (socket, next) => {
-  try {
-    const cookieHeader = socket.handshake.headers.cookie || "";
+app.get(
+  "/api/admin/announcements",
+  databaseRequired,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      const result = await pool.query(
+        `SELECT id, title, message, created_at
+         FROM savnac_announcements
+         ORDER BY created_at DESC
+         LIMIT 100`
+      );
 
-    const match = cookieHeader.match(
-      /(?:^|;\s*)savnac_session=([^;]+)/
-    );
+      res.json({
+        ok: true,
+        announcements: result.rows
+      });
 
-    const token = match
-      ? decodeURIComponent(match[1])
-      : null;
+    } catch (error) {
+      console.error("Loading announcements failed:", error.message);
 
-    const user = await getUserFromToken(token);
-
-    if (!user) {
-      return next(new Error("Please sign in to use chat."));
+      res.status(500).json({
+        error: "Could not load announcements."
+      });
     }
-
-    socket.user = user;
-
-    next();
-
-  } catch (error) {
-    console.error("Socket authentication failed:", error.message);
-
-    next(new Error("Could not authenticate chat connection."));
   }
-});
+);
 
-// -------------------- SOCKET.IO CHAT ROOMS --------------------
+app.post(
+  "/api/admin/announcements",
+  databaseRequired,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      const title = String(req.body.title || "").trim();
+      const message = String(req.body.message || "").trim();
 
-io.on("connection", (socket) => {
-  console.log("Chat user connected:", socket.user.email);
+      if (!title || !message || title.length > 120 || message.length > 2000) {
+        return res.status(400).json({
+          error: "Enter a title and message within the allowed lengths."
+        });
+      }
 
-  // Every connected user starts in public chat.
-  socket.join("public");
+      const result = await pool.query(
+        `INSERT INTO savnac_announcements(title, message)
+         VALUES($1, $2)
+         RETURNING id, title, message, created_at`,
+        [title, message]
+      );
 
-  // Explicitly join public chat.
-  socket.on("joinPublic", () => {
-    socket.leave("private");
-    socket.join("public");
+      io.emit("announcementUpdated");
 
-    socket.emit("publicJoined");
-  });
+      res.json({
+        ok: true,
+        announcement: result.rows[0]
+      });
 
-  // Any authenticated user can join private chat.
-  socket.on("joinPrivate", () => {
-    socket.leave("public");
-    socket.join("private");
+    } catch (error) {
+      console.error("Creating announcement failed:", error.message);
 
-    socket.emit("privateJoined");
-  });
+      res.status(500).json({
+        error: "Could not create announcement."
+      });
+    }
+  }
+);
 
-  // Return to public chat.
-  socket.on("leavePrivate", () => {
-    socket.leave("private");
-    socket.join("public");
+app.delete(
+  "/api/admin/announcements/:id",
+  databaseRequired,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      if (!/^\d+$/.test(req.params.id)) {
+        return res.status(400).json({
+          error: "Invalid announcement ID."
+        });
+      }
 
-    socket.emit("publicJoined");
-  });
+      const result = await pool.query(
+        "DELETE FROM savnac_announcements WHERE id = $1",
+        [req.params.id]
+      );
 
-  socket.on("disconnect", () => {
-    console.log("Chat user disconnected:", socket.user.email);
-  });
-});
+      if (!result.rowCount) {
+        return res.status(404).json({
+          error: "Announcement not found."
+        });
+      }
+
+      io.emit("announcementUpdated");
+
+      res.json({ ok: true });
+
+    } catch (error) {
+      console.error("Deleting announcement failed:", error.message);
+
+      res.status(500).json({
+        error: "Could not delete announcement."
+      });
+    }
+  }
+);
+
+// Public announcements for the website
+app.get(
+  "/api/announcements",
+  databaseRequired,
+  async (req, res) => {
+    try {
+      const result = await pool.query(
+        `SELECT id, title, message, created_at
+         FROM savnac_announcements
+         ORDER BY created_at DESC
+         LIMIT 20`
+      );
+
+      res.json({
+        ok: true,
+        announcements: result.rows
+      });
+
+    } catch (error) {
+      res.status(500).json({
+        error: "Could not load announcements."
+      });
+    }
+  }
+);
+
+// -------------------- ADMIN GAMES --------------------
+
+app.get(
+  "/api/admin/games",
+  databaseRequired,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      const result = await pool.query(
+        `SELECT id, name, url, category, image, created_at
+         FROM savnac_games
+         ORDER BY created_at DESC`
+      );
+
+      res.json({
+        ok: true,
+        games: result.rows
+      });
+
+    } catch (error) {
+      console.error("Loading games failed:", error.message);
+
+      res.status(500).json({
+        error: "Could not load games."
+      });
+    }
+  }
+);
+
+app.post(
+  "/api/admin/games",
+  databaseRequired,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      const name = String(req.body.name || "").trim();
+      const url = String(req.body.url || "").trim();
+      const category = String(req.body.category || "Other").trim();
+      const image = String(req.body.image || "").trim();
+
+      if (!name || name.length > 100) {
+        return res.status(400).json({
+          error: "Enter a valid game name."
+        });
+      }
+
+      let parsed;
+
+      try {
+        parsed = new URL(url);
+        if (!["http:", "https:"].includes(parsed.protocol)) throw new Error();
+      } catch {
+        return res.status(400).json({
+          error: "Enter a valid game URL."
+        });
+      }
+
+      if (image) {
+        try {
+          const imageUrl = new URL(image);
+          if (!["http:", "https:"].includes(imageUrl.protocol)) throw new Error();
+        } catch {
+          return res.status(400).json({
+            error: "Enter a valid image URL."
+          });
+        }
+      }
+
+      const result = await pool.query(
+        `INSERT INTO savnac_games(name, url, category, image)
+         VALUES($1, $2, $3, $4)
+         RETURNING id, name, url, category, image, created_at`,
+        [name, parsed.href, category.slice(0, 50), image || null]
+      );
+
+      io.emit("gamesUpdated");
+
+      res.json({
+        ok: true,
+        game: result.rows[0]
+      });
+
+    } catch (error) {
+      console.error("Adding game failed:", error.message);
+
+      res.status(500).json({
+        error: "Could not add game."
+      });
+    }
+  }
+);
+
+app.delete(
+  "/api/admin/games/:id",
+  databaseRequired,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      if (!/^\d+$/.test(req.params.id)) {
+        return res.status(400).json({
+          error: "Invalid game ID."
+        });
+      }
+
+      const result = await pool.query(
+        "DELETE FROM savnac_games WHERE id = $1",
+        [req.params.id]
+      );
+
+      if (!result.rowCount) {
+        return res.status(404).json({
+          error: "Game not found."
+        });
+      }
+
+      io.emit("gamesUpdated");
+
+      res.json({ ok: true });
+
+    } catch (error) {
+      console.error("Deleting game failed:", error.message);
+
+      res.status(500).json({
+        error: "Could not delete game."
+      });
+    }
+  }
+);
+
+// Public games list
+app.get(
+  "/api/games",
+  databaseRequired,
+  async (req, res) => {
+    try {
+      const result = await pool.query(
+        `SELECT id, name, url, category, image
+         FROM savnac_games
+         ORDER BY created_at DESC`
+      );
+
+      res.json({
+        ok: true,
+        games: result.rows
+      });
+
+    } catch (error) {
+      res.status(500).json({
+        error: "Could not load games."
+      });
+    }
+  }
+);
 
 // -------------------- SEARCH PROXY --------------------
 
@@ -728,11 +1356,23 @@ app.get("/api/search", async (req, res) => {
 
 // -------------------- HEALTH CHECK --------------------
 
-app.get("/api/health", (req, res) => {
-  res.json({
-    ok: true,
+app.get("/api/health", async (req, res) => {
+  let databaseConnected = false;
+
+  if (pool) {
+    try {
+      await pool.query("SELECT 1");
+      databaseConnected = true;
+    } catch (error) {
+      console.error("Health database check failed:", error.message);
+    }
+  }
+
+  res.status(databaseConnected || !pool ? 200 : 503).json({
+    ok: databaseConnected || !pool,
     service: "Savnac Browser",
-    databaseConfigured: Boolean(pool)
+    databaseConfigured: Boolean(pool),
+    databaseConnected
   });
 });
 
