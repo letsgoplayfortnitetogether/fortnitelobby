@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,39 +22,22 @@
   --panel:rgba(12,15,25,.42);
   --border:rgba(255,255,255,.10);
 }
-
 * { box-sizing:border-box; }
-
 body {
-  margin:0;
-  min-height:100vh;
-  font-family:Inter,sans-serif;
-  color:white;
-  background:#07070b;
-  overflow-x:hidden;
-  position:relative;
-  transition:background .5s ease;
+  margin:0; min-height:100vh; font-family:Inter,sans-serif;
+  color:white; background:#07070b; overflow-x:hidden;
+  position:relative; transition:background .5s ease;
 }
-
 body::before {
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-2;
+  content:""; position:fixed; inset:0; z-index:-2;
   background-image:var(--savnac-background-image, none);
   background-color:var(--savnac-background-color, #07070b);
-  background-size:cover;
-  background-position:center;
+  background-size:cover; background-position:center;
   transition:background .5s ease;
 }
-
 body::after {
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  opacity:.4;
+  content:""; position:fixed; inset:0; z-index:-1;
+  pointer-events:none; opacity:.4;
   background-image:
     radial-gradient(1px 1px at 10% 20%,white 100%,transparent),
     radial-gradient(2px 2px at 30% 70%,#00ffd5 100%,transparent),
@@ -64,167 +48,89 @@ body::after {
     radial-gradient(2px 2px at 20% 85%,#00ffd5 100%,transparent);
   background-size:350px 350px;
 }
-
-body.private-mode::before {
-  filter:saturate(.85);
-}
-
+body.private-mode::before { filter:saturate(.85); }
 button,input,textarea { font-family:inherit; }
 button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
-
-.main-title {
-  letter-spacing:-2px;
-  text-shadow:0 0 30px rgba(0,255,213,.25);
-}
-
+.main-title { letter-spacing:-2px; text-shadow:0 0 30px rgba(0,255,213,.25); }
 .panel {
-  background:rgba(12,16,28,.43);
-  backdrop-filter:blur(24px);
+  background:rgba(12,16,28,.43); backdrop-filter:blur(24px);
   -webkit-backdrop-filter:blur(24px);
   border:1px solid rgba(255,255,255,.11);
   box-shadow:0 15px 60px rgba(0,0,0,.28);
-  border-radius:22px;
-  transition:border-color .3s,transform .3s;
+  border-radius:22px; transition:border-color .3s,transform .3s;
 }
-
 .panel:hover { border-color:rgba(0,255,213,.2); }
 .chat-panel { min-height:500px; }
-
 .message {
   background:rgba(255,255,255,.045);
   border:1px solid rgba(255,255,255,.08);
-  border-radius:15px;
-  padding:14px 16px;
-  animation:appear .3s ease both;
-  transition:.25s;
+  border-radius:15px; padding:14px 16px;
+  animation:appear .3s ease both; transition:.25s;
 }
-
 .message:hover {
   background:rgba(0,255,213,.055);
-  border-color:rgba(0,255,213,.2);
-  transform:translateY(-2px);
+  border-color:rgba(0,255,213,.2); transform:translateY(-2px);
 }
-
 @keyframes appear {
   from {opacity:0;transform:translateY(9px)}
   to {opacity:1;transform:translateY(0)}
 }
-
 .input-field {
-  background:rgba(0,0,0,.25);
-  border:1px solid rgba(255,255,255,.12);
-  color:white;
-  outline:none;
-  transition:.25s;
+  background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.12);
+  color:white; outline:none; transition:.25s;
 }
-
 .input-field::placeholder { color:#777f94; }
-
 .input-field:focus {
   border-color:var(--accent);
   box-shadow:0 0 0 3px rgba(0,255,213,.10),0 0 20px rgba(0,255,213,.08);
   background:rgba(0,0,0,.4);
 }
-
 .primary-button {
   background:linear-gradient(110deg,#00ffd5,#00bba8);
-  color:#041411 !important;
-  box-shadow:0 5px 25px rgba(0,255,213,.17);
+  color:#041411 !important; box-shadow:0 5px 25px rgba(0,255,213,.17);
   transition:.25s;
 }
-
 .primary-button:hover {
-  transform:translateY(-3px);
-  box-shadow:0 8px 35px rgba(0,255,213,.3);
+  transform:translateY(-3px); box-shadow:0 8px 35px rgba(0,255,213,.3);
   filter:brightness(1.1);
 }
-
-.primary-button:disabled,
-.secondary-button:disabled {
-  opacity:.5;
-  cursor:not-allowed;
-  transform:none;
+.primary-button:disabled,.secondary-button:disabled {
+  opacity:.5; cursor:not-allowed; transform:none;
 }
-
 .secondary-button { transition:.25s; }
-
-.secondary-button:hover {
-  transform:translateY(-2px);
-  filter:brightness(1.25);
-}
-
+.secondary-button:hover { transform:translateY(-2px); filter:brightness(1.25); }
 .primary-button:active,.secondary-button:active { transform:scale(.97); }
-
 .chat-header {
   background:linear-gradient(110deg,rgba(0,255,213,.19),rgba(113,48,212,.19));
-  border-bottom:1px solid rgba(255,255,255,.1);
-  color:white;
+  border-bottom:1px solid rgba(255,255,255,.1); color:white;
 }
-
 .private-mode .main-title {
-  color:var(--gold) !important;
-  text-shadow:0 0 30px rgba(224,184,79,.3);
+  color:var(--gold) !important; text-shadow:0 0 30px rgba(224,184,79,.3);
 }
-
 .private-mode .chat-header {
   background:linear-gradient(110deg,rgba(224,184,79,.2),rgba(113,48,212,.16)) !important;
 }
-
 .private-mode .primary-button {
   background:linear-gradient(110deg,#e0b84f,#b98b30) !important;
-  color:#171106 !important;
-  box-shadow:0 5px 25px rgba(224,184,79,.2);
+  color:#171106 !important; box-shadow:0 5px 25px rgba(224,184,79,.2);
 }
-
 .private-mode .message-name { color:var(--gold) !important; }
-
 .private-mode .message:hover {
-  background:rgba(224,184,79,.06);
-  border-color:rgba(224,184,79,.2);
+  background:rgba(224,184,79,.06); border-color:rgba(224,184,79,.2);
 }
-
 .private-mode .input-field:focus {
-  border-color:var(--gold);
-  box-shadow:0 0 0 3px rgba(224,184,79,.1);
+  border-color:var(--gold); box-shadow:0 0 0 3px rgba(224,184,79,.1);
 }
-
 .private-mode .online-dot { background:#e0b84f; }
-
 #feedbackList::-webkit-scrollbar { width:5px; }
-
-#feedbackList::-webkit-scrollbar-thumb {
-  background:rgba(0,255,213,.3);
-  border-radius:20px;
-}
-
+#feedbackList::-webkit-scrollbar-thumb { background:rgba(0,255,213,.3); border-radius:20px; }
 .empty-state { color:#8992a8; }
-
-.top-label {
-  background:rgba(0,255,213,.07);
-  border:1px solid rgba(0,255,213,.2);
-  color:#00ffd5;
-}
-
-.private-mode .top-label {
-  background:rgba(224,184,79,.08);
-  border-color:rgba(224,184,79,.25);
-  color:#e0b84f;
-}
-
-.status-message {
-  font-size:12px;
-  color:#fca5a5;
-  text-align:center;
-  padding:12px;
-}
-
+.top-label { background:rgba(0,255,213,.07); border:1px solid rgba(0,255,213,.2); color:#00ffd5; }
+.private-mode .top-label { background:rgba(224,184,79,.08); border-color:rgba(224,184,79,.25); color:#e0b84f; }
+.status-message { font-size:12px; color:#fca5a5; text-align:center; padding:12px; }
 @media(max-width:640px) {
   body { padding:14px !important; }
-  .main-title {
-    font-size:2.3rem;
-    margin-top:15px;
-    margin-bottom:15px;
-  }
+  .main-title { font-size:2.3rem; margin-top:15px; margin-bottom:15px; }
   .chat-panel { height:420px; min-height:420px; }
 }
 </style>
@@ -233,24 +139,16 @@ button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
 <body id="chatBody" class="min-h-screen flex flex-col items-center p-4">
 
 <div class="w-full max-w-5xl">
-
   <div class="text-center mb-8 mt-5">
     <div class="top-label inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-widest uppercase mb-5">
       <span class="online-dot w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
       SAVNAC COMMUNITY
     </div>
-
-    <h1 id="titleText" class="main-title text-4xl font-extrabold tracking-tight" style="color:var(--accent)">
-      Public Chat
-    </h1>
-
-    <p class="text-gray-400 text-sm mt-3">
-      Connect, chat, and share your thoughts.
-    </p>
+    <h1 id="titleText" class="main-title text-4xl font-extrabold tracking-tight" style="color:var(--accent)">Public Chat</h1>
+    <p class="text-gray-400 text-sm mt-3">Connect, chat, and share your thoughts.</p>
   </div>
 
   <div class="w-full flex flex-col lg:flex-row gap-5">
-
     <div class="panel chat-panel flex-1 overflow-hidden flex flex-col">
       <div id="chatTitleContainer" class="chat-header p-4 px-5 font-semibold text-lg flex items-center justify-between">
         <div class="flex items-center gap-3">
@@ -264,12 +162,10 @@ button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
             <p class="text-gray-400 text-xs font-medium">Community conversation</p>
           </div>
         </div>
-
         <div class="text-xs bg-white/10 border border-white/10 rounded-full px-3 py-1.5 text-gray-300">
           <span class="text-emerald-400">●</span> Live chat
         </div>
       </div>
-
       <ul id="feedbackList" class="flex-1 overflow-y-auto space-y-3 p-4 sm:p-5 text-gray-200"></ul>
     </div>
 
@@ -279,37 +175,22 @@ button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
         <p class="text-gray-400 text-xs mt-1">Share something with the community.</p>
       </div>
 
-      <label for="name" class="text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider">
-        Your chat name
-      </label>
+      <label for="name" class="text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider">Your chat name</label>
+      <input type="text" id="name" placeholder="Enter your chat name..." maxlength="30" autocomplete="nickname" class="input-field w-full p-3.5 mb-5 rounded-xl text-sm">
+      <p class="text-xs text-gray-500 -mt-3 mb-5">This is the name other people see.</p>
 
-      <input type="text" id="name" placeholder="Enter your chat name..."
-        maxlength="30" autocomplete="nickname"
-        class="input-field w-full p-3.5 mb-5 rounded-xl text-sm">
-
-      <p class="text-xs text-gray-500 -mt-3 mb-5">
-        This is the name other people see.
-      </p>
-
-      <label for="feedback" class="text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider">
-        Your message
-      </label>
-
-      <textarea id="feedback" placeholder="Write something..."
-        maxlength="200"
-        class="input-field w-full h-28 p-3.5 mb-5 rounded-xl text-sm resize-none"></textarea>
+      <label for="feedback" class="text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider">Your message</label>
+      <textarea id="feedback" placeholder="Write something..." maxlength="200" class="input-field w-full h-28 p-3.5 mb-5 rounded-xl text-sm resize-none"></textarea>
 
       <div class="flex flex-col space-y-3">
-        <button id="sendBtn"
-          class="primary-button group w-full py-3.5 px-4 rounded-xl font-bold flex items-center justify-center gap-2">
+        <button id="sendBtn" class="primary-button group w-full py-3.5 px-4 rounded-xl font-bold flex items-center justify-center gap-2">
           <span>Send Message</span>
           <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
           </svg>
         </button>
 
-        <button id="privateBtn"
-          class="secondary-button w-full py-3 px-4 rounded-xl font-semibold text-purple-300 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 flex items-center justify-center gap-2">
+        <button id="privateBtn" class="secondary-button w-full py-3 px-4 rounded-xl font-semibold text-purple-300 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 flex items-center justify-center gap-2">
           <svg id="lockIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
           </svg>
@@ -318,22 +199,17 @@ button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
       </div>
 
       <div class="border-t border-white/10 my-6"></div>
-
-      <div class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">
-        Quick actions
-      </div>
+      <div class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Quick actions</div>
 
       <div class="flex gap-3">
-        <button id="homeBtn"
-          class="secondary-button flex-1 py-3 px-3 rounded-xl font-medium text-gray-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/40 flex items-center justify-center gap-2 text-sm">
+        <button id="homeBtn" class="secondary-button flex-1 py-3 px-3 rounded-xl font-medium text-gray-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/40 flex items-center justify-center gap-2 text-sm">
           <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
           </svg>
           <span>Home</span>
         </button>
 
-        <button id="deleteAllBtn"
-          class="secondary-button flex-1 py-3 px-3 rounded-xl font-medium text-red-400 bg-red-500/10 hover:bg-red-600 hover:text-white border border-red-500/30 flex items-center justify-center gap-2 text-sm">
+        <button id="deleteAllBtn" class="secondary-button flex-1 py-3 px-3 rounded-xl font-medium text-red-400 bg-red-500/10 hover:bg-red-600 hover:text-white border border-red-500/30 flex items-center justify-center gap-2 text-sm">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
           </svg>
@@ -347,9 +223,7 @@ button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
     </div>
   </div>
 
-  <footer class="text-center text-gray-600 text-xs mt-8 mb-4">
-    Made for the Savnac community
-  </footer>
+  <footer class="text-center text-gray-600 text-xs mt-8 mb-4">Made for the Savnac community</footer>
 </div>
 
 <script>
@@ -364,13 +238,13 @@ const nameInput = document.getElementById('name');
 const feedbackInput = document.getElementById('feedback');
 
 let privateRoom = false;
-let privateCode = "";
+let privateCode = '';
 let messages = [];
 let socket = null;
-let lastChatError = "";
+let lastChatError = '';
 
-const NAME_STORAGE_KEY = "savnac_chat_display_name";
-const SETTINGS_STORAGE_KEY = "savnacSettings";
+const NAME_STORAGE_KEY = 'savnac_chat_display_name';
+const SETTINGS_STORAGE_KEY = 'savnacSettings';
 
 const badWordsList = [
   'nigga','nigger','dick','shit','ass','cum','fuck','penis',
@@ -380,7 +254,6 @@ const badWordsList = [
 
 function containsBadWords(text) {
   const lower = text.toLowerCase();
-
   return badWordsList.some(word =>
     new RegExp(`\\b${word}\\b`, 'i').test(lower) ||
     (['@ss','@$$','sh!t','sh1t','d!ck','f*ck'].includes(word) && lower.includes(word))
@@ -388,15 +261,10 @@ function containsBadWords(text) {
 }
 
 function maskBadWords(text) {
-  let masked = text;
-
+  let masked = String(text || '');
   for (const word of badWordsList) {
-    masked = masked.replace(
-      new RegExp(`\\b${word}\\b`, 'gi'),
-      match => '*'.repeat(match.length)
-    );
+    masked = masked.replace(new RegExp(`\\b${word}\\b`, 'gi'), match => '*'.repeat(match.length));
   }
-
   return masked;
 }
 
@@ -406,10 +274,7 @@ function readResponse(response) {
 
 /* SAVNAC BACKGROUND */
 function applySavedBackground() {
-  const allowed = [
-    "aurora","space","galaxy","ocean","neon",
-    "midnight","sunset","waves","teal-stars"
-  ];
+  const allowed = ["aurora","space","galaxy","ocean","neon","midnight","sunset","waves","teal-stars"];
 
   try {
     const parentWindow = window.parent;
@@ -430,35 +295,24 @@ function applySavedBackground() {
       }
     }
 
-    const settings = JSON.parse(
-      localStorage.getItem(SETTINGS_STORAGE_KEY) || "{}"
-    );
-
+    const settings = JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY) || "{}");
     const selected = settings.background || "aurora";
-
-    chatBody.dataset.background = allowed.includes(selected)
-      ? selected
-      : "aurora";
+    chatBody.dataset.background = allowed.includes(selected) ? selected : "aurora";
 
     const fallbackImages = {
-      aurora: 'radial-gradient(ellipse at 15% 15%,rgba(0,255,213,.18),transparent 40%),radial-gradient(ellipse at 85% 80%,rgba(113,48,212,.22),transparent 42%),#07070b',
-      space: 'radial-gradient(ellipse at 20% 20%,rgba(35,75,180,.25),transparent 45%),radial-gradient(ellipse at 80% 75%,rgba(80,35,150,.22),transparent 45%),#030611',
-      galaxy: 'radial-gradient(ellipse at 20% 25%,rgba(160,55,255,.25),transparent 45%),radial-gradient(ellipse at 80% 70%,rgba(255,55,160,.18),transparent 45%),#080512',
-      ocean: 'radial-gradient(ellipse at 15% 20%,rgba(0,180,220,.25),transparent 45%),radial-gradient(ellipse at 85% 75%,rgba(0,70,180,.25),transparent 45%),#03121c',
-      neon: 'radial-gradient(ellipse at 15% 20%,rgba(0,255,100,.17),transparent 40%),radial-gradient(ellipse at 85% 75%,rgba(255,0,180,.2),transparent 42%),#080510',
-      midnight: 'radial-gradient(ellipse at 20% 20%,rgba(40,65,120,.2),transparent 45%),radial-gradient(ellipse at 80% 80%,rgba(30,30,75,.2),transparent 45%),#03040a',
-      sunset: 'radial-gradient(ellipse at 15% 20%,rgba(255,120,40,.22),transparent 45%),radial-gradient(ellipse at 85% 75%,rgba(220,50,130,.2),transparent 45%),#100711',
-      waves: 'radial-gradient(ellipse at 15% 20%,rgba(0,210,220,.2),transparent 45%),radial-gradient(ellipse at 85% 75%,rgba(0,90,190,.24),transparent 45%),#04121b',
-      'teal-stars': 'radial-gradient(ellipse at 15% 15%,rgba(0,255,213,.22),transparent 40%),radial-gradient(ellipse at 85% 80%,rgba(0,110,130,.22),transparent 42%),#030b12'
+      aurora:'radial-gradient(ellipse at 15% 15%,rgba(0,255,213,.18),transparent 40%),radial-gradient(ellipse at 85% 80%,rgba(113,48,212,.22),transparent 42%),#07070b',
+      space:'radial-gradient(ellipse at 20% 20%,rgba(35,75,180,.25),transparent 45%),radial-gradient(ellipse at 80% 75%,rgba(80,35,150,.22),transparent 45%),#030611',
+      galaxy:'radial-gradient(ellipse at 20% 25%,rgba(160,55,255,.25),transparent 45%),radial-gradient(ellipse at 80% 70%,rgba(255,55,160,.18),transparent 45%),#080512',
+      ocean:'radial-gradient(ellipse at 15% 20%,rgba(0,180,220,.25),transparent 45%),radial-gradient(ellipse at 85% 75%,rgba(0,70,180,.25),transparent 45%),#03121c',
+      neon:'radial-gradient(ellipse at 15% 20%,rgba(0,255,100,.17),transparent 40%),radial-gradient(ellipse at 85% 75%,rgba(255,0,180,.2),transparent 42%),#080510',
+      midnight:'radial-gradient(ellipse at 20% 20%,rgba(40,65,120,.2),transparent 45%),radial-gradient(ellipse at 80% 80%,rgba(30,30,75,.2),transparent 45%),#03040a',
+      sunset:'radial-gradient(ellipse at 15% 20%,rgba(255,120,40,.22),transparent 45%),radial-gradient(ellipse at 85% 75%,rgba(220,50,130,.2),transparent 45%),#100711',
+      waves:'radial-gradient(ellipse at 15% 20%,rgba(0,210,220,.2),transparent 45%),radial-gradient(ellipse at 85% 75%,rgba(0,90,190,.24),transparent 45%),#04121b',
+      'teal-stars':'radial-gradient(ellipse at 15% 15%,rgba(0,255,213,.22),transparent 40%),radial-gradient(ellipse at 85% 80%,rgba(0,110,130,.22),transparent 42%),#030b12'
     };
 
-    chatBody.style.setProperty(
-      '--savnac-background-image',
-      fallbackImages[chatBody.dataset.background] || fallbackImages.aurora
-    );
-
+    chatBody.style.setProperty('--savnac-background-image', fallbackImages[chatBody.dataset.background] || fallbackImages.aurora);
     chatBody.style.setProperty('--savnac-background-color', '#07070b');
-
   } catch (error) {
     console.warn('Could not read Savnac background:', error);
   }
@@ -467,80 +321,49 @@ function applySavedBackground() {
 function watchParentBackground() {
   try {
     const workspace = window.parent.document.querySelector('.workspace');
-
     if (!workspace || !window.parent.MutationObserver) return;
 
-    const observer = new window.parent.MutationObserver(() => {
-      applySavedBackground();
-    });
-
+    const observer = new window.parent.MutationObserver(applySavedBackground);
     observer.observe(workspace, {
       attributes:true,
       attributeFilter:['class','style','data-background']
     });
 
     setInterval(applySavedBackground, 1500);
-
   } catch (error) {
     console.warn('Parent background observer unavailable:', error);
   }
 }
 
 window.addEventListener('storage', event => {
-  if (event.key === SETTINGS_STORAGE_KEY) {
-    applySavedBackground();
-  }
+  if (event.key === SETTINGS_STORAGE_KEY) applySavedBackground();
 });
 
 function updateTheme() {
   chatBody.classList.toggle('private-mode', privateRoom);
-
   titleText.textContent = privateRoom ? 'Private Chat' : 'Public Chat';
   titleText.style.color = privateRoom ? 'var(--gold)' : 'var(--accent)';
-
-  privateBtnText.textContent = privateRoom
-    ? 'Switch to Public Chat'
-    : 'Switch to Private Chat';
+  privateBtnText.textContent = privateRoom ? 'Switch to Public Chat' : 'Switch to Private Chat';
 }
 
 function showNotice(message) {
   feedbackList.replaceChildren();
-
   const notice = document.createElement('p');
   notice.className = 'status-message';
   notice.textContent = message;
-
   feedbackList.appendChild(notice);
 }
 
-/* Normalize messages from the server before displaying them. */
 function normalizeMessage(message) {
   return {
-    id: message.id,
-    name:
-      message.name ||
-      message.display_name ||
-      message.displayName ||
-      message.username ||
-      message.email?.split('@')[0] ||
-      'User',
-    feedback:
-      message.feedback ||
-      message.body ||
-      message.message ||
-      '',
-    time: message.time || (
-      message.created_at
-        ? new Date(message.created_at).toLocaleTimeString([], {
-            hour: '2-digit',
-            minute: '2-digit'
-          })
-        : ''
-    ),
-    private:
-      typeof message.private === 'boolean'
-        ? message.private
-        : message.room === 'private'
+    id:message.id,
+    name:message.name || message.display_name || message.displayName ||
+      message.username || message.email?.split('@')[0] || 'User',
+    feedback:message.feedback || message.body || message.message || '',
+    time:message.time || (message.created_at
+      ? new Date(message.created_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})
+      : ''),
+    private:typeof message.private === 'boolean' ? message.private : message.room === 'private'
   };
 }
 
@@ -563,14 +386,13 @@ function renderMessages() {
     subtitle.className = 'text-xs text-gray-600';
     subtitle.textContent = 'Be the first to start the conversation!';
 
-    empty.append(icon, title, subtitle);
+    empty.append(icon,title,subtitle);
     feedbackList.appendChild(empty);
     return;
   }
 
   messages.forEach(rawMessage => {
     const message = normalizeMessage(rawMessage);
-
     const li = document.createElement('li');
     li.className = 'message break-words';
 
@@ -590,8 +412,8 @@ function renderMessages() {
     body.className = 'whitespace-pre-wrap text-sm leading-relaxed text-gray-200';
     body.textContent = maskBadWords(message.feedback);
 
-    header.append(name, time);
-    li.append(header, body);
+    header.append(name,time);
+    li.append(header,body);
     feedbackList.appendChild(li);
   });
 
@@ -599,16 +421,14 @@ function renderMessages() {
 }
 
 async function loadFeedback() {
-  lastChatError = "";
+  lastChatError = '';
 
   try {
     const params = new URLSearchParams({
-      room: privateRoom ? 'private' : 'public'
+      room:privateRoom ? 'private' : 'public'
     });
 
-    if (privateRoom) {
-      params.set('code', privateCode);
-    }
+    if (privateRoom && privateCode) params.set('code',privateCode);
 
     const response = await fetch('/api/chat?' + params.toString(), {
       credentials:'same-origin',
@@ -622,18 +442,11 @@ async function loadFeedback() {
       return false;
     }
 
-    if (!response.ok) {
-      throw new Error(data.error || 'Could not load chat.');
-    }
+    if (!response.ok) throw new Error(data.error || 'Could not load chat.');
 
-    messages = Array.isArray(data.messages)
-      ? data.messages.map(normalizeMessage)
-      : [];
-
+    messages = Array.isArray(data.messages) ? data.messages.map(normalizeMessage) : [];
     renderMessages();
-
     return true;
-
   } catch (error) {
     lastChatError = error.message;
     showNotice(error.message);
@@ -665,7 +478,7 @@ async function sendMessage() {
   sendBtn.disabled = true;
 
   try {
-    localStorage.setItem(NAME_STORAGE_KEY, displayName);
+    localStorage.setItem(NAME_STORAGE_KEY,displayName);
 
     const response = await fetch('/api/chat', {
       method:'POST',
@@ -686,28 +499,20 @@ async function sendMessage() {
       return;
     }
 
-    if (!response.ok) {
-      throw new Error(data.error || 'Could not send message.');
-    }
+    if (!response.ok) throw new Error(data.error || 'Could not send message.');
 
     feedbackInput.value = '';
 
     if (data.message) {
       const newMessage = normalizeMessage(data.message);
-
-      if (!messages.some(item =>
-        String(item.id) === String(newMessage.id)
-      )) {
+      if (!messages.some(item => String(item.id) === String(newMessage.id))) {
         messages.push(newMessage);
       }
-
       if (messages.length > 150) messages.shift();
-
       renderMessages();
     } else {
       await loadFeedback();
     }
-
   } catch (error) {
     alert(error.message);
   } finally {
@@ -715,46 +520,53 @@ async function sendMessage() {
   }
 }
 
-sendBtn.addEventListener('click', sendMessage);
+sendBtn.addEventListener('click',sendMessage);
 
-feedbackInput.addEventListener('keydown', event => {
+feedbackInput.addEventListener('keydown',event => {
   if (event.key === 'Enter' && !event.shiftKey) {
     event.preventDefault();
     sendMessage();
   }
 });
 
-nameInput.addEventListener('input', () => {
-  try {
-    localStorage.setItem(NAME_STORAGE_KEY, nameInput.value);
-  } catch {}
+nameInput.addEventListener('input',() => {
+  try { localStorage.setItem(NAME_STORAGE_KEY,nameInput.value); } catch {}
 });
 
 /* PRIVATE CHAT */
-privateBtn.addEventListener('click', async () => {
+async function switchPrivateChat() {
   if (privateBtn.disabled) return;
-
   privateBtn.disabled = true;
 
   try {
     if (privateRoom) {
+      if (socket && socket.connected) socket.emit('leavePrivate');
+
       privateRoom = false;
       privateCode = '';
-
-      if (socket) socket.emit('leavePrivate');
-
       updateTheme();
+
+      if (socket && socket.connected) socket.emit('joinPublic');
+
       await loadFeedback();
       return;
     }
 
     const code = prompt('Enter the private chat code:');
+    if (code === null) return;
 
-    if (code === null || !code.trim()) return;
+    if (!code.trim()) {
+      alert('Please enter a private chat code.');
+      return;
+    }
 
     privateCode = code.trim();
-    privateRoom = true;
 
+    if (socket && socket.connected) {
+      socket.emit('joinPrivate',privateCode);
+    }
+
+    privateRoom = true;
     updateTheme();
     showNotice('Connecting to private chat...');
 
@@ -762,41 +574,31 @@ privateBtn.addEventListener('click', async () => {
 
     if (!loaded) {
       const errorMessage = lastChatError || 'Could not open private chat.';
+      if (socket && socket.connected) socket.emit('leavePrivate');
 
       privateRoom = false;
       privateCode = '';
-
       updateTheme();
       await loadFeedback();
-
       alert(errorMessage);
-      return;
     }
-
-    if (socket && socket.connected) {
-      socket.emit('joinPrivate', privateCode);
-    }
-
   } catch (error) {
     alert(error.message || 'Could not open private chat.');
   } finally {
     privateBtn.disabled = false;
   }
-});
+}
+
+privateBtn.addEventListener('click',switchPrivateChat);
 
 /* DELETE ALL */
-deleteAllBtn.addEventListener('click', async () => {
+async function deleteAllMessages() {
   if (deleteAllBtn.disabled) return;
 
   const room = privateRoom ? 'private' : 'public';
   const roomName = privateRoom ? 'private chat' : 'public chat';
 
-  if (!confirm(
-    'Are you sure you want to delete every message in the ' +
-    roomName + '?'
-  )) {
-    return;
-  }
+  if (!confirm('Are you sure you want to delete every message in the ' + roomName + '?')) return;
 
   deleteAllBtn.disabled = true;
 
@@ -805,10 +607,8 @@ deleteAllBtn.addEventListener('click', async () => {
       method:'POST',
       credentials:'same-origin',
       cache:'no-store',
-      headers:{
-        'Content-Type':'application/json'
-      },
-      body:JSON.stringify({ room })
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({room})
     });
 
     const data = await readResponse(response);
@@ -819,30 +619,26 @@ deleteAllBtn.addEventListener('click', async () => {
     }
 
     if (!response.ok) {
-      throw new Error(
-        data.error || `Could not delete messages (HTTP ${response.status}).`
-      );
+      throw new Error(data.error || `Could not delete messages (HTTP ${response.status}).`);
     }
 
     messages = [];
     renderMessages();
 
     alert('Messages deleted successfully.');
-
   } catch (error) {
     alert(error.message || 'Could not connect to the chat server.');
   } finally {
     deleteAllBtn.disabled = false;
   }
-});
+}
+
+deleteAllBtn.addEventListener('click',deleteAllMessages);
 
 /* HOME */
-document.getElementById('homeBtn').addEventListener('click', () => {
+document.getElementById('homeBtn').addEventListener('click',() => {
   if (window.parent && window.parent !== window) {
-    window.parent.postMessage(
-      { type: 'SAVNAC_GO_HOME' },
-      window.location.origin
-    );
+    window.parent.postMessage({type:'SAVNAC_GO_HOME'},window.location.origin);
   } else {
     window.location.href = 'index.html';
   }
@@ -854,10 +650,7 @@ async function startChat() {
     applySavedBackground();
     watchParentBackground();
 
-    const response = await fetch('/api/auth/me', {
-      credentials:'same-origin'
-    });
-
+    const response = await fetch('/api/auth/me',{credentials:'same-origin'});
     const data = await readResponse(response);
 
     if (response.status === 401) {
@@ -865,15 +658,10 @@ async function startChat() {
       return;
     }
 
-    if (!response.ok) {
-      throw new Error(data.error || 'Could not verify your account.');
-    }
+    if (!response.ok) throw new Error(data.error || 'Could not verify your account.');
 
     const savedName = localStorage.getItem(NAME_STORAGE_KEY);
-
-    nameInput.value =
-      savedName ||
-      (data.user.email || '').split('@')[0];
+    nameInput.value = savedName || (data.user.email || '').split('@')[0];
 
     await loadFeedback();
 
@@ -882,45 +670,41 @@ async function startChat() {
       return;
     }
 
-    socket = io({
-      withCredentials:true
-    });
+    socket = io({withCredentials:true});
 
-    socket.on('connect', () => {
+    socket.on('connect',() => {
       if (privateRoom && privateCode) {
-        socket.emit('joinPrivate', privateCode);
+        socket.emit('joinPrivate',privateCode);
+      } else {
+        socket.emit('joinPublic');
       }
     });
 
-    socket.on('chatMessage', rawMessage => {
+    socket.on('chatMessage',rawMessage => {
       const message = normalizeMessage(rawMessage);
 
       if (message.private === privateRoom) {
-        if (!messages.some(item =>
-          String(item.id) === String(message.id)
-        )) {
+        if (!messages.some(item => String(item.id) === String(message.id))) {
           messages.push(message);
-
           if (messages.length > 150) messages.shift();
-
           renderMessages();
         }
       }
     });
 
-    socket.on('chatCleared', data => {
+    socket.on('chatCleared',data => {
       if (data && data.room === (privateRoom ? 'private' : 'public')) {
         messages = [];
         renderMessages();
       }
     });
 
-    socket.on('connect_error', error => {
-      console.error('Chat connection error:', error.message);
+    socket.on('connect_error',error => {
+      console.error('Chat connection error:',error.message);
     });
 
   } catch (error) {
-    console.error('Chat startup failed:', error);
+    console.error('Chat startup failed:',error);
     showNotice(error.message);
   }
 }
