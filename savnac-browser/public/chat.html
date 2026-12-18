@@ -41,11 +41,10 @@ body::before {
   position:fixed;
   inset:0;
   z-index:-2;
-  background:
-    radial-gradient(ellipse at 15% 15%,rgba(0,255,213,.13),transparent 38%),
-    radial-gradient(ellipse at 85% 80%,rgba(113,48,212,.19),transparent 40%),
-    radial-gradient(ellipse at 50% 50%,rgba(20,40,75,.2),transparent 65%),
-    #07070b;
+  background-image:var(--savnac-background-image, none);
+  background-color:var(--savnac-background-color, #07070b);
+  background-size:cover;
+  background-position:center;
   transition:background .5s ease;
 }
 
@@ -65,74 +64,6 @@ body::after {
     radial-gradient(1px 1px at 90% 90%,white 100%,transparent),
     radial-gradient(2px 2px at 20% 85%,#00ffd5 100%,transparent);
   background-size:350px 350px;
-}
-
-/* SAVNAC SETTINGS BACKGROUNDS */
-
-body[data-background="aurora"]::before {
-  background:
-    radial-gradient(ellipse at 15% 15%,rgba(0,255,213,.18),transparent 40%),
-    radial-gradient(ellipse at 85% 80%,rgba(113,48,212,.22),transparent 42%),
-    radial-gradient(ellipse at 50% 50%,rgba(20,40,75,.2),transparent 65%),
-    #07070b;
-}
-
-body[data-background="space"]::before {
-  background:
-    radial-gradient(ellipse at 20% 20%,rgba(35,75,180,.25),transparent 45%),
-    radial-gradient(ellipse at 80% 75%,rgba(80,35,150,.22),transparent 45%),
-    #030611;
-}
-
-body[data-background="galaxy"]::before {
-  background:
-    radial-gradient(ellipse at 20% 25%,rgba(160,55,255,.25),transparent 45%),
-    radial-gradient(ellipse at 80% 70%,rgba(255,55,160,.18),transparent 45%),
-    radial-gradient(ellipse at 50% 50%,rgba(30,20,90,.3),transparent 65%),
-    #080512;
-}
-
-body[data-background="ocean"]::before {
-  background:
-    radial-gradient(ellipse at 15% 20%,rgba(0,180,220,.25),transparent 45%),
-    radial-gradient(ellipse at 85% 75%,rgba(0,70,180,.25),transparent 45%),
-    #03121c;
-}
-
-body[data-background="neon"]::before {
-  background:
-    radial-gradient(ellipse at 15% 20%,rgba(0,255,100,.17),transparent 40%),
-    radial-gradient(ellipse at 85% 75%,rgba(255,0,180,.2),transparent 42%),
-    radial-gradient(ellipse at 50% 50%,rgba(0,80,255,.16),transparent 65%),
-    #080510;
-}
-
-body[data-background="midnight"]::before {
-  background:
-    radial-gradient(ellipse at 20% 20%,rgba(40,65,120,.2),transparent 45%),
-    radial-gradient(ellipse at 80% 80%,rgba(30,30,75,.2),transparent 45%),
-    #03040a;
-}
-
-body[data-background="sunset"]::before {
-  background:
-    radial-gradient(ellipse at 15% 20%,rgba(255,120,40,.22),transparent 45%),
-    radial-gradient(ellipse at 85% 75%,rgba(220,50,130,.2),transparent 45%),
-    #100711;
-}
-
-body[data-background="waves"]::before {
-  background:
-    radial-gradient(ellipse at 15% 20%,rgba(0,210,220,.2),transparent 45%),
-    radial-gradient(ellipse at 85% 75%,rgba(0,90,190,.24),transparent 45%),
-    #04121b;
-}
-
-body[data-background="teal-stars"]::before {
-  background:
-    radial-gradient(ellipse at 15% 15%,rgba(0,255,213,.22),transparent 40%),
-    radial-gradient(ellipse at 85% 80%,rgba(0,110,130,.22),transparent 42%),
-    #030b12;
 }
 
 body.private-mode::before {
@@ -429,7 +360,6 @@ const privateBtn = document.getElementById('privateBtn');
 const privateBtnText = document.getElementById('privateBtnText');
 const deleteAllBtn = document.getElementById('deleteAllBtn');
 const chatBody = document.getElementById('chatBody');
-const chatTitleContainer = document.getElementById('chatTitleContainer');
 const titleText = document.getElementById('titleText');
 const nameInput = document.getElementById('name');
 const feedbackInput = document.getElementById('feedback');
@@ -471,21 +401,38 @@ function maskBadWords(text) {
   return masked;
 }
 
-/* Read the background saved by the main Savnac Settings page. */
+function readResponse(response) {
+  return response.json().catch(() => ({}));
+}
+
+/* SAVNAC BACKGROUND */
 function applySavedBackground() {
   const allowed = [
-    "aurora",
-    "space",
-    "galaxy",
-    "ocean",
-    "neon",
-    "midnight",
-    "sunset",
-    "waves",
-    "teal-stars"
+    "aurora","space","galaxy","ocean","neon",
+    "midnight","sunset","waves","teal-stars"
   ];
 
   try {
+    // The iframe and main Savnac page are same-origin.
+    const parentWindow = window.parent;
+
+    if (parentWindow && parentWindow !== window) {
+      const workspace = parentWindow.document.querySelector('.workspace');
+
+      if (workspace) {
+        const style = parentWindow.getComputedStyle(workspace, '::before');
+        const image = style.backgroundImage;
+        const color = style.backgroundColor;
+
+        if (image && image !== 'none') {
+          chatBody.style.setProperty('--savnac-background-image', image);
+          chatBody.style.setProperty('--savnac-background-color', color);
+          return;
+        }
+      }
+    }
+
+    // Fallback for when chat.html is opened directly.
     const settings = JSON.parse(
       localStorage.getItem(SETTINGS_STORAGE_KEY) || "{}"
     );
@@ -496,13 +443,54 @@ function applySavedBackground() {
       ? selected
       : "aurora";
 
+    const fallbackImages = {
+      aurora: 'radial-gradient(ellipse at 15% 15%,rgba(0,255,213,.18),transparent 40%),radial-gradient(ellipse at 85% 80%,rgba(113,48,212,.22),transparent 42%),#07070b',
+      space: 'radial-gradient(ellipse at 20% 20%,rgba(35,75,180,.25),transparent 45%),radial-gradient(ellipse at 80% 75%,rgba(80,35,150,.22),transparent 45%),#030611',
+      galaxy: 'radial-gradient(ellipse at 20% 25%,rgba(160,55,255,.25),transparent 45%),radial-gradient(ellipse at 80% 70%,rgba(255,55,160,.18),transparent 45%),#080512',
+      ocean: 'radial-gradient(ellipse at 15% 20%,rgba(0,180,220,.25),transparent 45%),radial-gradient(ellipse at 85% 75%,rgba(0,70,180,.25),transparent 45%),#03121c',
+      neon: 'radial-gradient(ellipse at 15% 20%,rgba(0,255,100,.17),transparent 40%),radial-gradient(ellipse at 85% 75%,rgba(255,0,180,.2),transparent 42%),#080510',
+      midnight: 'radial-gradient(ellipse at 20% 20%,rgba(40,65,120,.2),transparent 45%),radial-gradient(ellipse at 80% 80%,rgba(30,30,75,.2),transparent 45%),#03040a',
+      sunset: 'radial-gradient(ellipse at 15% 20%,rgba(255,120,40,.22),transparent 45%),radial-gradient(ellipse at 85% 75%,rgba(220,50,130,.2),transparent 45%),#100711',
+      waves: 'radial-gradient(ellipse at 15% 20%,rgba(0,210,220,.2),transparent 45%),radial-gradient(ellipse at 85% 75%,rgba(0,90,190,.24),transparent 45%),#04121b',
+      'teal-stars': 'radial-gradient(ellipse at 15% 15%,rgba(0,255,213,.22),transparent 40%),radial-gradient(ellipse at 85% 80%,rgba(0,110,130,.22),transparent 42%),#030b12'
+    };
+
+    chatBody.style.setProperty(
+      '--savnac-background-image',
+      fallbackImages[chatBody.dataset.background] || fallbackImages.aurora
+    );
+    chatBody.style.setProperty('--savnac-background-color', '#07070b');
+
   } catch (error) {
-    chatBody.dataset.background = "aurora";
+    console.warn('Could not read Savnac background:', error);
   }
 }
 
-/* Update if the settings are changed in another tab. */
-window.addEventListener("storage", event => {
+/* Refresh the copied background when the parent changes it. */
+function watchParentBackground() {
+  try {
+    const workspace = window.parent.document.querySelector('.workspace');
+
+    if (!workspace || !window.parent.MutationObserver) return;
+
+    const observer = new window.parent.MutationObserver(() => {
+      applySavedBackground();
+    });
+
+    observer.observe(workspace, {
+      attributes:true,
+      attributeFilter:['class','style','data-background']
+    });
+
+    // Also check periodically in case the setting changes through CSS.
+    setInterval(applySavedBackground, 1500);
+
+  } catch (error) {
+    console.warn('Parent background observer unavailable:', error);
+  }
+}
+
+window.addEventListener('storage', event => {
   if (event.key === SETTINGS_STORAGE_KEY) {
     applySavedBackground();
   }
@@ -571,7 +559,7 @@ function renderMessages() {
 
     const body = document.createElement('div');
     body.className = 'whitespace-pre-wrap text-sm leading-relaxed text-gray-200';
-    body.textContent = maskBadWords(message.feedback || '');
+    body.textContent = maskBadWords(message.feedback || message.body || '');
 
     header.append(name, time);
     li.append(header, body);
@@ -581,24 +569,21 @@ function renderMessages() {
   feedbackList.scrollTop = feedbackList.scrollHeight;
 }
 
-async function readResponse(response) {
-  try {
-    return await response.json();
-  } catch {
-    return {};
-  }
-}
-
 async function loadFeedback() {
   lastChatError = "";
 
   try {
-    const url = '/api/chat?room=' +
-      (privateRoom ? 'private' : 'public') +
-      (privateRoom ? '&code=' + encodeURIComponent(privateCode) : '');
+    const params = new URLSearchParams({
+      room: privateRoom ? 'private' : 'public'
+    });
 
-    const response = await fetch(url, {
-      credentials: 'same-origin'
+    if (privateRoom) {
+      params.set('code', privateCode);
+    }
+
+    const response = await fetch('/api/chat?' + params.toString(), {
+      credentials:'same-origin',
+      cache:'no-store'
     });
 
     const data = await readResponse(response);
@@ -612,7 +597,7 @@ async function loadFeedback() {
       throw new Error(data.error || 'Could not load chat.');
     }
 
-    messages = data.messages || [];
+    messages = Array.isArray(data.messages) ? data.messages : [];
     renderMessages();
 
     return true;
@@ -634,11 +619,6 @@ async function sendMessage() {
     return;
   }
 
-  if (displayName.length > 30) {
-    alert('Your chat name must be 30 characters or less.');
-    return;
-  }
-
   if (!feedback) {
     alert('Please enter a message.');
     feedbackInput.focus();
@@ -656,14 +636,14 @@ async function sendMessage() {
     localStorage.setItem(NAME_STORAGE_KEY, displayName);
 
     const response = await fetch('/api/chat', {
-      method: 'POST',
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: feedback,
-        name: displayName,
-        room: privateRoom ? 'private' : 'public',
-        code: privateCode
+      method:'POST',
+      credentials:'same-origin',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        message:feedback,
+        name:displayName,
+        room:privateRoom ? 'private' : 'public',
+        code:privateCode
       })
     });
 
@@ -708,7 +688,6 @@ feedbackInput.addEventListener('keydown', event => {
   }
 });
 
-/* Remember the chat name on this device. */
 nameInput.addEventListener('input', () => {
   try {
     localStorage.setItem(NAME_STORAGE_KEY, nameInput.value);
@@ -717,6 +696,8 @@ nameInput.addEventListener('input', () => {
 
 /* PRIVATE CHAT */
 privateBtn.addEventListener('click', async () => {
+  if (privateBtn.disabled) return;
+
   privateBtn.disabled = true;
 
   try {
@@ -739,6 +720,7 @@ privateBtn.addEventListener('click', async () => {
     privateRoom = true;
 
     updateTheme();
+    showNotice('Connecting to private chat...');
 
     const loaded = await loadFeedback();
 
@@ -759,12 +741,14 @@ privateBtn.addEventListener('click', async () => {
       socket.emit('joinPrivate', privateCode);
     }
 
+  } catch (error) {
+    alert(error.message || 'Could not open private chat.');
   } finally {
     privateBtn.disabled = false;
   }
 });
 
-/* DELETE ALL — server checks ADMIN_EMAIL. */
+/* DELETE ALL */
 deleteAllBtn.addEventListener('click', async () => {
   const room = privateRoom ? 'private' : 'public';
   const roomName = privateRoom ? 'private chat' : 'public chat';
@@ -777,12 +761,12 @@ deleteAllBtn.addEventListener('click', async () => {
 
   try {
     const response = await fetch('/api/chat', {
-      method: 'DELETE',
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+      method:'DELETE',
+      credentials:'same-origin',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
         room,
-        code: privateCode
+        code:privateCode
       })
     });
 
@@ -795,7 +779,7 @@ deleteAllBtn.addEventListener('click', async () => {
 
     if (response.status === 403) {
       throw new Error(
-        data.error || 'Admin access required. Check the ADMIN_EMAIL setting in Render.'
+        data.error || 'Admin access required. Check ADMIN_EMAIL in your Render environment variables.'
       );
     }
 
@@ -815,14 +799,16 @@ deleteAllBtn.addEventListener('click', async () => {
   }
 });
 
-/* HOME — navigate the TOP window, not the chat iframe. */
+/* HOME: ask the existing Savnac browser to show its home screen. */
 document.getElementById('homeBtn').addEventListener('click', () => {
-  const homeUrl = new URL('/index.html', window.location.origin).href;
-
   try {
-    window.top.location.assign(homeUrl);
-  } catch {
-    window.location.assign(homeUrl);
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage('SAVNAC_GO_HOME', window.location.origin);
+    } else {
+      window.location.href = 'index.html';
+    }
+  } catch (error) {
+    window.location.href = 'index.html';
   }
 });
 
@@ -830,9 +816,10 @@ document.getElementById('homeBtn').addEventListener('click', () => {
 async function startChat() {
   try {
     applySavedBackground();
+    watchParentBackground();
 
     const response = await fetch('/api/auth/me', {
-      credentials: 'same-origin'
+      credentials:'same-origin'
     });
 
     const data = await readResponse(response);
@@ -857,7 +844,7 @@ async function startChat() {
     }
 
     socket = io({
-      withCredentials: true
+      withCredentials:true
     });
 
     socket.on('connect', () => {
