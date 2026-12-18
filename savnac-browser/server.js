@@ -1,3 +1,4 @@
+
 import express from "express";
 import http from "http";
 import path from "path";
@@ -11,7 +12,13 @@ import crypto from "crypto";
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server);
+
+const io = new Server(server, {
+  cors: {
+    origin: true,
+    credentials: true
+  }
+});
 
 const PORT = process.env.PORT || 3000;
 const DATABASE_URL = process.env.DATABASE_URL;
@@ -45,12 +52,15 @@ const pool = DATABASE_URL
     })
   : null;
 
+// -------------------- DATABASE --------------------
+
 function databaseRequired(req, res, next) {
   if (!pool) {
     return res.status(503).json({
       error: "Database is not configured. Add DATABASE_URL in Render environment variables."
     });
   }
+
   next();
 }
 
@@ -102,6 +112,8 @@ async function initializeDatabase() {
   console.log("Savnac database tables are ready.");
 }
 
+// -------------------- AUTHENTICATION HELPERS --------------------
+
 function hashToken(token) {
   return crypto.createHash("sha256").update(token).digest("hex");
 }
@@ -109,11 +121,13 @@ function hashToken(token) {
 function makePasswordHash(password) {
   const salt = crypto.randomBytes(16).toString("hex");
   const hash = crypto.scryptSync(password, salt, 64).toString("hex");
+
   return `${salt}:${hash}`;
 }
 
 function verifyPassword(password, stored) {
   const [salt, savedHash] = String(stored || "").split(":");
+
   if (!salt || !savedHash) return false;
 
   const hash = crypto.scryptSync(password, salt, 64);
@@ -170,7 +184,8 @@ async function getUserFromToken(token) {
     `SELECT u.id, u.email
      FROM savnac_sessions s
      JOIN savnac_users u ON u.id = s.user_id
-     WHERE s.token_hash = $1 AND s.expires_at > NOW()
+     WHERE s.token_hash = $1
+       AND s.expires_at > NOW()
      LIMIT 1`,
     [tokenHash]
   );
@@ -191,11 +206,17 @@ async function requireUser(req, res, next) {
 
     req.user = user;
     next();
+
   } catch (error) {
     console.error("Authentication error:", error.message);
-    res.status(500).json({ error: "Could not verify your account." });
+
+    res.status(500).json({
+      error: "Could not verify your account."
+    });
   }
 }
+
+// -------------------- RATE LIMITING --------------------
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -223,7 +244,9 @@ app.post(
       const password = String(req.body.password || "");
 
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        return res.status(400).json({ error: "Enter a valid email address." });
+        return res.status(400).json({
+          error: "Enter a valid email address."
+        });
       }
 
       if (password.length < 8) {
@@ -251,7 +274,12 @@ app.post(
       );
 
       setSessionCookie(res, token);
-      res.json({ ok: true, user });
+
+      res.json({
+        ok: true,
+        user
+      });
+
     } catch (error) {
       if (error.code === "23505") {
         return res.status(409).json({
@@ -260,7 +288,10 @@ app.post(
       }
 
       console.error("Registration error:", error.message);
-      res.status(500).json({ error: "Could not create your account." });
+
+      res.status(500).json({
+        error: "Could not create your account."
+      });
     }
   }
 );
@@ -299,13 +330,21 @@ app.post(
       );
 
       setSessionCookie(res, token);
+
       res.json({
         ok: true,
-        user: { id: user.id, email: user.email }
+        user: {
+          id: user.id,
+          email: user.email
+        }
       });
+
     } catch (error) {
       console.error("Login error:", error.message);
-      res.status(500).json({ error: "Could not sign in." });
+
+      res.status(500).json({
+        error: "Could not sign in."
+      });
     }
   }
 );
@@ -315,7 +354,10 @@ app.get(
   databaseRequired,
   requireUser,
   (req, res) => {
-    res.json({ ok: true, user: req.user });
+    res.json({
+      ok: true,
+      user: req.user
+    });
   }
 );
 
@@ -334,32 +376,42 @@ app.post(
       }
 
       clearSessionCookie(res);
+
       res.json({ ok: true });
+
     } catch (error) {
       console.error("Logout error:", error.message);
-      res.status(500).json({ error: "Could not sign out." });
+
+      res.status(500).json({
+        error: "Could not sign out."
+      });
     }
   }
 );
 
-// -------------------- CHAT ROUTES --------------------
+// -------------------- CHAT HELPERS --------------------
 
 function cleanRoom(value) {
   return value === "private" ? "private" : "public";
 }
 
-function formatMessage(m) {
+function formatMessage(message) {
   return {
-    id: m.id,
-    name: m.display_name || m.email?.split("@")[0] || "User",
-    feedback: m.body,
-    time: new Date(m.created_at).toLocaleTimeString([], {
+    id: message.id,
+    name:
+      message.display_name ||
+      message.email?.split("@")[0] ||
+      "User",
+    feedback: message.body,
+    time: new Date(message.created_at).toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit"
     }),
-    private: m.room === "private"
+    private: message.room === "private"
   };
 }
+
+// -------------------- LOAD CHAT --------------------
 
 app.get(
   "/api/chat",
@@ -378,18 +430,26 @@ app.get(
         [room]
       );
 
-      const messages = result.rows.reverse().map(formatMessage);
+      const messages = result.rows
+        .reverse()
+        .map(formatMessage);
 
       res.json({
         ok: true,
         messages
       });
+
     } catch (error) {
       console.error("Loading chat failed:", error.message);
-      res.status(500).json({ error: "Could not load messages." });
+
+      res.status(500).json({
+        error: "Could not load messages."
+      });
     }
   }
 );
+
+// -------------------- SEND CHAT MESSAGE --------------------
 
 app.post(
   "/api/chat",
@@ -398,7 +458,9 @@ app.post(
   chatLimiter,
   async (req, res) => {
     try {
-      const body = String(req.body.body || req.body.message || "").trim();
+      const body = String(
+        req.body.body || req.body.message || ""
+      ).trim();
 
       const displayName = String(
         req.body.displayName ||
@@ -409,12 +471,20 @@ app.post(
       const room = cleanRoom(req.body.room);
 
       if (!body) {
-        return res.status(400).json({ error: "Write a message first." });
+        return res.status(400).json({
+          error: "Write a message first."
+        });
       }
 
       if (body.length > 200) {
         return res.status(400).json({
           error: "Messages must be 200 characters or fewer."
+        });
+      }
+
+      if (!displayName) {
+        return res.status(400).json({
+          error: "Enter a chat name."
         });
       }
 
@@ -434,20 +504,36 @@ app.post(
 
       const message = formatMessage(result.rows[0]);
 
+      // Send the new message to everyone in the correct room.
       io.to(room).emit("chatMessage", message);
 
       res.json({
         ok: true,
         message
       });
+
     } catch (error) {
       console.error("Sending chat message failed:", error.message);
-      res.status(500).json({ error: "Could not send your message." });
+
+      res.status(500).json({
+        error: "Could not send your message."
+      });
     }
   }
 );
 
-// Any signed-in user can clear the selected chat room.
+// -------------------- DELETE CHAT MESSAGES --------------------
+
+async function clearChatRoom(room) {
+  await pool.query(
+    "DELETE FROM savnac_messages WHERE room = $1",
+    [room]
+  );
+
+  // Tell every connected user in this room to clear their display.
+  io.to(room).emit("chatCleared", { room });
+}
+
 app.post(
   "/api/chat/clear",
   databaseRequired,
@@ -456,17 +542,19 @@ app.post(
     try {
       const room = cleanRoom(req.body.room);
 
-      await pool.query(
-        "DELETE FROM savnac_messages WHERE room = $1",
-        [room]
-      );
+      await clearChatRoom(room);
 
-      io.to(room).emit("chatCleared", { room });
+      res.json({
+        ok: true,
+        room
+      });
 
-      res.json({ ok: true, room });
     } catch (error) {
       console.error("Clearing chat failed:", error.message);
-      res.status(500).json({ error: "Could not clear messages." });
+
+      res.status(500).json({
+        error: "Could not clear messages."
+      });
     }
   }
 );
@@ -480,28 +568,37 @@ app.delete(
     try {
       const room = cleanRoom(req.body.room);
 
-      await pool.query(
-        "DELETE FROM savnac_messages WHERE room = $1",
-        [room]
-      );
+      await clearChatRoom(room);
 
-      io.to(room).emit("chatCleared", { room });
+      res.json({
+        ok: true,
+        room
+      });
 
-      res.json({ ok: true, room });
     } catch (error) {
       console.error("Deleting chat messages failed:", error.message);
-      res.status(500).json({ error: "Could not delete messages." });
+
+      res.status(500).json({
+        error: "Could not delete messages."
+      });
     }
   }
 );
 
-// -------------------- SOCKET.IO --------------------
+// -------------------- SOCKET.IO AUTHENTICATION --------------------
 
 io.use(async (socket, next) => {
   try {
     const cookieHeader = socket.handshake.headers.cookie || "";
-    const match = cookieHeader.match(/(?:^|;\s*)savnac_session=([^;]+)/);
-    const token = match ? decodeURIComponent(match[1]) : null;
+
+    const match = cookieHeader.match(
+      /(?:^|;\s*)savnac_session=([^;]+)/
+    );
+
+    const token = match
+      ? decodeURIComponent(match[1])
+      : null;
+
     const user = await getUserFromToken(token);
 
     if (!user) {
@@ -509,38 +606,69 @@ io.use(async (socket, next) => {
     }
 
     socket.user = user;
+
     next();
+
   } catch (error) {
     console.error("Socket authentication failed:", error.message);
+
     next(new Error("Could not authenticate chat connection."));
   }
 });
 
+// -------------------- SOCKET.IO CHAT ROOMS --------------------
+
 io.on("connection", (socket) => {
+  console.log("Chat user connected:", socket.user.email);
+
+  // Every connected user starts in public chat.
   socket.join("public");
 
+  // Explicitly join public chat.
+  socket.on("joinPublic", () => {
+    socket.leave("private");
+    socket.join("public");
+
+    socket.emit("publicJoined");
+  });
+
+  // Any authenticated user can join private chat.
   socket.on("joinPrivate", () => {
+    socket.leave("public");
     socket.join("private");
+
     socket.emit("privateJoined");
   });
 
+  // Return to public chat.
   socket.on("leavePrivate", () => {
     socket.leave("private");
+    socket.join("public");
+
+    socket.emit("publicJoined");
+  });
+
+  socket.on("disconnect", () => {
+    console.log("Chat user disconnected:", socket.user.email);
   });
 });
 
-// -------------------- SEARCH ROUTE --------------------
+// -------------------- SEARCH PROXY --------------------
 
 app.get("/api/search", async (req, res) => {
   try {
     const query = String(req.query.q || "").trim();
 
     if (!query) {
-      return res.status(400).json({ error: "Enter something to search." });
+      return res.status(400).json({
+        error: "Enter something to search."
+      });
     }
 
     if (query.length > 300) {
-      return res.status(400).json({ error: "Search query is too long." });
+      return res.status(400).json({
+        error: "Search query is too long."
+      });
     }
 
     const response = await fetch(
@@ -571,16 +699,27 @@ app.get("/api/search", async (req, res) => {
       let url = titleElement.attr("href") || "";
       const snippet = snippetElement.text().trim();
 
-      if (url.startsWith("//")) url = `https:${url}`;
+      if (url.startsWith("//")) {
+        url = `https:${url}`;
+      }
 
       if (title && url) {
-        results.push({ title, url, snippet });
+        results.push({
+          title,
+          url,
+          snippet
+        });
       }
     });
 
-    res.json({ ok: true, results });
+    res.json({
+      ok: true,
+      results
+    });
+
   } catch (error) {
     console.error("Search failed:", error.message);
+
     res.status(502).json({
       error: "Search is temporarily unavailable."
     });
@@ -606,6 +745,7 @@ async function startServer() {
     server.listen(PORT, "0.0.0.0", () => {
       console.log(`Savnac server running on port ${PORT}`);
     });
+
   } catch (error) {
     console.error("Database initialization failed:", error);
     process.exit(1);
