@@ -265,7 +265,6 @@ button {
 
 <div class="w-full max-w-5xl">
 
-  <!-- TITLE -->
   <div class="text-center mb-8 mt-5">
 
     <div class="top-label inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-widest uppercase mb-5">
@@ -325,16 +324,21 @@ button {
       </div>
 
       <label for="name" class="text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider">
-        Your name
+        Your chat name
       </label>
 
       <input
         type="text"
         id="name"
-        placeholder="Enter your name..."
+        placeholder="Enter your chat name..."
         maxlength="30"
+        autocomplete="nickname"
         class="input-field w-full p-3.5 mb-5 rounded-xl text-sm"
       >
+
+      <p class="text-xs text-gray-500 -mt-3 mb-5">
+        This is the name other people see.
+      </p>
 
       <label for="feedback" class="text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider">
         Your message
@@ -380,7 +384,6 @@ button {
         Quick actions
       </div>
 
-      <!-- UTILITY BUTTONS -->
       <div class="flex gap-3">
 
         <button id="homeBtn"
@@ -554,14 +557,26 @@ async function loadFeedback(){
 
 async function sendMessage(){
   const feedback=feedbackInput.value.trim();
+  const displayName=nameInput.value.trim();
+
+  if(!displayName){
+    alert('Please enter a chat name.');
+    nameInput.focus();
+    return;
+  }
+
+  if(displayName.length>30){
+    alert('Your chat name must be 30 characters or less.');
+    return;
+  }
 
   if(!feedback){
     alert('Please enter a message.');
     return;
   }
 
-  if(containsBadWords(feedback)){
-    alert('Please revise your message before sending.');
+  if(containsBadWords(feedback)||containsBadWords(displayName)){
+    alert('Please revise your name or message before sending.');
     return;
   }
 
@@ -574,6 +589,7 @@ async function sendMessage(){
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
         message:feedback,
+        name:displayName,
         room:privateRoom?'private':'public',
         code:privateCode
       })
@@ -589,6 +605,9 @@ async function sendMessage(){
     if(!response.ok)throw new Error(data.error||'Could not send message.');
 
     feedbackInput.value='';
+
+    // Refresh the messages after sending.
+    await loadFeedback();
 
   }catch(error){
     alert(error.message);
@@ -646,8 +665,9 @@ if(deleteAllBtn){
   deleteAllBtn.style.display='none';
 }
 
+// HOME BUTTON: Navigate the entire browser window.
 document.getElementById('homeBtn').addEventListener('click',()=>{
-  window.location.href='index.html';
+  window.top.location.href='index.html';
 });
 
 async function startChat(){
@@ -663,9 +683,10 @@ async function startChat(){
 
     const data=await response.json();
 
+    // Users can now edit their chat display name.
     nameInput.value=(data.user.email||'').split('@')[0];
-    nameInput.readOnly=true;
-    nameInput.placeholder='Signed-in account';
+    nameInput.readOnly=false;
+    nameInput.placeholder='Enter your chat name...';
 
     await loadFeedback();
 
