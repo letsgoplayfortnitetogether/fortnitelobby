@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -261,7 +262,7 @@ button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
           </div>
           <div>
             <h2 class="text-white">Messages</h2>
-            <p class="text-gray-400 text-xs font-medium">Community conversation</p>
+            <p id="roomDescription" class="text-gray-400 text-xs font-medium">Community conversation</p>
           </div>
         </div>
 
@@ -362,9 +363,9 @@ const chatBody = document.getElementById('chatBody');
 const titleText = document.getElementById('titleText');
 const nameInput = document.getElementById('name');
 const feedbackInput = document.getElementById('feedback');
+const roomDescription = document.getElementById('roomDescription');
 
 let privateRoom = false;
-let privateCode = "";
 let messages = [];
 let socket = null;
 let lastChatError = "";
@@ -412,14 +413,11 @@ function applySavedBackground() {
   ];
 
   try {
-    // The iframe and main Savnac page are same-origin.
-    const parentWindow = window.parent;
-
-    if (parentWindow && parentWindow !== window) {
-      const workspace = parentWindow.document.querySelector('.workspace');
+    if (window.parent && window.parent !== window) {
+      const workspace = window.parent.document.querySelector('.workspace');
 
       if (workspace) {
-        const style = parentWindow.getComputedStyle(workspace, '::before');
+        const style = window.parent.getComputedStyle(workspace, '::before');
         const image = style.backgroundImage;
         const color = style.backgroundColor;
 
@@ -431,14 +429,13 @@ function applySavedBackground() {
       }
     }
 
-    // Fallback for when chat.html is opened directly.
     const settings = JSON.parse(
       localStorage.getItem(SETTINGS_STORAGE_KEY) || "{}"
     );
 
     const selected = settings.background || "aurora";
 
-    chatBody.dataset.background = allowed.includes(selected)
+    const background = allowed.includes(selected)
       ? selected
       : "aurora";
 
@@ -456,8 +453,9 @@ function applySavedBackground() {
 
     chatBody.style.setProperty(
       '--savnac-background-image',
-      fallbackImages[chatBody.dataset.background] || fallbackImages.aurora
+      fallbackImages[background]
     );
+
     chatBody.style.setProperty('--savnac-background-color', '#07070b');
 
   } catch (error) {
@@ -465,7 +463,6 @@ function applySavedBackground() {
   }
 }
 
-/* Refresh the copied background when the parent changes it. */
 function watchParentBackground() {
   try {
     const workspace = window.parent.document.querySelector('.workspace');
@@ -481,9 +478,6 @@ function watchParentBackground() {
       attributeFilter:['class','style','data-background']
     });
 
-    // Also check periodically in case the setting changes through CSS.
-    setInterval(applySavedBackground, 1500);
-
   } catch (error) {
     console.warn('Parent background observer unavailable:', error);
   }
@@ -495,15 +489,23 @@ window.addEventListener('storage', event => {
   }
 });
 
+/* THEME */
 function updateTheme() {
   chatBody.classList.toggle('private-mode', privateRoom);
 
   titleText.textContent = privateRoom ? 'Private Chat' : 'Public Chat';
-  titleText.style.color = privateRoom ? 'var(--gold)' : 'var(--accent)';
+
+  titleText.style.color = privateRoom
+    ? 'var(--gold)'
+    : 'var(--accent)';
 
   privateBtnText.textContent = privateRoom
     ? 'Switch to Public Chat'
     : 'Switch to Private Chat';
+
+  roomDescription.textContent = privateRoom
+    ? 'Private community conversation'
+    : 'Community conversation';
 }
 
 function showNotice(message) {
@@ -516,6 +518,7 @@ function showNotice(message) {
   feedbackList.appendChild(notice);
 }
 
+/* RENDER MESSAGES */
 function renderMessages() {
   feedbackList.replaceChildren();
 
@@ -550,15 +553,34 @@ function renderMessages() {
     const name = document.createElement('span');
     name.className = 'message-name font-bold text-sm transition-colors';
     name.style.color = privateRoom ? 'var(--gold)' : 'var(--accent)';
-    name.textContent = maskBadWords(message.name || 'User');
+
+    name.textContent = maskBadWords(
+      message.display_name ||
+      message.name ||
+      message.email?.split('@')[0] ||
+      'User'
+    );
 
     const time = document.createElement('span');
     time.className = 'text-xs text-gray-500 shrink-0';
-    time.textContent = message.time || '';
+
+    const dateValue = message.created_at || message.time;
+
+    if (dateValue) {
+      const date = new Date(dateValue);
+      time.textContent = isNaN(date.getTime())
+        ? String(dateValue)
+        : date.toLocaleString([], {
+            month:'short',
+            day:'numeric',
+            hour:'numeric',
+            minute:'2-digit'
+          });
+    }
 
     const body = document.createElement('div');
     body.className = 'whitespace-pre-wrap text-sm leading-relaxed text-gray-200';
-    body.textContent = maskBadWords(message.feedback || message.body || '');
+    body.textContent = maskBadWords(message.body || message.feedback || '');
 
     header.append(name, time);
     li.append(header, body);
@@ -568,6 +590,7 @@ function renderMessages() {
   feedbackList.scrollTop = feedbackList.scrollHeight;
 }
 
+/* LOAD MESSAGES */
 async function loadFeedback() {
   lastChatError = "";
 
@@ -575,10 +598,6 @@ async function loadFeedback() {
     const params = new URLSearchParams({
       room: privateRoom ? 'private' : 'public'
     });
-
-    if (privateRoom) {
-      params.set('code', privateCode);
-    }
 
     const response = await fetch('/api/chat?' + params.toString(), {
       credentials:'same-origin',
@@ -597,6 +616,7 @@ async function loadFeedback() {
     }
 
     messages = Array.isArray(data.messages) ? data.messages : [];
+
     renderMessages();
 
     return true;
@@ -608,6 +628,7 @@ async function loadFeedback() {
   }
 }
 
+/* SEND MESSAGE */
 async function sendMessage() {
   const feedback = feedbackInput.value.trim();
   const displayName = nameInput.value.trim();
@@ -639,10 +660,9 @@ async function sendMessage() {
       credentials:'same-origin',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
-        message:feedback,
-        name:displayName,
-        room:privateRoom ? 'private' : 'public',
-        code:privateCode
+        body:feedback,
+        displayName:displayName,
+        room:privateRoom ? 'private' : 'public'
       })
     });
 
@@ -660,13 +680,7 @@ async function sendMessage() {
     feedbackInput.value = '';
 
     if (data.message) {
-      if (!messages.some(item => String(item.id) === String(data.message.id))) {
-        messages.push(data.message);
-      }
-
-      if (messages.length > 100) messages.shift();
-
-      renderMessages();
+      addMessage(data.message);
     } else {
       await loadFeedback();
     }
@@ -675,6 +689,23 @@ async function sendMessage() {
     alert(error.message);
   } finally {
     sendBtn.disabled = false;
+  }
+}
+
+function addMessage(message) {
+  if (!message) return;
+
+  const messageRoom = message.room || 'public';
+  const currentRoom = privateRoom ? 'private' : 'public';
+
+  if (messageRoom !== currentRoom) return;
+
+  if (!messages.some(item => String(item.id) === String(message.id))) {
+    messages.push(message);
+
+    if (messages.length > 500) messages.shift();
+
+    renderMessages();
   }
 }
 
@@ -693,66 +724,62 @@ nameInput.addEventListener('input', () => {
   } catch {}
 });
 
-/* PRIVATE CHAT */
+/* SWITCH BETWEEN PUBLIC AND PRIVATE */
 privateBtn.addEventListener('click', async () => {
   if (privateBtn.disabled) return;
 
   privateBtn.disabled = true;
 
   try {
-    if (privateRoom) {
-      privateRoom = false;
-      privateCode = '';
-
-      if (socket) socket.emit('leavePrivate');
-
-      updateTheme();
-      await loadFeedback();
-      return;
-    }
-
-    const code = prompt('Enter the private chat code:');
-
-    if (code === null || !code.trim()) return;
-
-    privateCode = code.trim();
-    privateRoom = true;
+    privateRoom = !privateRoom;
 
     updateTheme();
-    showNotice('Connecting to private chat...');
+    showNotice('Loading messages...');
+
+    if (socket && socket.connected) {
+      if (privateRoom) {
+        socket.emit('joinPrivate');
+      } else {
+        socket.emit('leavePrivate');
+      }
+    }
 
     const loaded = await loadFeedback();
 
     if (!loaded) {
-      const errorMessage = lastChatError || 'Could not open private chat.';
+      const errorMessage = lastChatError || 'Could not load chat.';
 
-      privateRoom = false;
-      privateCode = '';
-
+      privateRoom = !privateRoom;
       updateTheme();
+
+      if (socket && socket.connected) {
+        if (privateRoom) {
+          socket.emit('joinPrivate');
+        } else {
+          socket.emit('leavePrivate');
+        }
+      }
+
       await loadFeedback();
-
       alert(errorMessage);
-      return;
-    }
-
-    if (socket && socket.connected) {
-      socket.emit('joinPrivate', privateCode);
     }
 
   } catch (error) {
-    alert(error.message || 'Could not open private chat.');
+    alert(error.message || 'Could not switch chat.');
   } finally {
     privateBtn.disabled = false;
   }
 });
 
-/* DELETE ALL */
+/* DELETE ALL MESSAGES IN CURRENT ROOM */
 deleteAllBtn.addEventListener('click', async () => {
   const room = privateRoom ? 'private' : 'public';
   const roomName = privateRoom ? 'private chat' : 'public chat';
 
-  if (!confirm('Are you sure you want to delete every message in the ' + roomName + '?')) {
+  if (!confirm(
+    'Are you sure you want to permanently delete every message in the ' +
+    roomName + '? Everyone in that room will lose access to those messages.'
+  )) {
     return;
   }
 
@@ -763,10 +790,7 @@ deleteAllBtn.addEventListener('click', async () => {
       method:'DELETE',
       credentials:'same-origin',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        room,
-        code:privateCode
-      })
+      body:JSON.stringify({ room })
     });
 
     const data = await readResponse(response);
@@ -774,12 +798,6 @@ deleteAllBtn.addEventListener('click', async () => {
     if (response.status === 401) {
       window.location.href = 'sign-in.html';
       return;
-    }
-
-    if (response.status === 403) {
-      throw new Error(
-        data.error || 'Admin access required. Check ADMIN_EMAIL in your Render environment variables.'
-      );
     }
 
     if (!response.ok) {
@@ -798,7 +816,7 @@ deleteAllBtn.addEventListener('click', async () => {
   }
 });
 
-/* HOME: ask the existing Savnac browser to show its home screen. */
+/* HOME */
 document.getElementById('homeBtn').addEventListener('click', () => {
   try {
     if (window.parent && window.parent !== window) {
@@ -833,7 +851,9 @@ async function startChat() {
     }
 
     const savedName = localStorage.getItem(NAME_STORAGE_KEY);
-    nameInput.value = savedName || (data.user.email || '').split('@')[0];
+
+    nameInput.value = savedName ||
+      (data.user.email || '').split('@')[0];
 
     await loadFeedback();
 
@@ -847,21 +867,13 @@ async function startChat() {
     });
 
     socket.on('connect', () => {
-      if (privateRoom && privateCode) {
-        socket.emit('joinPrivate', privateCode);
+      if (privateRoom) {
+        socket.emit('joinPrivate');
       }
     });
 
     socket.on('chatMessage', message => {
-      if (message.private === privateRoom) {
-        if (!messages.some(item => String(item.id) === String(message.id))) {
-          messages.push(message);
-
-          if (messages.length > 100) messages.shift();
-
-          renderMessages();
-        }
-      }
+      addMessage(message);
     });
 
     socket.on('chatCleared', data => {
