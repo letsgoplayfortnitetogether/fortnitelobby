@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -803,7 +802,10 @@ deleteAllBtn.addEventListener('click', async () => {
 document.getElementById('homeBtn').addEventListener('click', () => {
   try {
     if (window.parent && window.parent !== window) {
-      window.parent.postMessage('SAVNAC_GO_HOME', window.location.origin);
+      window.parent.postMessage(
+        { type: 'SAVNAC_GO_HOME' },
+        window.location.origin
+      );
     } else {
       window.location.href = 'index.html';
     }
