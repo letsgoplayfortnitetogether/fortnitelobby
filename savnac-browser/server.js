@@ -1,4 +1,3 @@
-
 import express from "express";
 import http from "http";
 import path from "path";
@@ -121,7 +120,7 @@ function verifyPassword(password, stored) {
   const saved = Buffer.from(savedHash, "hex");
 
   return saved.length === hash.length &&
-    crypto.timingSafeEqual(saved, hash);
+    crypto.timingSafeEqual(hash, saved);
 }
 
 function getCookie(req, name) {
@@ -349,6 +348,19 @@ function cleanRoom(value) {
   return value === "private" ? "private" : "public";
 }
 
+function formatMessage(m) {
+  return {
+    id: m.id,
+    name: m.display_name || m.email?.split("@")[0] || "User",
+    feedback: m.body,
+    time: new Date(m.created_at).toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit"
+    }),
+    private: m.room === "private"
+  };
+}
+
 app.get(
   "/api/chat",
   databaseRequired,
@@ -366,9 +378,11 @@ app.get(
         [room]
       );
 
+      const messages = result.rows.reverse().map(formatMessage);
+
       res.json({
         ok: true,
-        messages: result.rows.reverse()
+        messages
       });
     } catch (error) {
       console.error("Loading chat failed:", error.message);
@@ -385,8 +399,11 @@ app.post(
   async (req, res) => {
     try {
       const body = String(req.body.body || req.body.message || "").trim();
+
       const displayName = String(
-        req.body.displayName || req.body.name || req.user.email.split("@")[0]
+        req.body.displayName ||
+        req.body.name ||
+        req.user.email.split("@")[0]
       ).trim().slice(0, 30);
 
       const room = cleanRoom(req.body.room);
@@ -406,14 +423,23 @@ app.post(
           (user_id, email, display_name, body, room)
          VALUES($1, $2, $3, $4, $5)
          RETURNING id, user_id, email, display_name, body, room, created_at`,
-        [req.user.id, req.user.email, displayName || "Savnac User", body, room]
+        [
+          req.user.id,
+          req.user.email,
+          displayName || "Savnac User",
+          body,
+          room
+        ]
       );
 
-      const message = result.rows[0];
+      const message = formatMessage(result.rows[0]);
 
       io.to(room).emit("chatMessage", message);
 
-      res.json({ ok: true, message });
+      res.json({
+        ok: true,
+        message
+      });
     } catch (error) {
       console.error("Sending chat message failed:", error.message);
       res.status(500).json({ error: "Could not send your message." });
@@ -445,7 +471,7 @@ app.post(
   }
 );
 
-// Keep compatibility with pages still using DELETE /api/chat.
+// Compatibility with pages using DELETE /api/chat.
 app.delete(
   "/api/chat",
   databaseRequired,
